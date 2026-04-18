@@ -1,25 +1,22 @@
+# Portfolio — Project Guide
+
 ## Vault Documentation
 
-When you need to reference session notes or vault context:
+When you need to reference session notes, brand guides, or research:
 - **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio/HANDOFF.md
 - **Vault root:** /Users/tommytru/Desktop/dashi/
 
 ---
 
-## Vault Documentation
-
-When you need to reference brand guides, research, or session notes:
-- **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio-v2/HANDOFF.md
-- **Vault root (for context):** /Users/tommytru/Desktop/dashi/
-
----
-
 @agents.md
-
-# Portfolio v2 — Project Guide
 
 ## Stack
 Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Framer Motion, shadcn/ui, `next/font` (Playfair Display + Inter).
+
+## Deployment
+- **Production:** https://portfolio-indol-alpha-22.vercel.app (Vercel project `tomzenxs-projects/portfolio`)
+- **Git integration:** linked to `github.com/tomzenx/portfolio` — pushes to `main` auto-deploy to prod, every branch gets an automatic preview URL
+- **Dev server:** `npm run dev` on port 3001 (see `.claude/launch.json`). Backgrounded runs have been flaky — prefer foreground
 
 ## Brand & Visual Identity
 
@@ -70,12 +67,14 @@ Case study pages stay **all dark** — immersive, cinematic feel. Strictly alter
 - **Hover interactions:** Spring physics (stiffness 200, damping 20)
 - **Custom cursor:** Gold dot + lagging ring, 0.12 lerp, hidden on touch
 - **Parallax:** `useScroll` + `useTransform` on images, subtle vertical shift
+- **Clients section:** 2×5 grid of 10 logos; one swaps every 2.4s with a slide-up transition (`AnimatePresence initial={false}`). No marquee.
 - **Reduced motion:** `useReducedMotion()` — all animations skip entirely
 
 ### Navigation
 - Fixed nav, scrolled state adds dark blurred background
 - Logo ("Tommy Truong") links to `/` on all pages
-- Nav links use absolute paths (`/#work`, `/#about`, `/#contact`) so they work from any page
+- Nav links use absolute paths (`/#work`, `/#about`) so they work from any page
+- "Say Hello" CTA is a mailto (no in-page contact anchor)
 - Resume opens in new tab
 - Mobile: hamburger at `< 900px`, full-screen overlay
 
@@ -92,6 +91,5 @@ Case study cards use Lucide-style SVG icons (20-24px, stroke 1.5, `currentColor`
 Refer to the vault-level CLAUDE.md — confident, warm, concrete, designer's eye. No emojis, no jargon, no hedging.
 
 ## Source of Truth
-- **Case study content:** `/Users/tommytru/Library/CloudStorage/Dropbox/Porfolio/` (note spelling) — the real case studies with full sections, not the simplified versions in `stardust/personal/projects/portfolio/`
-- **Design spec:** `stardust/personal/projects/portfolio/docs/superpowers/specs/2026-04-10-portfolio-redesign.md`
-- **Assets:** `portfolio-v2/public/assets/` (copied from Porfolio)
+- **Case study content:** `/Users/tommytru/Library/CloudStorage/Dropbox/Porfolio/` (note spelling) — the real case studies with full sections, not the simplified versions in the vault
+- **Assets:** `public/assets/` (copied from the Dropbox `Porfolio/` folder)
