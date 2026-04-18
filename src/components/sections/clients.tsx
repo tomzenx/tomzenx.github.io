@@ -38,6 +38,19 @@ export function Clients() {
 
   return (
     <section className="bg-dark-hero py-[100px] text-cream">
+      <div aria-hidden className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
+        {clients.map((c) => (
+          <Image
+            key={`preload-${c.name}`}
+            src={c.logo}
+            alt=""
+            width={120}
+            height={36}
+            sizes="120px"
+          />
+        ))}
+      </div>
+
       <div className="mx-auto max-w-[1200px] px-12 max-[900px]:px-6 max-[600px]:px-5">
         <Reveal direction="left" className="mb-16 flex items-center gap-4 text-[10px] uppercase tracking-[4px] text-gold">
           Chapter 03 — Clients
