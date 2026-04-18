@@ -1,5 +1,13 @@
 ## Vault Documentation
 
+When you need to reference session notes or vault context:
+- **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio/HANDOFF.md
+- **Vault root:** /Users/tommytru/Desktop/dashi/
+
+---
+
+## Vault Documentation
+
 When you need to reference brand guides, research, or session notes:
 - **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio-v2/HANDOFF.md
 - **Vault root (for context):** /Users/tommytru/Desktop/dashi/
