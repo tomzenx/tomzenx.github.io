@@ -4,6 +4,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Direction = "up" | "left" | "scale";
+type As = "div" | "p" | "h1" | "h2" | "h3" | "span" | "section";
 
 const variants: Record<Direction, Variants> = {
   up: {
@@ -20,13 +21,23 @@ const variants: Record<Direction, Variants> = {
   },
 };
 
+const motionComponents = {
+  div: motion.div,
+  p: motion.p,
+  h1: motion.h1,
+  h2: motion.h2,
+  h3: motion.h3,
+  span: motion.span,
+  section: motion.section,
+} satisfies Record<As, unknown>;
+
 interface RevealProps {
   children: ReactNode;
   direction?: Direction;
   delay?: number;
   duration?: number;
   className?: string;
-  as?: "div" | "p" | "h1" | "h2" | "h3" | "span" | "section";
+  as?: As;
 }
 
 export function Reveal({
@@ -38,12 +49,13 @@ export function Reveal({
   as = "div",
 }: RevealProps) {
   const shouldReduce = useReducedMotion();
-  const Component = motion.create(as);
 
   if (shouldReduce) {
     const Tag = as;
     return <Tag className={className}>{children}</Tag>;
   }
+
+  const Component = motionComponents[as];
 
   return (
     <Component
