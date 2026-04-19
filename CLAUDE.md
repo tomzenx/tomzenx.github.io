@@ -1,22 +1,17 @@
-## Vault Documentation
+## Project Docs
 
-When you need to reference session notes or vault context:
-- **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio/HANDOFF.md
-- **Vault root:** /Users/tommytru/Desktop/dashi/
+Vault docs and rolling session log for this project live in `dashi/`:
 
----
+- **HANDOFF:** `dashi/personal/projects/portfolio/HANDOFF.md`
+- **Project docs root:** `dashi/personal/projects/portfolio/`
 
-## Vault Documentation
-
-When you need to reference brand guides, research, or session notes:
-- **HANDOFF (session log):** /Users/tommytru/Desktop/dashi/personal/projects/portfolio-v2/HANDOFF.md
-- **Vault root (for context):** /Users/tommytru/Desktop/dashi/
+See `~/Desktop/dashi/CLAUDE.md` for vault-wide conventions (workflow, verification, memory, handoffs). Do not duplicate vault paths here — bridge back to `dashi/` instead.
 
 ---
 
-@agents.md
+@AGENTS.md
 
-# Portfolio v2 — Project Guide
+# Portfolio — Project Guide
 
 ## Stack
 Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Framer Motion, shadcn/ui, `next/font` (Playfair Display + Inter).
@@ -90,8 +85,3 @@ Case study cards use Lucide-style SVG icons (20-24px, stroke 1.5, `currentColor`
 
 ## Tone & Voice
 Refer to the vault-level CLAUDE.md — confident, warm, concrete, designer's eye. No emojis, no jargon, no hedging.
-
-## Source of Truth
-- **Case study content:** `/Users/tommytru/Library/CloudStorage/Dropbox/Porfolio/` (note spelling) — the real case studies with full sections, not the simplified versions in `stardust/personal/projects/portfolio/`
-- **Design spec:** `stardust/personal/projects/portfolio/docs/superpowers/specs/2026-04-10-portfolio-redesign.md`
-- **Assets:** `portfolio-v2/public/assets/` (copied from Porfolio)
