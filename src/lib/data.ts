@@ -25,27 +25,27 @@ export const projects = [
   },
 ];
 
-export const clients = [
-  { name: "Alice", logo: "/assets/logos/logo_alice.webp" },
-  { name: "Backtrace", logo: "/assets/logos/logo_backtrace.webp" },
-  { name: "BigID", logo: "/assets/logos/logo_bigid.webp" },
-  { name: "Borneo", logo: "/assets/logos/logo_borneo.webp" },
+export const clients: { name: string; logo: string; scale?: number }[] = [
+  { name: "Alice", logo: "/assets/logos/logo_alice.webp", scale: 0.88 },
+  { name: "Backtrace", logo: "/assets/logos/logo_backtrace.webp", scale: 1.15 },
+  { name: "BigID", logo: "/assets/logos/logo_bigid.webp", scale: 1.08 },
+  { name: "Borneo", logo: "/assets/logos/logo_borneo.webp", scale: 0.9 },
   { name: "Bridgr", logo: "/assets/logos/logo_bridgr.webp" },
   { name: "Catalyst", logo: "/assets/logos/logo_catalyst.webp" },
   { name: "Datalogue", logo: "/assets/logos/logo_datalogue.webp" },
-  { name: "Encoded", logo: "/assets/logos/logo_encoded.webp" },
+  { name: "Encoded", logo: "/assets/logos/logo_encoded.webp", scale: 1.1 },
   { name: "FireHydrant", logo: "/assets/logos/logo_firehydrant.webp" },
-  { name: "Inscopix", logo: "/assets/logos/logo_inscopix.webp" },
+  { name: "Inscopix", logo: "/assets/logos/logo_inscopix.webp", scale: 1.15 },
   { name: "Pillar Tech", logo: "/assets/logos/logo_pillartech.webp" },
-  { name: "Seva", logo: "/assets/logos/logo_seva.webp" },
-  { name: "Seven Hill VC", logo: "/assets/logos/logo_sevenhillvc.webp" },
+  { name: "Seva", logo: "/assets/logos/logo_seva.webp", scale: 0.92 },
+  { name: "Seven Hill VC", logo: "/assets/logos/logo_sevenhillvc.webp", scale: 1.12 },
   { name: "Shockwave", logo: "/assets/logos/logo_shockwave.webp" },
-  { name: "Socure", logo: "/assets/logos/logo_socure.webp" },
+  { name: "Socure", logo: "/assets/logos/logo_socure.webp", scale: 1.25 },
   { name: "Spirl", logo: "/assets/logos/logo_spirl.webp" },
-  { name: "Tive", logo: "/assets/logos/logo_tive.webp" },
-  { name: "Twine", logo: "/assets/logos/logo_twine.webp" },
-  { name: "VibeBio", logo: "/assets/logos/logo_vibebio.webp" },
-  { name: "Work-Bench", logo: "/assets/logos/logo_work-bench.webp" },
+  { name: "Tive", logo: "/assets/logos/logo_tive.webp", scale: 1.1 },
+  { name: "Twine", logo: "/assets/logos/logo_twine.webp", scale: 0.9 },
+  { name: "VibeBio", logo: "/assets/logos/logo_vibebio.webp", scale: 0.92 },
+  { name: "Work-Bench", logo: "/assets/logos/logo_work-bench.webp", scale: 0.88 },
 ];
 
 export const disciplines = [

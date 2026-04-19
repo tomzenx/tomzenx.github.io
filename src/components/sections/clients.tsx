@@ -78,11 +78,15 @@ export function Clients() {
                     <Image
                       src={client.logo}
                       alt={client.name}
-                      width={120}
-                      height={36}
-                      sizes="120px"
-                      style={{ width: "auto", height: "auto" }}
-                      className="max-h-9 max-w-[120px] object-contain opacity-45 brightness-0 invert transition-opacity duration-300 hover:opacity-80"
+                      width={180}
+                      height={56}
+                      sizes="(min-width: 1440px) 180px, (min-width: 1024px) 150px, 120px"
+                      style={{
+                        width: "auto",
+                        height: "auto",
+                        transform: `scale(${client.scale ?? 1})`,
+                      }}
+                      className="max-h-9 max-w-[120px] object-contain opacity-45 brightness-0 invert transition-opacity duration-300 hover:opacity-80 lg:max-h-11 lg:max-w-[150px] xl:max-h-14 xl:max-w-[180px]"
                     />
                   </motion.div>
                 </AnimatePresence>
