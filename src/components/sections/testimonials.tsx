@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
-import { testimonials } from "@/lib/data";
+import { testimonials, type Testimonial } from "@/lib/data";
 
 function TestimonialCard({
   testimonial,
   delay,
 }: {
-  testimonial: (typeof testimonials)[number];
+  testimonial: Testimonial;
   delay: number;
 }) {
   return (
@@ -18,13 +18,8 @@ function TestimonialCard({
         className="group relative flex h-full flex-col overflow-hidden bg-dark p-10 px-8 transition-colors duration-400 hover:bg-dark-card max-[600px]:p-7 max-[600px]:px-6"
         whileHover="hover"
       >
-        {/* Gold shimmer line */}
         <motion.div
-          className="absolute top-0 left-0 right-0 h-px"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, #c8a96e, transparent)",
-          }}
+          className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent"
           initial={{ scaleX: 0 }}
           variants={{ hover: { scaleX: 1 } }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -33,25 +28,35 @@ function TestimonialCard({
         <div className="mb-4 font-serif text-[56px] leading-none text-text-mark">
           &ldquo;
         </div>
-        <p
-          className="mb-7 flex-grow text-sm leading-[1.85] text-text-light [&_strong]:font-semibold [&_strong]:text-text-gold-strong"
-          dangerouslySetInnerHTML={{ __html: testimonial.quote }}
-        />
+        <p className="mb-7 flex-grow text-sm leading-[1.85] text-text-light">
+          {testimonial.fragments.map((frag, i) =>
+            "strong" in frag ? (
+              <strong
+                key={i}
+                className="font-semibold text-text-gold-strong"
+              >
+                {frag.text}
+              </strong>
+            ) : (
+              <span key={i}>{frag.text}</span>
+            )
+          )}
+        </p>
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-full border border-dark-border">
+          <div className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-full border border-dark-border">
             <Image
               src={testimonial.avatar}
               alt={testimonial.name}
-              width={40}
-              height={40}
-              className="h-full w-full object-cover grayscale-[20%]"
+              width={44}
+              height={44}
+              className="h-full w-full object-cover"
             />
           </div>
           <div>
             <div className="text-[13px] font-semibold text-text-warm">
               {testimonial.name}
             </div>
-            <div className="mt-0.5 text-[11px] text-text-muted">
+            <div className="mt-0.5 text-[12px] text-text-light">
               {testimonial.role}
             </div>
           </div>
