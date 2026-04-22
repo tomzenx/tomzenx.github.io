@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 
 export function BeforeAfter({
@@ -53,12 +53,32 @@ export function BeforeAfter({
     setIsDragging(false);
   }, []);
 
-  // Keyboard support
   const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") {
-      setPosition((p) => Math.max(0, p - 2));
-    } else if (e.key === "ArrowRight") {
-      setPosition((p) => Math.min(100, p + 2));
+    switch (e.key) {
+      case "ArrowLeft":
+        e.preventDefault();
+        setPosition((p) => Math.max(0, p - 2));
+        break;
+      case "ArrowRight":
+        e.preventDefault();
+        setPosition((p) => Math.min(100, p + 2));
+        break;
+      case "PageDown":
+        e.preventDefault();
+        setPosition((p) => Math.max(0, p - 10));
+        break;
+      case "PageUp":
+        e.preventDefault();
+        setPosition((p) => Math.min(100, p + 10));
+        break;
+      case "Home":
+        e.preventDefault();
+        setPosition(0);
+        break;
+      case "End":
+        e.preventDefault();
+        setPosition(100);
+        break;
     }
   }, []);
 
@@ -83,7 +103,7 @@ export function BeforeAfter({
         alt={`${alt} — after`}
         fill
         className="object-cover"
-        priority
+        preload
       />
 
       {/* Before image (clipped) */}

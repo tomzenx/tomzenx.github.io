@@ -7,12 +7,10 @@ const ease = [0.16, 1, 0.3, 1] as const;
 function WordReveal({
   text,
   startDelay,
-  isItalic,
   isEm,
 }: {
   text: string;
   startDelay: number;
-  isItalic?: boolean;
   isEm?: boolean;
 }) {
   const words = text.split(" ");
@@ -118,8 +116,8 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 1.1, ease }}
       >
-        Product design for founders and engineering teams who need to ship
-        fast and hold up under scrutiny.
+        Product design for teams that need to ship fast and survive
+        scrutiny.
       </motion.p>
 
       {/* CTA */}
