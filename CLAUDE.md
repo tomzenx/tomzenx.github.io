@@ -70,17 +70,21 @@ Case study pages stay **all dark** — immersive, cinematic feel. Strictly alter
 ### Navigation
 - Fixed nav, scrolled state adds dark blurred background
 - Logo ("Tommy Truong") links to `/` on all pages
-- Nav links use absolute paths (`/#work`, `/#about`, `/#contact`) so they work from any page
+- Nav links use absolute paths (`/#work`, `/#about`, `/#contact`) so they work from any page. `#contact` lands on the footer (which declares `id="contact"`).
 - Resume opens in new tab
-- Mobile: hamburger at `< 900px`, full-screen overlay
+- Mobile: hamburger at `< 900px`, full-screen overlay with `role="dialog"`, focus trap, and Escape-to-close
+
+### Routes
+- Case studies live under `/work/<slug>` (e.g. `/work/onboarding-a-new-hiring-platform`). Legacy top-level slugs redirect permanently.
+- Each case study ends with a `NextCaseStudy` section that advances to the next project and a secondary "View all work" link.
 
 ### Iconography
 Case study cards use Lucide-style SVG icons (20-24px, stroke 1.5, `currentColor`). Goals, constraints, solution, platform, and impact cards each get a relevant icon to aid scannability.
 
 ### Accessibility
 - Skip link, ARIA labels, focus-visible gold outline (2px, 3px offset)
-- `prefers-reduced-motion`: all animations disabled
-- WCAG AA contrast on all text/background combos
+- `prefers-reduced-motion`: all animations disabled (globals.css sweep + per-component `useReducedMotion()`)
+- Body text on cream uses `text-text-body (#666666)` (~5.6:1 on `#fdfbf7`) for AA compliance. Gold on cream is reserved for eyebrow labels, italic emphasis, and decorative accents — never body text.
 - Custom cursor disabled on touch devices
 
 ## Tone & Voice

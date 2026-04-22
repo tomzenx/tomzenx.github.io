@@ -88,7 +88,7 @@ export function About() {
               <a
                 href="https://linkedin.com/in/tomzenx"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 border border-gold-light px-8 py-4 text-[11px] font-medium uppercase tracking-[2px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5 max-[600px]:justify-center max-[600px]:text-center"
               >
                 LinkedIn
@@ -96,6 +96,7 @@ export function About() {
               <a
                 href="/assets/tommy-resume.pdf"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 border border-gold-light px-8 py-4 text-[11px] font-medium uppercase tracking-[2px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5 max-[600px]:justify-center max-[600px]:text-center"
               >
                 Resume ↓

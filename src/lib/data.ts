@@ -1,6 +1,20 @@
-export const projects = [
+export type Project = {
+  num: string;
+  slug: string;
+  category: string;
+  role: string;
+  title: string;
+  description: string;
+  cta: string;
+  image: string;
+  alt: string;
+  href: string;
+};
+
+export const projects: Project[] = [
   {
     num: "01",
+    slug: "onboarding-a-new-hiring-platform",
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
     title: "Onboarding a New Hiring Platform",
@@ -9,10 +23,11 @@ export const projects = [
     cta: "Read case study →",
     image: "/assets/cs-hiring-overview/ui-preview.webp",
     alt: "Hiring Platform UI",
-    href: "/onboarding-a-new-hiring-platform",
+    href: "/work/onboarding-a-new-hiring-platform",
   },
   {
     num: "02",
+    slug: "consolidating-ciscos-benefits-experience",
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
     title: "Consolidating Cisco's Benefits Experience",
@@ -21,11 +36,13 @@ export const projects = [
     cta: "Read case study →",
     image: "/assets/cs-global-benefits/cisco_benefits-collage.webp",
     alt: "Cisco Benefits Portal",
-    href: "/consolidating-ciscos-benefits-experience",
+    href: "/work/consolidating-ciscos-benefits-experience",
   },
 ];
 
-export const clients: { name: string; logo: string; scale?: number }[] = [
+export type Client = { name: string; logo: string; scale?: number };
+
+export const clients: Client[] = [
   { name: "Alice", logo: "/assets/logos/logo_alice.webp", scale: 0.88 },
   { name: "Backtrace", logo: "/assets/logos/logo_backtrace.webp", scale: 1.15 },
   { name: "BigID", logo: "/assets/logos/logo_bigid.webp", scale: 1.08 },
@@ -48,7 +65,9 @@ export const clients: { name: string; logo: string; scale?: number }[] = [
   { name: "Work-Bench", logo: "/assets/logos/logo_work-bench.webp", scale: 0.88 },
 ];
 
-export const disciplines = [
+export type Discipline = { num: string; name: string; desc: string };
+
+export const disciplines: Discipline[] = [
   {
     num: "01",
     name: "Product Design",
@@ -81,39 +100,98 @@ export const disciplines = [
   },
 ];
 
-export const testimonials = [
+export type TestimonialFragment =
+  | { text: string }
+  | { text: string; strong: true };
+
+export type Testimonial = {
+  fragments: TestimonialFragment[];
+  name: string;
+  role: string;
+  avatar: string;
+};
+
+export const testimonials: Testimonial[] = [
   {
-    quote: `We call working with Tommy <strong>'magic'</strong> — how he can turn almost any asset of ours <strong>100x better</strong>. He's a terrific communicator, speedy, and his talent is in knowing exactly what we're looking for, even more than we can.`,
+    fragments: [
+      { text: "We call working with Tommy " },
+      { text: "'magic'", strong: true },
+      { text: " — how he can turn any asset of ours " },
+      { text: "100x better", strong: true },
+      {
+        text: ". He's a terrific communicator, speedy, and his talent is in knowing exactly what we're looking for, even more than we can.",
+      },
+    ],
     name: "Jessica Lin",
     role: "Co-founder & GP, Work-Bench",
     avatar: "/assets/referrels/jessica-lin.webp",
   },
   {
-    quote: `Tommy would be an <strong>invaluable asset</strong> to any team. He always keeps the end-user at the center of everything he does — applying his analytical eye to ensure all assets deliver <strong>maximum impact</strong>.`,
+    fragments: [
+      { text: "Tommy would be an " },
+      { text: "invaluable asset", strong: true },
+      {
+        text: " to any team. He always keeps the end-user at the center of everything he does — applying his analytical eye to ensure all assets deliver ",
+      },
+      { text: "maximum impact", strong: true },
+      { text: "." },
+    ],
     name: "Kate Naron",
     role: "Marketing Manager, Cisco",
     avatar: "/assets/referrels/kate-naron.webp",
   },
   {
-    quote: `Tommy was able to <strong>quickly grasp</strong> highly complex and technical concepts and turn around illustrations that were both <strong>fun and descriptive</strong> in very tight timeframes.`,
+    fragments: [
+      { text: "Tommy was able to " },
+      { text: "quickly grasp", strong: true },
+      {
+        text: " highly complex and technical concepts and turn around illustrations that were both ",
+      },
+      { text: "fun and descriptive", strong: true },
+      { text: " in very tight timeframes." },
+    ],
     name: "Julia Geller",
     role: "Director of Product Marketing, GLG",
     avatar: "/assets/referrels/julia-gellar.webp",
   },
   {
-    quote: `He's an <strong>amazing person to lean on</strong> — not just for his talent, but for his ability to deliver in <strong>crunch time</strong>. Tommy helped us from inception straight through to our acquisition.`,
+    fragments: [
+      { text: "He's an " },
+      { text: "amazing person to lean on", strong: true },
+      { text: " — not just for his talent, but for his ability to deliver in " },
+      { text: "crunch time", strong: true },
+      {
+        text: ". Tommy helped us from inception straight through to our acquisition.",
+      },
+    ],
     name: "Tim Delisle",
     role: "CEO, 514 · Prev VP Data Engineering, Nike",
     avatar: "/assets/referrels/tim-delisle.webp",
   },
   {
-    quote: `Tommy is <strong>highly collaborative</strong> and integrates with a new team quickly, needing very little guidance. While building our designs he also took the time to <strong>educate the team</strong> on UX best practices.`,
+    fragments: [
+      { text: "Tommy is " },
+      { text: "highly collaborative", strong: true },
+      {
+        text: " and integrates with a new team quickly, needing very little guidance. While building our designs he also took the time to ",
+      },
+      { text: "educate the team", strong: true },
+      { text: " on UX best practices." },
+    ],
     name: "Connor Swofford",
     role: "GTM & Product Leader",
     avatar: "/assets/referrels/connor-swofford.webp",
   },
   {
-    quote: `Tommy improves any project he touches. He's the definition of <strong>dedication</strong> — and he always delivers work that's both <strong>beautiful and strategically sound</strong>.`,
+    fragments: [
+      {
+        text: "Tommy improves any project he touches. He's the definition of ",
+      },
+      { text: "dedication", strong: true },
+      { text: " — and he always delivers work that's both " },
+      { text: "beautiful and strategically sound", strong: true },
+      { text: "." },
+    ],
     name: "Mark Settle",
     role: "CIO & Author",
     avatar: "/assets/referrels/mark-settle.webp",

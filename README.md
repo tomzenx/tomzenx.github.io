@@ -15,11 +15,12 @@ Opens on http://localhost:3000.
 
 ## Structure
 
-- `src/app/` — routes (home, case studies, etc.)
+- `src/app/` — routes. Homepage at `/`, case studies at `/work/<slug>`, plus `sitemap.ts`, `robots.ts`, `manifest.ts`, `not-found.tsx`.
 - `src/components/sections/` — homepage sections (hero, work, clients, about, testimonials)
-- `src/components/layout/` — nav, footer, case-study layout
-- `src/components/ui/` — reusable primitives (reveal, parallax, before/after, infinite slider)
-- `src/lib/data.ts` — projects, clients, disciplines
+- `src/components/layout/` — nav, footer
+- `src/components/case-study/` — shared case-study cards and the next-case-study CTA
+- `src/components/ui/` — reusable primitives (reveal, parallax, before/after, infinite slider, custom cursor)
+- `src/lib/data.ts` — projects, clients, disciplines, testimonials (typed)
 - `public/assets/` — case-study imagery, logos, resume
 
 See [CLAUDE.md](./CLAUDE.md) for brand tokens, typography, motion conventions, and section rules.
