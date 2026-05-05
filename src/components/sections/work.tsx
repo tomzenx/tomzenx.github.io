@@ -56,14 +56,9 @@ export function Work() {
             as="h2"
             className="font-serif text-[length:var(--font-size-section)] font-bold leading-none tracking-[var(--tracking-section)]"
           >
-            Problems solved.
+            Two case studies.
             <br />
-            <em className="font-normal italic text-gold-muted">Stories shipped.</em>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <span className="text-[11px] uppercase tracking-[2px] text-text-count">
-              02 case studies
-            </span>
+            <em className="font-normal italic text-gold-muted">Both shipped.</em>
           </Reveal>
         </div>
 

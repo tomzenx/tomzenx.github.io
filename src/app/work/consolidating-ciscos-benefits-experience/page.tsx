@@ -158,8 +158,8 @@ export default function CiscoBenefitsCaseStudy() {
                   delay={0.1}
                   className="mb-5 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
                 >
-                  <em className="font-normal italic text-gold">Scattered</em>{" "}
-                  across borders, broken by design.
+                  96 countries. Three systems.{" "}
+                  <em className="font-normal italic text-gold">Zero owners.</em>
                 </Reveal>
                 <Reveal
                   as="p"
@@ -476,13 +476,12 @@ export default function CiscoBenefitsCaseStudy() {
               delay={0.2}
               className="mx-auto max-w-[640px] text-[15px] leading-[1.85] text-text-muted"
             >
-              Midway through the project, it became clear the content problem
-              wasn&apos;t just about what existed — it was about what would
-              happen after launch. There was no system for tracking, updating, or
-              owning content at scale across 96 countries. Rather than flag it as
-              a risk and move on, we built one. The content management lifecycle
-              tracker started as a SharePoint list and evolved into an Airtable
-              system adopted across the program. The tool outlasted the project.
+              Midway through, the bigger problem revealed itself — no one would
+              own the content after launch. Across 96 countries, there was no
+              system for tracking, updating, or retiring pages.
+              {" "}
+              So I built one. A SharePoint list became an Airtable system the
+              program adopted across all phases. The tool outlasted the project.
             </Reveal>
           </div>
         </section>
