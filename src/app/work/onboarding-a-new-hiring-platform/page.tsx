@@ -140,12 +140,11 @@ export default function HiringPlatformCaseStudy() {
               delay={0.2}
               className="text-[15px] leading-[1.85] text-text-muted"
             >
-              Cisco was transitioning its global recruiting platform from Avature
-              to Phenom — affecting every recruiter, hiring manager, and
-              interviewer across the organization. I was brought in to design the
-              onboarding experience: centralized training, role-based content,
-              and a platform that could handle the chaos of a live migration —
-              and did.
+              Cisco was migrating its global recruiting platform from Avature to
+              Phenom — every recruiter, hiring manager, and interviewer
+              affected. I owned the onboarding experience: centralized training,
+              role-based content, and a platform built to survive a live
+              migration.
             </Reveal>
           </div>
         </section>
@@ -161,8 +160,8 @@ export default function HiringPlatformCaseStudy() {
                   delay={0.1}
                   className="mb-5 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
                 >
-                  <em className="font-normal italic text-gold">Fragmented</em>{" "}
-                  systems, fractured trust.
+                  <em className="font-normal italic text-gold">Five tools.</em>{" "}
+                  One confused recruiter.
                 </Reveal>
                 <Reveal
                   as="p"
@@ -404,10 +403,10 @@ export default function HiringPlatformCaseStudy() {
               />
               <DecisionStory
                 delay={0.15}
-                title="Open lines of communication and updates both ways"
-                situation="Content owners kept deferring decisions — sending placeholder copy, unfinished workflows, and half-written frequently asked questions as launch approached."
-                call="Instead of waiting, we established regular check-ins that kept stakeholders informed on design and development process while giving them a structured space to surface blockers and make content decisions before they became launch risks."
-                outcome="This broke the logjam. Stakeholders stopped optimizing for completeness and started making real calls — and design had the context it needed to keep moving in parallel."
+                title="Open lines of communication"
+                situation="Two platforms migrating in parallel — the hiring platform and the corporate web platform. Blockers in one stalled the other, and weekly status meetings were too slow to keep up."
+                call="We opened a direct line to stakeholders and surfaced every blocker the moment it appeared — no batching, no waiting for the next standup."
+                outcome="Issues moved to remedy in hours, not weeks. Neither migration waited on the other."
               />
               <DecisionStory
                 delay={0.2}
