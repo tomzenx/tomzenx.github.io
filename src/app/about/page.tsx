@@ -94,46 +94,6 @@ export default function AboutPage() {
         </section>
 
         <Disciplines />
-
-        {/* CTA */}
-        <section className="bg-cream py-[100px] max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1200px] px-12 max-[900px]:px-6">
-            <Reveal direction="scale">
-              <div className="flex flex-wrap items-center justify-between gap-8 max-[900px]:flex-col max-[900px]:items-start">
-                <h2 className="font-serif text-[length:var(--font-size-about-hed)] font-bold leading-[1.1] tracking-[-1.5px] text-dark max-[600px]:tracking-[-1px]">
-                  Let&apos;s build{" "}
-                  <em className="font-normal italic text-gold-muted">
-                    something.
-                  </em>
-                </h2>
-                <div className="flex flex-wrap gap-3 max-[600px]:w-full max-[600px]:flex-col">
-                  <a
-                    href="mailto:tomzenx@gmail.com"
-                    className="relative inline-flex items-center gap-2.5 overflow-hidden bg-gold px-8 py-4 text-[11px] font-semibold uppercase tracking-[2px] text-dark no-underline transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    Say Hello →
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/tomzenx"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 border border-gold-light px-8 py-4 text-[11px] font-medium uppercase tracking-[2px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5 max-[600px]:justify-center max-[600px]:text-center"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href="/assets/tommy-resume.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 border border-gold-light px-8 py-4 text-[11px] font-medium uppercase tracking-[2px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5 max-[600px]:justify-center max-[600px]:text-center"
-                  >
-                    Resume ↓
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

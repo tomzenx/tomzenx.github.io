@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -133,13 +134,12 @@ export function Hero() {
         >
           Say Hello →
         </a>
-        <a
-          href="#work"
-          aria-label="Jump to selected work"
+        <Link
+          href="/about"
           className="inline-flex items-center gap-2.5 border border-gold-light px-12 py-5 text-[13px] font-medium uppercase tracking-[3px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5"
         >
-          See the work ↓
-        </a>
+          About me →
+        </Link>
       </motion.div>
 
       {/* Scroll indicator */}

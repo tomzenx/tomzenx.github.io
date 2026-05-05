@@ -71,7 +71,7 @@ export function Testimonials() {
     <section className="bg-dark py-[120px] text-cream max-[900px]:py-20 max-[600px]:py-16 max-[600px]:px-5">
       <div className="mx-auto max-w-[1200px] px-12 max-[900px]:px-6">
         <Reveal direction="left" className="mb-16 flex items-center gap-4 text-[10px] uppercase tracking-[4px] text-gold">
-          Chapter 05 — Kind Words
+          Chapter 04 — Kind Words
           <span className="h-px flex-1 bg-dark-subtle" />
         </Reveal>
 

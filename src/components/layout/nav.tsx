@@ -19,7 +19,6 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { label: "Work", href: "/#work" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/#contact" },
   { label: "Resume", href: "/assets/tommy-resume.pdf", external: true },
   { label: "Say Hello", href: "mailto:tomzenx@gmail.com", isCta: true },
 ];
