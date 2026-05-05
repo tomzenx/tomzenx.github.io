@@ -28,7 +28,7 @@ export default function AboutPage() {
             <Reveal
               as="h1"
               delay={0.1}
-              className="max-w-[900px] font-serif text-[length:var(--font-size-hero)] font-bold leading-[1.05] tracking-[-2px] max-[900px]:tracking-[-1.5px] max-[600px]:tracking-[-1px]"
+              className="max-w-[900px] font-serif text-[clamp(56px,8vw,108px)] font-bold leading-[1.05] tracking-[-2px] max-[900px]:tracking-[-1.5px] max-[600px]:tracking-[-1px]"
             >
               I design for{" "}
               <em className="font-normal italic text-gold">the hard stuff.</em>
