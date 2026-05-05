@@ -53,7 +53,7 @@ export function Hero() {
   const scrollIndicatorOpacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-dark-hero px-[60px] py-[120px] pt-[120px] pb-20 text-center text-cream max-[900px]:px-6 max-[900px]:pt-[100px] max-[600px]:px-5 max-[600px]:pt-20">
+    <section className="relative flex min-h-[88vh] flex-col items-center justify-center overflow-hidden bg-dark-hero px-[60px] pt-24 pb-[72px] text-center text-cream max-[900px]:px-6 max-[900px]:pt-20 max-[600px]:px-5 max-[600px]:pt-16 max-[600px]:pb-12">
       {/* Grain texture */}
       <div
         className="pointer-events-none absolute inset-[-50%] opacity-40 animate-grain"
@@ -69,7 +69,7 @@ export function Hero() {
 
       {/* Eyebrow */}
       <motion.p
-        className="mb-9 text-[11px] uppercase tracking-[3px] text-text-muted max-[600px]:text-[10px] max-[600px]:tracking-[2px]"
+        className="mb-6 text-[11px] uppercase tracking-[3px] text-text-muted max-[600px]:text-[10px] max-[600px]:tracking-[2px]"
         initial={shouldReduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.5, ease }}
@@ -79,7 +79,7 @@ export function Hero() {
       </motion.p>
 
       {/* Heading with word-by-word reveal */}
-      <h1 className="mb-9 max-w-[960px] font-serif text-[length:var(--font-size-hero)] font-bold leading-none tracking-[var(--tracking-hero)] max-[900px]:tracking-[-1.5px] max-[600px]:tracking-[-1px]">
+      <h1 className="mb-6 max-w-[960px] font-serif text-[length:var(--font-size-hero)] font-bold leading-none tracking-[var(--tracking-hero)] max-[900px]:tracking-[-1.5px] max-[600px]:tracking-[-1px]">
         {shouldReduce ? (
           <>
             <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
@@ -111,7 +111,7 @@ export function Hero() {
 
       {/* Subhead */}
       <motion.p
-        className="mx-auto mb-13 max-w-[500px] text-base leading-[1.8] text-text-lighter max-[600px]:text-[15px]"
+        className="mx-auto mb-8 max-w-[500px] text-base leading-[1.8] text-text-lighter max-[600px]:text-[15px]"
         initial={shouldReduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 1.1, ease }}
@@ -133,11 +133,18 @@ export function Hero() {
         >
           Say Hello →
         </a>
+        <a
+          href="#work"
+          aria-label="Jump to selected work"
+          className="inline-flex items-center gap-2.5 border border-gold-light px-12 py-5 text-[13px] font-medium uppercase tracking-[3px] text-gold-muted no-underline transition-all duration-300 hover:border-gold-muted hover:-translate-y-0.5"
+        >
+          See the work ↓
+        </a>
       </motion.div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="fixed bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 pointer-events-none"
+        className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 pointer-events-none max-[600px]:bottom-6"
         initial={shouldReduce ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 1.5, ease }}
