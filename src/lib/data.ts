@@ -38,6 +38,19 @@ export const projects: Project[] = [
     alt: "Cisco Benefits Portal",
     href: "/work/consolidating-ciscos-benefits-experience",
   },
+  {
+    num: "03",
+    slug: "rebuilding-flux-marketing-site",
+    category: "Brand & System · Flux",
+    role: "Lead Designer · Freelance · 2026",
+    title: "Rebuilding Flux's Marketing Site",
+    description:
+      "An engineering intelligence platform deserved a marketing surface that read the part. Brand voice, design system, and seven custom pages — built from a templated Webflow site to a code-first design system.",
+    cta: "Read case study →",
+    image: "/assets/cs-flux/flux-collage.webp",
+    alt: "Flux marketing site collage",
+    href: "/work/rebuilding-flux-marketing-site",
+  },
 ];
 
 export type Client = { name: string; logo: string; scale?: number };

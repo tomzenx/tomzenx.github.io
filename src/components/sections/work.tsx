@@ -56,14 +56,14 @@ export function Work() {
             as="h2"
             className="font-serif text-[length:var(--font-size-section)] font-bold leading-none tracking-[var(--tracking-section)]"
           >
-            Two case studies.
+            Three case studies.
             <br />
-            <em className="font-normal italic text-gold-muted">Both shipped.</em>
+            <em className="font-normal italic text-gold-muted">All shipped.</em>
           </Reveal>
         </div>
 
         <Reveal direction="scale" delay={0.1}>
-          <div className="grid grid-cols-2 gap-[3px] max-[900px]:grid-cols-1">
+          <div className="grid grid-cols-3 gap-[3px] max-[1100px]:grid-cols-2 max-[900px]:grid-cols-1">
             {projects.map((project) => (
               <ProjectCard key={project.num} project={project} />
             ))}
