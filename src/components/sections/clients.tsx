@@ -48,7 +48,7 @@ export function Clients() {
           as="h2"
           className="mb-3.5 font-serif text-[length:var(--font-size-clients-hed)] font-bold leading-[1.05] tracking-[var(--tracking-clients)] text-cream"
         >
-          Trusted by founders,
+          Worked with founders,
           <br />
           enterprises, and{" "}
           <em className="font-normal italic text-gold">everyone in between.</em>
