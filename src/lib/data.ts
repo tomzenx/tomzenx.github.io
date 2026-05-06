@@ -4,6 +4,8 @@ export type Project = {
   category: string;
   role: string;
   title: string;
+  /** Substring of `title` rendered in italic gold accent. */
+  titleAccent?: string;
   description: string;
   cta: string;
   image: string;
@@ -18,6 +20,7 @@ export const projects: Project[] = [
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
     title: "Onboarding a New Hiring Platform",
+    titleAccent: "Hiring Platform",
     description:
       "Led the onboarding experience for Cisco's global ATS migration. Zero disruption at go-live — and when the main site failed on launch day, a full mirror went live by morning.",
     cta: "Read case study →",
@@ -31,6 +34,7 @@ export const projects: Project[] = [
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
     title: "Consolidating Cisco's Benefits Experience",
+    titleAccent: "Cisco's",
     description:
       "Three fragmented platforms. 80,000+ employees across 96 countries. One portal, one source of truth — and a content lifecycle system built to outlast the project.",
     cta: "Read case study →",
@@ -44,6 +48,7 @@ export const projects: Project[] = [
     category: "Brand & System · Flux",
     role: "Lead Designer · Freelance · 2026",
     title: "Rebuilding Flux's Marketing Site",
+    titleAccent: "Flux's",
     description:
       "An engineering intelligence platform deserved a marketing surface that read the part. Brand voice, design system, and seven custom pages — built from a templated Webflow site to a code-first design system.",
     cta: "Read case study →",
