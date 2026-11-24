@@ -1,524 +1,391 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { Reveal } from "@/components/ui/reveal";
-import { ParallaxImage } from "@/components/ui/parallax-image";
-import {
-  StatCard,
-  Callout,
-  SectionLabel,
-  GoalCard,
-  ConstraintCard,
-  PlatformRow,
-  DecisionStory,
-  ImpactCard,
-  ReflectionItem,
-} from "@/components/case-study/cards";
-import { NextCaseStudy } from "@/components/case-study/next-case-study";
+import { PageHero } from "@/components/ui/page-hero";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Prose } from "@/components/ui/prose";
+import { PointList, type PointItem } from "@/components/case-study/point-list";
+import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
+import { CaseStudyPager } from "@/components/case-study/case-study-pager";
+
+const SLUG = "consolidating-ciscos-benefits-experience";
+const PATH = `/work/${SLUG}`;
+const TITLE = "Consolidating Cisco’s benefits experience";
+const LEDE =
+  "When 80,000 employees across 96 countries can’t find their benefits, the experience is the problem.";
+const OG_DESCRIPTION =
+  "Benefits content spread across AEM, SharePoint, vendor sites, and PDFs. One new benefits experience, live in 11 priority countries and rolling out to all 96.";
+const HERO_IMAGE = "/assets/cs-global-benefits/cisco_benefits-collage.webp";
+const HERO_ALT =
+  "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.";
 
 export const metadata: Metadata = {
-  title: "Consolidating Cisco's Benefits Experience — Tommy Truong",
-  description:
-    "When 80,000 employees across 96 countries can't find their benefits, the experience is the problem.",
-  alternates: { canonical: "/work/consolidating-ciscos-benefits-experience" },
+  title: `${TITLE} — Tommy Truong`,
+  description: LEDE,
+  alternates: { canonical: PATH },
   openGraph: {
-    title: "Consolidating Cisco's Benefits Experience",
-    description:
-      "Three fragmented platforms. 80,000+ employees across 96 countries. One portal, one source of truth.",
-    url: "/work/consolidating-ciscos-benefits-experience",
-    images: ["/assets/cs-global-benefits/cisco_benefits-collage.webp"],
+    type: "article",
+    siteName: "Tommy Truong",
+    title: TITLE,
+    description: OG_DESCRIPTION,
+    url: PATH,
+    images: [{ url: HERO_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
   },
 };
+
+const goals: PointItem[] = [
+  {
+    title: "Centralize benefits information",
+    body: "One clean, navigable destination for all benefits content — no more hunting across platforms.",
+  },
+  {
+    title: "Surface country-specific content",
+    body: "Employees find what applies to them — not a wall of global information with no clear path to their region.",
+  },
+  {
+    title: "Support global and local initiatives",
+    body: "A shared structure flexible enough to serve global programs and country-specific initiatives without duplicating work.",
+  },
+];
+
+const constraints: PointItem[] = [
+  {
+    title: "Volume of content",
+    body: "The sheer amount of content across 96 countries — each with its own structure, format, and level of completeness — made standardization the hardest part of the project.",
+  },
+  {
+    title: "Finding subject matter experts",
+    body: "Content owners varied by country and were often difficult to identify, reach, or hold accountable — making structured stakeholder coordination essential.",
+  },
+  {
+    title: "Country nuances",
+    body: "Legal, cultural, and structural differences across 96 markets meant no two countries could be treated identically — every template had to flex without breaking.",
+  },
+];
+
+const solution: PointItem[] = [
+  {
+    title: "Templated approach",
+    body: "Consistent layouts across all countries streamlined design, content production, and development — critical given the timeline and volume involved.",
+  },
+  {
+    title: "Global and local architecture",
+    body: "A shared structure that surfaced global programs at the top level while routing employees to country-specific content without friction.",
+  },
+  {
+    title: "Phased rollout",
+    body: "Phase 1 launched with 11 countries — enough to stress-test the template at scale before committing the full program to a single approach.",
+  },
+];
+
+const platform: DetailItem[] = [
+  {
+    parts: [
+      {
+        label: "Challenge",
+        body: "Content spread across Adobe Experience Manager, SharePoint, vendor sites, and PDFs, with no unified ownership",
+      },
+      {
+        label: "Response",
+        body: "Defined a central portal as the single source of truth, with Adobe Experience Manager as the primary delivery layer",
+      },
+    ],
+  },
+  {
+    parts: [
+      {
+        label: "Challenge",
+        body: "Content varying in format, freshness, and completeness across countries",
+      },
+      {
+        label: "Response",
+        body: "Created content templates and guidelines to standardize structure before production began",
+      },
+    ],
+  },
+  {
+    parts: [
+      {
+        label: "Challenge",
+        body: "Adobe Experience Manager limitations for country-level customization and localization",
+      },
+      {
+        label: "Response",
+        body: "Built functional pages as a stopgap while exploring future technologies like ServiceNow and Adobe Experience Manager out-of-the-box localization",
+      },
+    ],
+  },
+];
+
+const decisions: DetailItem[] = [
+  {
+    title: "Templates as a forcing function",
+    parts: [
+      {
+        label: "Situation",
+        body: "With 96 countries, wildly varying content, and a tight timeline, custom design solutions for each market were never realistic. But committing to a single template felt like it would fail the countries with the most nuance.",
+      },
+      {
+        label: "Decision",
+        body: "We built a templated system with defined flex zones — consistent layout and structure across all countries, with space for regional content. This aligned design, content, and development on a single system instead of negotiating country by country.",
+      },
+      {
+        label: "Outcome",
+        body: "The template held. Consistency came from the structure, not from forcing every country into the same content. It dramatically reduced design and development effort per country while still accommodating real regional differences.",
+      },
+    ],
+  },
+  {
+    title: "Phase 1: eleven countries, not ninety-six",
+    parts: [
+      {
+        label: "Situation",
+        body: "Stakeholders wanted global coverage fast. The temptation was to launch everything at once — but at this scale, a flawed approach deployed to 96 countries is a very expensive mistake.",
+      },
+      {
+        label: "Decision",
+        body: "We scoped Phase 1 to 11 countries. Enough to stress-test the template against real content variation, surface edge cases, and validate the approach before scaling. It gave us a feedback loop before the full program committed.",
+      },
+      {
+        label: "Outcome",
+        body: "Phase 1 surfaced localization and content ownership gaps that would have compounded badly at full scale. Catching them in 11 countries made them manageable — and set the program up for a more confident rollout in subsequent phases.",
+      },
+    ],
+  },
+];
+
+const impact: DetailItem[] = [
+  {
+    title: "Single destination",
+    parts: [
+      {
+        label: "Before",
+        body: "Benefits scattered across intranet articles, SharePoint, Adobe Experience Manager, vendor sites, and PDFs",
+      },
+      {
+        label: "After",
+        body: "One central portal, consistently branded, navigable, and current, now live in 11 priority countries",
+      },
+    ],
+  },
+  {
+    title: "Content brought current",
+    parts: [
+      { label: "Before", body: "Outdated, unmanaged content with no clear ownership" },
+      {
+        label: "After",
+        body: "Updated content aligned with Cisco’s AI initiative — the portal became the anchor for the company’s benefits communication strategy",
+      },
+    ],
+  },
+  {
+    title: "Content lifecycle established",
+    parts: [
+      { label: "Before", body: "No system for tracking or updating content over time" },
+      {
+        label: "After",
+        body: "Internal content management lifecycle tracker built — started in SharePoint, later migrated to Airtable — and adopted across the program",
+      },
+    ],
+  },
+];
+
+const reflections: PointItem[] = [
+  {
+    title: "Legal compliance is non-negotiable",
+    body: "We built experiences for GDPR countries that had to be reverted because they hadn’t been vetted through Workforce Council. The lesson: compliance review isn’t a final step — it has to happen before you build, not after.",
+  },
+  {
+    title: "You can’t make everyone happy",
+    body: "Balancing the needs of country representatives against global team priorities was genuinely complicated. It required sustained communication, a willingness to compromise, and the clarity to know when a decision had to be made anyway.",
+  },
+  {
+    title: "Localization is a design problem",
+    body: "Handling language variables was harder than expected. Showing both languages on a page made them unwieldy. AI translation posed real legal risk if benefits information was misrepresented. There’s no easy answer — and that tension needs to be designed for, not around.",
+  },
+];
+
+const chapter = "px-quiet-gutter pt-quiet-section";
 
 export default function CiscoBenefitsCaseStudy() {
   return (
     <>
       <Nav />
-      <main id="main-content">
-        {/* Hero */}
-        <section className="bg-dark-hero pt-[100px] pb-[120px] text-cream max-[900px]:py-20 max-[900px]:pb-20 max-[600px]:py-16 max-[600px]:pb-16 max-[600px]:px-5">
-          {/* Breadcrumb */}
-          <nav
-            className="mx-auto mb-16 max-w-[1200px] px-12 max-[900px]:px-6 max-[600px]:mb-12 max-[600px]:px-5"
-            aria-label="Breadcrumb"
+      <main id="main-content" className="flex-1">
+        <article>
+          <PageHero
+            breadcrumb={[
+              { label: "Home", href: "/" },
+              { label: "Work", href: "/#work" },
+            ]}
+            eyebrow="Cisco"
+            title={TITLE}
+            lede={LEDE}
+            meta={[
+              { label: "Year", value: "2024–2025" },
+              { label: "Role", value: "Lead Product Designer" },
+              { label: "Process", value: "End-to-end" },
+              { label: "Users", value: "Employees (80,000+)" },
+              {
+                label: "Scope",
+                value: "Global benefits experience for 96 countries, rolled out in phases",
+              },
+              {
+                label: "Platforms",
+                value: "Adobe Experience Manager, SharePoint & ServiceNow",
+              },
+            ]}
+            image={{
+              src: HERO_IMAGE,
+              alt: HERO_ALT,
+              plate: true,
+              caption:
+                "One portal for Cisco benefits, with a country selector that routes employees to what applies to them.",
+            }}
+          />
+
+          <section id="overview" aria-labelledby="overview-heading" className={chapter}>
+            <SectionHeading id="overview-heading" title="Overview" />
+            <Prose className="mt-12">
+              <p>
+                Cisco supports employees across 96 countries — but benefits information was
+                scattered across intranet articles, SharePoint pages, Adobe Experience Manager,
+                vendor sites, and PDFs with inconsistent formatting, varying freshness, and no
+                shared standard. I was brought in to design a unified portal with a single brand
+                and web structure that worked for global programs and country-specific initiatives
+                alike, and could scale as the program expanded.
+              </p>
+            </Prose>
+          </section>
+
+          <section id="problem" aria-labelledby="problem-heading" className={chapter}>
+            <SectionHeading
+              id="problem-heading"
+              eyebrow="The problem"
+              title="96 countries. Scattered content. Zero owners."
+            />
+            <Prose className="mt-12">
+              <p>
+                Content sat in Adobe Experience Manager, SharePoint, vendor sites, and PDFs, each
+                with different formatting, different owners, and no shared standard. Employees
+                couldn’t find what applied to them, and human resources had no reliable way to keep
+                it current.
+              </p>
+              <ul role="list">
+                <li>Information fragmented across sites and PDFs</li>
+                <li>96 countries, no consistent experience</li>
+                <li>Content outdated and unmanaged</li>
+                <li>
+                  <strong>No content ownership or lifecycle</strong>
+                </li>
+              </ul>
+            </Prose>
+          </section>
+
+          <section id="goals" aria-labelledby="goals-heading" className={chapter}>
+            <SectionHeading
+              id="goals-heading"
+              eyebrow="Goals"
+              title="What success looked like."
+              intro="With 96 countries and 80,000 employees in scope, we needed clear outcomes to keep every decision anchored. Three goals shaped everything we built."
+            />
+            <PointList items={goals} className="mt-12" />
+          </section>
+
+          <section id="constraints" aria-labelledby="constraints-heading" className={chapter}>
+            <SectionHeading
+              id="constraints-heading"
+              eyebrow="Constraints"
+              title="No two countries alike."
+              intro="The scale of this project introduced constraints that couldn’t be designed around — only designed with."
+            />
+            <PointList items={constraints} className="mt-12" />
+          </section>
+
+          <section id="solution" aria-labelledby="solution-heading" className={chapter}>
+            <SectionHeading
+              id="solution-heading"
+              eyebrow="Solution"
+              title="One structure, built to flex."
+              intro="A templated portal that gave every country a consistent experience while leaving room for the regional nuance that made each market unique."
+            />
+            <PointList items={solution} className="mt-12" />
+          </section>
+
+          <section id="platform" aria-labelledby="platform-heading" className={chapter}>
+            <SectionHeading
+              id="platform-heading"
+              eyebrow="Platform"
+              title="Designing within AEM & SharePoint"
+            />
+            <DetailList items={platform} partsLayout="columns" className="mt-12" />
+          </section>
+
+          <section id="key-decisions" aria-labelledby="key-decisions-heading" className={chapter}>
+            <SectionHeading
+              id="key-decisions-heading"
+              eyebrow="Key decisions"
+              title="How we navigated ambiguity."
+              intro="At global scale, every decision has downstream consequences. These were the calls that shaped the project."
+            />
+            <DetailList items={decisions} className="mt-12" />
+          </section>
+
+          {/* The page's one canvas-alt band. No image: the Highlight is text only. */}
+          <section
+            id="highlight"
+            aria-labelledby="highlight-heading"
+            className="mt-quiet-section bg-quiet-canvas-alt px-quiet-gutter py-quiet-section"
           >
-            <ol className="flex list-none gap-2 text-[11px] uppercase tracking-[2px] text-text-muted">
-              <li>
-                <Link href="/" className="text-gold no-underline hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li className="before:mr-2 before:text-text-faint before:content-['/']">
-                <Link
-                  href="/#work"
-                  className="text-gold no-underline hover:underline"
-                >
-                  Work
-                </Link>
-              </li>
-              <li
-                className="before:mr-2 before:text-text-faint before:content-['/']"
-                aria-current="page"
-              >
-                Consolidating Cisco&apos;s Benefits Experience
-              </li>
-            </ol>
-          </nav>
-          <div className="mx-auto max-w-[1200px] px-12 max-[900px]:px-6">
-            <div className="text-center">
-              <Reveal className="mb-4 text-[11px] uppercase tracking-[3px] text-gold">
-                Cisco
-              </Reveal>
-              <Reveal
-                as="h1"
-                delay={0.1}
-                className="mb-5 font-serif text-[length:var(--font-size-section)] font-bold leading-none tracking-[var(--tracking-section)]"
-              >
-                Consolidating Cisco&apos;s
-                <br />
-                <em className="font-normal italic text-gold">
-                  Benefits Experience
-                </em>
-              </Reveal>
-              <Reveal
-                as="p"
-                delay={0.2}
-                className="mx-auto mb-10 max-w-[620px] text-base leading-[1.8] text-text-muted"
-              >
-                When 80,000 employees across 96 countries can&apos;t find their
-                benefits, the experience is the problem.
-              </Reveal>
-              <Reveal delay={0.3}>
-                <div className="mx-auto flex max-w-[540px] gap-px bg-dark-border max-[900px]:max-w-full max-[900px]:flex-col">
-                  <StatCard label="Year" value="2024–2025" />
-                  <StatCard label="Role" value="Lead Product Designer" />
-                  <StatCard label="Process" value="End-to-end" />
-                </div>
-              </Reveal>
-            </div>
-          </div>
-          <Reveal direction="scale" delay={0.4}>
-            <div className="mx-auto mt-16 max-w-[1200px] px-12 max-[900px]:px-6 max-[600px]:px-5">
-              <Image
-                src="/assets/cs-global-benefits/cisco_benefits-collage.webp"
-                alt="Cisco global benefits portal"
-                width={1200}
-                height={675}
-                className="w-full rounded-lg"
-                preload
-                sizes="(max-width: 900px) 100vw, 1100px"
-              />
-            </div>
-          </Reveal>
-        </section>
+            <SectionHeading
+              id="highlight-heading"
+              eyebrow="Highlight moment"
+              title="When the gap became the deliverable."
+            />
+            <Prose className="mt-12">
+              <p>
+                Midway through, the bigger problem revealed itself — no one would own the content
+                after launch. Across 96 countries, there was no system for tracking, updating, or
+                retiring pages.
+              </p>
+              <p>
+                So I built one. A SharePoint list became an Airtable system the program still uses
+                as each phase rolls out.
+              </p>
+            </Prose>
+          </section>
 
-        {/* Overview */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-6">
-            <SectionLabel>Overview</SectionLabel>
-            <Reveal delay={0.1}>
-              <div className="mb-10 flex gap-px bg-dark-border max-[900px]:flex-col">
-                <StatCard label="Users" value="Employees (80,000+)" />
-                <StatCard
-                  label="Scope"
-                  value="Global benefits consolidation across 96 countries"
-                />
-                <StatCard
-                  label="Platforms"
-                  value="Adobe Experience Manager, SharePoint & ServiceNow"
-                />
-              </div>
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="text-[15px] leading-[1.85] text-text-muted"
-            >
-              Cisco supports employees across 96 countries — but benefits
-              information was scattered across intranet articles, SharePoint
-              pages, and Adobe Experience Manager with inconsistent formatting,
-              varying freshness, and no shared standard. I was brought in to
-              design a unified portal with a single brand and web structure that
-              worked for global programs and country-specific initiatives alike,
-              and could scale as the program expanded.
-            </Reveal>
-          </div>
-        </section>
+          <section id="impact" aria-labelledby="impact-heading" className={chapter}>
+            <SectionHeading
+              id="impact-heading"
+              eyebrow="Impact"
+              title="What it moved."
+              intro="The shift wasn’t just visual — it changed how employees found benefits information and how the organization managed it going forward."
+            />
+            <DetailList items={impact} layout="grid" className="mt-12" />
+          </section>
 
-        {/* Problem */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>The Problem</SectionLabel>
-            <div className="grid grid-cols-2 gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-10">
-              <div>
-                <Reveal
-                  as="h2"
-                  delay={0.1}
-                  className="mb-5 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-                >
-                  96 countries. Three systems.{" "}
-                  <em className="font-normal italic text-gold">Zero owners.</em>
-                </Reveal>
-                <Reveal
-                  as="p"
-                  delay={0.2}
-                  className="text-[15px] leading-[1.85] text-text-muted"
-                >
-                  Benefits information for 80,000+ employees across 96 countries
-                  lived across three separate systems — each with different
-                  formatting, different owners, and no shared standard. Employees
-                  couldn&apos;t find what applied to them, and human resources
-                  had no reliable way to keep it current.
-                </Reveal>
-              </div>
-              <div className="flex flex-col gap-3">
-                <Reveal delay={0.15}>
-                  <Callout>Information fragmented across 3+ platforms</Callout>
-                </Reveal>
-                <Reveal delay={0.2}>
-                  <Callout>96 countries, no consistent experience</Callout>
-                </Reveal>
-                <Reveal delay={0.25}>
-                  <Callout>Content outdated and unmanaged</Callout>
-                </Reveal>
-                <Reveal delay={0.3}>
-                  <Callout danger>No content ownership or lifecycle</Callout>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
+          <section
+            id="reflection"
+            aria-labelledby="reflection-heading"
+            className={`${chapter} pb-quiet-section`}
+          >
+            <SectionHeading
+              id="reflection-heading"
+              eyebrow="Reflection"
+              title="What this taught me."
+            />
+            <PointList items={reflections} layout="stack" className="mt-12" />
+          </section>
+        </article>
 
-        {/* Parallax break */}
-        <ParallaxImage
-          src="/assets/cs-global-benefits/benefits_parallax_bg.webp"
-          alt=""
-          className="h-[600px] max-[600px]:h-[350px]"
-        />
-
-        {/* Goals */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>01 — Goals</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What <em className="font-normal italic text-gold">success</em>{" "}
-              looked like.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              With 96 countries and 80,000 employees in scope, we needed clear
-              outcomes to keep every decision anchored. Three goals shaped
-              everything we built.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <GoalCard
-                delay={0.1}
-                title="Centralize benefits information"
-                description="One clean, navigable destination for all benefits content — no more hunting across platforms."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>}
-              />
-              <GoalCard
-                delay={0.15}
-                title="Surface country-specific content"
-                description="Employees find what applies to them — not a wall of global information with no clear path to their region."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>}
-              />
-              <GoalCard
-                delay={0.2}
-                title="Support global and local initiatives"
-                description="A shared structure flexible enough to serve global programs and country-specific initiatives without duplicating work."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Constraints */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>02 — Constraints</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              Designing within{" "}
-              <em className="font-normal italic text-gold">reality</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              The scale of this project introduced constraints that
-              couldn&apos;t be designed around — only designed with.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ConstraintCard
-                delay={0.1}
-                title="Volume of content"
-                description="The sheer amount of content across 96 countries — each with its own structure, format, and level of completeness — made standardization the hardest part of the project."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg>}
-              />
-              <ConstraintCard
-                delay={0.15}
-                title="Finding subject matter experts"
-                description="Content owners varied by country and were often difficult to identify, reach, or hold accountable — making structured stakeholder coordination essential."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>}
-              />
-              <ConstraintCard
-                delay={0.2}
-                title="Country nuances"
-                description="Legal, cultural, and structural differences across 96 markets meant no two countries could be treated identically — every template had to flex without breaking."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Solution */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>03 — Solution</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              <em className="font-normal italic text-gold">One structure,</em>{" "}
-              built to flex.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[640px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              A templated portal that gave every country a consistent experience
-              while leaving room for the regional nuance that made each market
-              unique.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ConstraintCard
-                delay={0.1}
-                title="Templated approach"
-                description="Consistent layouts across all countries streamlined design, content production, and development — critical given the timeline and volume involved."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M21 12h-6"/></svg>}
-              />
-              <ConstraintCard
-                delay={0.15}
-                title="Global and local architecture"
-                description="A shared structure that surfaced global programs at the top level while routing employees to country-specific content without friction."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="9" x2="9" y1="21" y2="9" /></svg>}
-              />
-              <ConstraintCard
-                delay={0.2}
-                title="Phased rollout"
-                description="Phase 1 launched with 11 countries — enough to stress-test the template at scale before committing the full program to a single approach."
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Parallax break */}
-        <ParallaxImage
-          src="/assets/cs-global-benefits/benefits_parallax_bg.webp"
-          alt=""
-          className="h-[500px] max-[600px]:h-[300px]"
-        />
-
-        {/* Platform */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>04 — Platform</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-10 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              Designing within{" "}
-              <em className="font-normal italic text-gold">
-                AEM &amp; SharePoint
-              </em>
-            </Reveal>
-            <div className="flex flex-col gap-4">
-              <PlatformRow
-                delay={0.1}
-                challenge="Three separate platforms with no unified ownership"
-                response="Defined a central portal as the single source of truth, with Adobe Experience Manager as the primary delivery layer"
-              />
-              <PlatformRow
-                delay={0.15}
-                challenge="Content varying in format, freshness, and completeness across countries"
-                response="Created content templates and guidelines to standardize structure before production began"
-              />
-              <PlatformRow
-                delay={0.2}
-                challenge="Adobe Experience Manager limitations for country-level customization and localization"
-                response="Built functional pages as a stopgap while exploring future technologies like ServiceNow and Adobe Experience Manager out-of-the-box localization"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Key Decisions */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>05 — Key Decisions</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              How we navigated{" "}
-              <em className="font-normal italic text-gold">ambiguity</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              At global scale, every decision has downstream consequences. These
-              were the calls that shaped the project.
-            </Reveal>
-            <div className="flex flex-col gap-8">
-              <DecisionStory
-                delay={0.1}
-                title="Templates as a forcing function"
-                situation="With 96 countries, wildly varying content, and a tight timeline, custom design solutions for each market were never realistic. But committing to a single template felt like it would fail the countries with the most nuance."
-                call="We built a templated system with defined flex zones — consistent layout and structure across all countries, with space for regional content. This aligned design, content, and development on a single system instead of negotiating country by country."
-                outcome="The template held. Consistency came from the structure, not from forcing every country into the same content. It dramatically reduced design and development effort per country while still accommodating real regional differences."
-              />
-              <DecisionStory
-                delay={0.15}
-                title="Phase 1: eleven countries, not ninety-six"
-                situation="Stakeholders wanted global coverage fast. The temptation was to launch everything at once — but at this scale, a flawed approach deployed to 96 countries is a very expensive mistake."
-                call="We scoped Phase 1 to 11 countries. Enough to stress-test the template against real content variation, surface edge cases, and validate the approach before scaling. It gave us a feedback loop before the full program committed."
-                outcome="Phase 1 surfaced localization and content ownership gaps that would have compounded badly at full scale. Catching them in 11 countries made them manageable — and set the program up for a more confident rollout in subsequent phases."
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Impact */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>06 — Impact</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What it{" "}
-              <em className="font-normal italic text-gold">moved</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              The shift wasn&apos;t just visual — it changed how employees found
-              benefits information and how the organization managed it going
-              forward.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ImpactCard
-                delay={0.1}
-                title="Single destination"
-                before="Benefits scattered across intranet articles, SharePoint, and Adobe Experience Manager"
-                after="One central portal — consistently branded, navigable, and current"
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>}
-              />
-              <ImpactCard
-                delay={0.15}
-                title="Content brought current"
-                before="Outdated, unmanaged content with no clear ownership"
-                after="Updated content aligned with Cisco's AI initiative — the portal became the anchor for the company's benefits communication strategy"
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>}
-              />
-              <ImpactCard
-                delay={0.2}
-                title="Content lifecycle established"
-                before="No system for tracking or updating content over time"
-                after="Internal content management lifecycle tracker built — started in SharePoint, later migrated to Airtable — and adopted across the program"
-                icon={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Highlight Moment */}
-        <section className="bg-dark py-[120px] text-cream max-[900px]:py-20 max-[600px]:py-14 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 text-center max-[900px]:px-6">
-            <Reveal className="mb-6 text-[10px] uppercase tracking-[4px] text-gold">Highlight Moment</Reveal>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-[-2px]"
-            >
-              When the gap became{" "}
-              <em className="font-normal italic text-gold">
-                the deliverable
-              </em>
-              .
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mx-auto max-w-[640px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              Midway through, the bigger problem revealed itself — no one would
-              own the content after launch. Across 96 countries, there was no
-              system for tracking, updating, or retiring pages.
-              {" "}
-              So I built one. A SharePoint list became an Airtable system the
-              program adopted across all phases. The tool outlasted the project.
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Reflection */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-6">
-            <SectionLabel>Reflection</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-10 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What this{" "}
-              <em className="font-normal italic text-gold">taught</em> me.
-            </Reveal>
-            <div className="flex flex-col gap-8">
-              <ReflectionItem
-                delay={0.1}
-                heading="Legal compliance is non-negotiable"
-                body="We built experiences for GDPR countries that had to be reverted because they hadn't been vetted through Workforce Council. The lesson: compliance review isn't a final step — it has to happen before you build, not after."
-              />
-              <ReflectionItem
-                delay={0.15}
-                heading="You can't make everyone happy"
-                body="Balancing the needs of country representatives against global team priorities was genuinely complicated. It required sustained communication, a willingness to compromise, and the clarity to know when a decision had to be made anyway."
-              />
-              <ReflectionItem
-                delay={0.2}
-                heading="Localization is a design problem"
-                body="Handling language variables was harder than expected. Showing both languages on a page made them unwieldy. AI translation posed real legal risk if benefits information was misrepresented. There's no easy answer — and that tension needs to be designed for, not around."
-              />
-            </div>
-          </div>
-        </section>
-
-        <NextCaseStudy currentSlug="consolidating-ciscos-benefits-experience" />
+        <CaseStudyPager currentSlug={SLUG} />
       </main>
       <Footer />
     </>
