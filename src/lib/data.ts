@@ -32,35 +32,35 @@ export const projects: Project[] = [
     title: "Onboarding a new hiring platform",
     eyebrow: "Cisco",
     summary:
-      "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn't ready.", // COPY: AR-3 pending Tommy
-    meta: "Product Designer · 2025", // COPY: AR-4 pending Tommy
+      "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn’t ready.",
+    meta: "Lead Product Designer · 2025",
     image: "/assets/cs-hiring-overview/ui-preview.webp",
     alt: "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.",
     href: "/work/onboarding-a-new-hiring-platform",
     num: "01",
     category: "Enterprise UX · Cisco",
-    role: "Product Designer · Cisco · 2013–Present",
+    role: "Product Designer · Cisco · 2022–Present",
     titleAccent: "hiring platform",
     description:
-      "Led the onboarding experience for Cisco's global ATS migration. Zero disruption at go-live — and when the main site failed on launch day, a full mirror went live by morning.",
+      "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn’t ready.",
     cta: "Read case study →",
   },
   {
     slug: "consolidating-ciscos-benefits-experience",
-    title: "Consolidating Cisco's benefits experience",
+    title: "Consolidating Cisco’s benefits experience",
     eyebrow: "Cisco",
     summary:
-      "A new benefits experience and template system, live in 11 countries and rolling out to all 96.", // COPY: AR-2 pending Tommy
-    meta: "Product Designer · 2024–2025", // COPY: AR-4 pending Tommy
+      "A new benefits experience and template system, live in 11 countries and rolling out to all 96.",
+    meta: "Lead Product Designer · 2024–2025",
     image: "/assets/cs-global-benefits/cisco_benefits-collage.webp",
     alt: "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.",
     href: "/work/consolidating-ciscos-benefits-experience",
     num: "02",
     category: "Enterprise UX · Cisco",
-    role: "Product Designer · Cisco · 2013–Present",
-    titleAccent: "Cisco's",
+    role: "Product Designer · Cisco · 2022–Present",
+    titleAccent: "Cisco’s",
     description:
-      "Three fragmented platforms. 80,000+ employees across 96 countries. One portal, one source of truth — and a content lifecycle system built to outlast the project.",
+      "A new benefits experience and template system, live in 11 countries and rolling out to all 96.",
     cta: "Read case study →",
   },
 ];
@@ -159,7 +159,7 @@ export const testimonials: Testimonial[] = [
       { text: "‘magic’", strong: true },
       {
         // Ellipsis trim approved (H-10, H-11). Never reword.
-        text: "… He's a terrific communicator, speedy, and his talent is in knowing exactly what we're looking for, even more than we can.",
+        text: "… He’s a terrific communicator, speedy, and his talent is in knowing exactly what we’re looking for, even more than we can.",
       },
     ],
     name: "Jessica Lin",
@@ -169,7 +169,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     fragments: [
-      { text: "He's an " },
+      { text: "He’s an " },
       { text: "amazing person to lean on", strong: true },
       { text: " — not just for his talent, but for his ability to deliver in " },
       { text: "crunch time", strong: true },
@@ -228,10 +228,10 @@ export const testimonials: Testimonial[] = [
   {
     fragments: [
       {
-        text: "Tommy improves any project he touches. He's the definition of ",
+        text: "Tommy improves any project he touches. He’s the definition of ",
       },
       { text: "dedication", strong: true },
-      { text: " — and he always delivers work that's both " },
+      { text: " — and he always delivers work that’s both " },
       { text: "beautiful and strategically sound", strong: true },
       { text: "." },
     ],

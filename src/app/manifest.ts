@@ -4,7 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Tommy Truong — Product Designer",
     short_name: "Tommy Truong",
-    description: "Product designer, currently at Cisco Systems.", // COPY: M-2 pending Tommy
+    description:
+      "Product designer, currently at Cisco Systems. I lead design of People Central, bringing Cisco’s fragmented HR experience into one portal for every employee.",
     start_url: "/",
     display: "standalone",
     // Mirror `quiet-canvas` (manifest can't read CSS vars).

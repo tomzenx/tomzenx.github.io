@@ -25,7 +25,8 @@ const siteUrl =
 
 const title = "Tommy Truong — Product Designer";
 
-const description = "Product designer, currently at Cisco Systems."; // COPY: M-2 pending Tommy
+const description =
+  "Product designer, currently at Cisco Systems. I lead design of People Central, bringing Cisco’s fragmented HR experience into one portal for every employee.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
