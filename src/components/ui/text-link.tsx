@@ -1,0 +1,86 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+/**
+ * Every text link on the site (DD § 3.5).
+ * Color changes over 150ms; the underline appears instantly.
+ * Visited looks the same as unvisited (approved 2026-11-22).
+ */
+
+export type TextLinkVariant = "inline" | "standalone" | "quiet" | "nav";
+
+const variantClasses: Record<TextLinkVariant, string> = {
+  // Inside Prose. Always underlined: link vs ink is only 3.02:1.
+  inline: "text-quiet-link underline hover:text-quiet-link-hover",
+  // Tile CTA, footer email, "View all work", 404.
+  standalone: "text-quiet-link hover:text-quiet-link-hover hover:underline",
+  // Footer Resume/LinkedIn only. Never in running text.
+  quiet: "text-quiet-ink-secondary hover:text-quiet-ink hover:underline",
+  // Nav, breadcrumb.
+  nav: "text-quiet-ink hover:underline",
+};
+
+interface TextLinkProps {
+  href: string;
+  variant?: TextLinkVariant;
+  /** Appends an `aria-hidden` "›". Standalone links only. */
+  chevron?: boolean;
+  /** Opens in a new tab. Defaults to true for off-site http(s) URLs and PDFs. */
+  external?: boolean;
+  className?: string;
+  children: ReactNode;
+}
+
+const isOffsite = (href: string) => /^https?:\/\//i.test(href);
+const isPdf = (href: string) => /\.pdf($|[?#])/i.test(href);
+const isMailOrTel = (href: string) => /^(mailto|tel):/i.test(href);
+
+export function TextLink({
+  href,
+  variant = "inline",
+  chevron = false,
+  external,
+  className,
+  children,
+}: TextLinkProps) {
+  const opensNewTab = external ?? (isOffsite(href) || isPdf(href));
+  const usesAnchor = opensNewTab || isOffsite(href) || isPdf(href) || isMailOrTel(href);
+
+  const classes = cn(
+    "decoration-1 underline-offset-4 transition-colors duration-150",
+    variantClasses[variant],
+    className,
+  );
+
+  const content = (
+    <>
+      {children}
+      {chevron && (
+        // inline-block keeps the underline off the chevron (Apple behavior).
+        <span aria-hidden="true" className="inline-block ps-1">
+          ›
+        </span>
+      )}
+      {opensNewTab && <span className="sr-only"> (opens in new tab)</span>}
+    </>
+  );
+
+  if (usesAnchor) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        {...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes}>
+      {content}
+    </Link>
+  );
+}
