@@ -50,6 +50,10 @@ export function TextLink({
   const classes = cn(
     "decoration-1 underline-offset-4 transition-colors duration-150",
     variantClasses[variant],
+    // One box for the focus ring: an inline <a> with an inline-block chevron
+    // outlines as two fragments. Not inline-flex: blockified flex children would
+    // take the underline, and it would run under the ›.
+    chevron && "inline-block",
     className,
   );
 

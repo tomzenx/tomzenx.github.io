@@ -99,7 +99,9 @@ export default function RootLayout({
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
       </head>
-      <body className="min-h-screen overflow-x-hidden bg-quiet-canvas font-quiet text-quiet-ink antialiased">
+      {/* flex-col + <main className="flex-1"> on short pages (404 today) pins the
+          footer to the bottom edge. */}
+      <body className="flex min-h-screen flex-col overflow-x-hidden bg-quiet-canvas font-quiet text-quiet-ink antialiased">
         <a
           href="#main-content"
           className="fixed -top-24 left-4 z-60 rounded-quiet-full bg-quiet-accent px-4 py-2 text-quiet-caption font-semibold text-quiet-ink-inverse focus:top-4"

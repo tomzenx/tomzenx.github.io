@@ -23,6 +23,18 @@ interface BeforeAfterProps {
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 
+// Slider keys (WAI-ARIA slider pattern): 2% per arrow, 10% per page.
+const KEY_STEPS: Record<string, (p: number) => number> = {
+  ArrowLeft: (p) => p - 2,
+  ArrowDown: (p) => p - 2,
+  ArrowRight: (p) => p + 2,
+  ArrowUp: (p) => p + 2,
+  PageDown: (p) => p - 10,
+  PageUp: (p) => p + 10,
+  Home: () => 0,
+  End: () => 100,
+};
+
 export function BeforeAfter({
   beforeSrc,
   afterSrc,
@@ -44,6 +56,8 @@ export function BeforeAfter({
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
+      // Primary button only: right/middle click shouldn't start a drag.
+      if (e.button !== 0) return;
       setIsDragging(true);
       updatePosition(e.clientX);
       e.currentTarget.setPointerCapture(e.pointerId);
@@ -60,22 +74,12 @@ export function BeforeAfter({
 
   const handlePointerUp = useCallback(() => setIsDragging(false), []);
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    const step: Record<string, (p: number) => number> = {
-      ArrowLeft: (p) => p - 2,
-      ArrowDown: (p) => p - 2,
-      ArrowRight: (p) => p + 2,
-      ArrowUp: (p) => p + 2,
-      PageDown: (p) => p - 10,
-      PageUp: (p) => p + 10,
-      Home: () => 0,
-      End: () => 100,
-    };
-    const move = step[e.key];
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const move = KEY_STEPS[e.key];
     if (!move) return;
     e.preventDefault();
     setPosition((p) => clamp(move(p)));
-  }, []);
+  };
 
   const rounded = Math.round(position);
   const hasCaption = typeof caption === "string" && caption.trim().length > 0;

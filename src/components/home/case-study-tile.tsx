@@ -61,7 +61,9 @@ export function CaseStudyTile({
         </p>
       </div>
 
-      <div className="mx-auto mt-12 max-w-quiet-wide overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg">
+      {/* pointer-events-none: the hover scale makes the image paint above the
+          stretched ::after, which would otherwise swallow clicks on the image. */}
+      <div className="pointer-events-none mx-auto mt-12 max-w-quiet-wide overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg">
         <Image
           src={image.src}
           alt={image.alt}

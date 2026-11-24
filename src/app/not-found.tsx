@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <>
       <Nav />
-      <main id="main-content" className="pb-quiet-section">
+      <main id="main-content" className="flex-1 pb-quiet-section">
         <PageHero
           title="This page wandered off."
           lede="This link moved or never existed. Let’s get you back to the work."
