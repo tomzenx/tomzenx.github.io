@@ -17,8 +17,8 @@ const variantClasses: Record<TextLinkVariant, string> = {
   standalone: "text-quiet-link hover:text-quiet-link-hover hover:underline",
   // Footer Resume/LinkedIn only. Never in running text.
   quiet: "text-quiet-ink-secondary hover:text-quiet-ink hover:underline",
-  // Nav, breadcrumb.
-  nav: "text-quiet-ink hover:underline",
+  // Nav, breadcrumb. The current page stays underlined.
+  nav: "text-quiet-ink hover:underline aria-[current=page]:underline",
 };
 
 interface TextLinkProps {
@@ -29,6 +29,8 @@ interface TextLinkProps {
   /** Opens in a new tab. Defaults to true for off-site http(s) URLs and PDFs. */
   external?: boolean;
   className?: string;
+  /** Marks the current page (nav). The `nav` variant keeps it underlined. */
+  "aria-current"?: "page";
   children: ReactNode;
 }
 
@@ -42,6 +44,7 @@ export function TextLink({
   chevron = false,
   external,
   className,
+  "aria-current": ariaCurrent,
   children,
 }: TextLinkProps) {
   const opensNewTab = external ?? (isOffsite(href) || isPdf(href));
@@ -75,6 +78,7 @@ export function TextLink({
       <a
         href={href}
         className={classes}
+        aria-current={ariaCurrent}
         {...(opensNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {content}
@@ -83,7 +87,7 @@ export function TextLink({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} aria-current={ariaCurrent}>
       {content}
     </Link>
   );

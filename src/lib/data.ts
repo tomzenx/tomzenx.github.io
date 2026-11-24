@@ -1,3 +1,10 @@
+/** Contact links: nav, footer, JSON-LD. One source of truth. */
+export const contact = {
+  email: "tomzenx@gmail.com",
+  linkedin: "https://linkedin.com/in/tomzenx",
+  resume: "/assets/tommy-resume.pdf",
+} as const;
+
 export type Project = {
   slug: string;
   /** Sentence case (T8). */

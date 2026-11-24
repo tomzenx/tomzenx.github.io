@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import { disciplines } from "@/lib/data";
+import { contact, disciplines } from "@/lib/data";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -75,7 +75,7 @@ const personJsonLd = {
   name: "Tommy Truong",
   jobTitle: "Product Designer",
   url: siteUrl,
-  sameAs: ["https://linkedin.com/in/tomzenx"],
+  sameAs: [contact.linkedin],
   worksFor: { "@type": "Organization", name: "Cisco" },
   description,
   // Mirrors the visible /about Disciplines (hidden ones excluded; P4).
@@ -100,8 +100,8 @@ export default function RootLayout({
           <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
         </noscript>
       </head>
-      {/* flex-col + <main className="flex-1"> on short pages (404 today) pins the
-          footer to the bottom edge. */}
+      {/* flex-col + <main className="flex-1"> (404, home) pins the footer to the
+          bottom edge on short pages. */}
       <body className="flex min-h-screen flex-col overflow-x-hidden bg-quiet-canvas font-quiet text-quiet-ink antialiased">
         <a
           href="#main-content"

@@ -47,7 +47,7 @@ export function CaseStudyTile({
       <div className="mx-auto max-w-quiet-headline">
         <p className="text-quiet-body font-semibold text-quiet-ink-secondary">{eyebrow}</p>
         <h3 className="mt-2 text-quiet-h1 text-balance text-quiet-ink">{title}</h3>
-        <p className="mt-3 text-quiet-body-lg text-quiet-ink">{summary}</p>
+        <p className="mt-3 text-quiet-body-lg text-pretty text-quiet-ink">{summary}</p>
         {meta && <p className="mt-2 text-quiet-body-sm text-quiet-ink-secondary">{meta}</p>}
         <p className="mt-5 text-quiet-body-lg">
           <TextLink
@@ -56,7 +56,12 @@ export function CaseStudyTile({
             chevron
             className="group-hover:underline group-focus-within:underline after:absolute after:inset-0"
           >
-            View case study<span className="sr-only">: {title}</span>
+            {/* The name comes from one sr-only text node, not visible + sr-only
+                fragments: Chrome inserts a space at the absolutely-positioned
+                span boundary ("View case study : …"). Visible text is a prefix
+                of the name, so label-in-name (WCAG 2.5.3) holds. */}
+            <span aria-hidden="true">View case study</span>
+            <span className="sr-only">{`View case study: ${title}`}</span>
           </TextLink>
         </p>
       </div>
