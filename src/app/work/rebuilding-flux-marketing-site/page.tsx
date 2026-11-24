@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   description:
     "An engineering intelligence platform deserved a marketing surface that read the part. Brand, design system, and a custom Next.js build from scratch.",
   alternates: { canonical: "/work/rebuilding-flux-marketing-site" },
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Rebuilding Flux's Marketing Site",
     description:
