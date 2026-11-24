@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/assets/cs-hiring-overview/ui-preview.webp",
-        width: 1200,
-        height: 630,
+        width: 1920,
+        height: 1080,
         alt: "Tommy Truong — selected work",
       },
     ],

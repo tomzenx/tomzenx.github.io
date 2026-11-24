@@ -4,11 +4,12 @@ import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronsLeftRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 
 /**
  * Before/after comparison slider (DD § 3.19).
  * Prop API is frozen (`beforeSrc`, `afterSrc`, `beforeLabel`, `afterLabel`,
- * `alt`): the tabled Flux page uses it. `caption` is additive.
+ * `alt`): the tabled Flux page uses it. `caption` and `className` are additive.
  */
 
 interface BeforeAfterProps {
@@ -19,6 +20,8 @@ interface BeforeAfterProps {
   alt: string;
   /** One sentence. Empty or missing → no `<figcaption>`. */
   caption?: string;
+  /** Layout overrides only (e.g. `mb-0` at the end of a band), merged onto the figure. */
+  className?: string;
 }
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -42,6 +45,7 @@ export function BeforeAfter({
   afterLabel,
   alt,
   caption,
+  className,
 }: BeforeAfterProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(50);
@@ -85,7 +89,7 @@ export function BeforeAfter({
   const hasCaption = typeof caption === "string" && caption.trim().length > 0;
 
   return (
-    <Reveal as="figure" className="mx-auto my-16 max-w-quiet-wide">
+    <Reveal as="figure" className={cn("mx-auto my-16 max-w-quiet-wide", className)}>
       {/* Labels sit outside the image, always visible. */}
       <div className="mb-3 flex justify-between gap-4 text-quiet-body-sm text-quiet-ink-secondary">
         <span>{beforeLabel}</span>
@@ -100,7 +104,7 @@ export function BeforeAfter({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={rounded}
-        aria-valuetext={`${rounded}% ${beforeLabel}`}
+        aria-valuetext={`${rounded}% ${beforeLabel}, ${100 - rounded}% ${afterLabel}`}
         className="relative aspect-video cursor-col-resize touch-pan-y select-none overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

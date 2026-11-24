@@ -19,7 +19,7 @@ interface PageHeroProps {
   title: string;
   lede?: ReactNode;
   meta?: MetaItem[];
-  image?: { src: string; alt: string; caption?: string };
+  image?: { src: string; alt: string; caption?: string; /** Canvas-alt plate for screenshots with white edges. */ plate?: boolean };
   /** Rendered after the lede (e.g. the 404 "Back to home" link). */
   children?: ReactNode;
 }
@@ -65,6 +65,7 @@ export function PageHero({ breadcrumb, eyebrow, title, lede, meta, image, childr
           src={image.src}
           alt={image.alt}
           caption={image.caption}
+          plate={image.plate}
           width="wide"
           priority
           className="mt-16 mb-0"
