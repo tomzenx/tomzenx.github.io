@@ -1,542 +1,388 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { Reveal } from "@/components/ui/reveal";
-import { ParallaxImage } from "@/components/ui/parallax-image";
+import { PageHero } from "@/components/ui/page-hero";
+import type { MetaItem } from "@/components/ui/meta-block";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Prose } from "@/components/ui/prose";
 import { BeforeAfter } from "@/components/ui/before-after";
-import {
-  StatCard,
-  Callout,
-  SectionLabel,
-  GoalCard,
-  ConstraintCard,
-  PlatformRow,
-  DecisionStory,
-  ImpactCard,
-  ReflectionItem,
-} from "@/components/case-study/cards";
-import { NextCaseStudy } from "@/components/case-study/next-case-study";
+import { Insight } from "@/components/case-study/insight";
+import { PointList, type PointItem } from "@/components/case-study/point-list";
+import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
+import { CaseStudyPager } from "@/components/case-study/case-study-pager";
+
+const SLUG = "onboarding-a-new-hiring-platform";
+const TITLE = "Onboarding a new hiring platform";
+const LEDE = "When a global hiring platform changed overnight, clarity became the product.";
+const OG_DESCRIPTION =
+  "Led the onboarding experience for Cisco’s global ATS migration. When the main site wasn’t ready on launch day, a SharePoint backup was live by morning.";
+const HERO_IMAGE = "/assets/cs-hiring-overview/ui-preview.webp";
+const HERO_ALT =
+  "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.";
 
 export const metadata: Metadata = {
-  title: "Onboarding a New Hiring Platform — Tommy Truong",
-  description:
-    "When a global hiring platform changed overnight, clarity became the product.",
-  alternates: { canonical: "/work/onboarding-a-new-hiring-platform" },
+  title: `${TITLE} — Tommy Truong`,
+  description: LEDE,
+  alternates: { canonical: `/work/${SLUG}` },
   openGraph: {
-    title: "Onboarding a New Hiring Platform",
-    description:
-      "Led the onboarding experience for Cisco's global ATS migration. Zero disruption at go-live.",
-    url: "/work/onboarding-a-new-hiring-platform",
-    images: ["/assets/cs-hiring-overview/ui-preview.webp"],
+    type: "article",
+    siteName: "Tommy Truong",
+    title: TITLE,
+    description: OG_DESCRIPTION,
+    url: `/work/${SLUG}`,
+    images: [{ url: HERO_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
   },
 };
+
+// Hero Year/Role/Process + Overview Users/Scope/Platforms, merged (project-spec § 3.3 rule 3).
+const meta: MetaItem[] = [
+  { label: "Year", value: "2025" },
+  { label: "Role", value: "Lead Product Designer" },
+  { label: "Process", value: "End-to-end" },
+  { label: "Users", value: "Recruiters, Hiring Managers, Interviewers" },
+  { label: "Scope", value: "Training + Process + Platform onboarding" },
+  {
+    label: "Platforms",
+    value:
+      "Avature → Phenom (recruiting), Adobe Experience Manager → ServiceNow (onboarding site)",
+  },
+];
+
+const goals: PointItem[] = [
+  {
+    title: "Centralize resources",
+    body: "One destination for everything — training, workflows, frequently asked questions, and role-specific guidance.",
+  },
+  {
+    title: "Reduce confusion & support tickets",
+    body: "Design that answered questions before they were asked, reducing load on human resources support channels.",
+  },
+  {
+    title: "Ensure seamless transition",
+    body: "Employees were equipped and confident on day one.",
+  },
+];
+
+const constraints: PointItem[] = [
+  {
+    title: "Short runway",
+    body: "Launch was weeks away when the project kicked off. Design, content, and development had to move simultaneously with no room for iteration cycles.",
+  },
+  {
+    title: "Delayed content",
+    body: "Training materials and process documentation were still being written while the platform was being designed — requiring templates that could hold incomplete states gracefully.",
+  },
+  {
+    title: "Platform migration",
+    body: "Moving from Adobe Experience Manager to ServiceNow mid-project meant building for a platform the development team had never touched — limiting what was technically possible and forcing simpler UI decisions.",
+  },
+];
+
+const solution: PointItem[] = [
+  {
+    title: "Designed for roles, not systems",
+    body: "Each user type got a tailored entry point — removing irrelevant information and letting them focus on what mattered to their workflow.",
+  },
+  {
+    title: "Reducing cognitive overload",
+    body: "Dense paragraphs buried in SharePoint became scannable sections, numbered steps, and clear hierarchy. Less was more.",
+  },
+  {
+    title: "Designing for speed & scale",
+    body: "Reusable templates allowed faster implementation and handled incomplete content gracefully — critical when copy was still arriving right up to launch.",
+  },
+];
+
+const platform: DetailItem[] = [
+  {
+    parts: [
+      { label: "Challenge", body: "Platform limitations on custom UI" },
+      { label: "Response", body: "Simplified the UI to what the platform could reliably support" },
+    ],
+  },
+  {
+    parts: [
+      { label: "Challenge", body: "First-time development team on ServiceNow" },
+      { label: "Response", body: "Reduced complexity to protect development timelines" },
+    ],
+  },
+  {
+    parts: [
+      { label: "Challenge", body: "Limited component flexibility" },
+      { label: "Response", body: "Prioritized reliability over visual polish" },
+    ],
+  },
+];
+
+const decisions: DetailItem[] = [
+  {
+    title: "Lean into constraints, don’t fight them",
+    parts: [
+      {
+        label: "Situation",
+        body: "ServiceNow’s limited component library made it tempting to push for workarounds and custom builds to match the original design vision.",
+      },
+      {
+        label: "Decision",
+        body: "We chose to design within what the platform could reliably do — simplifying the interface rather than compounding the technical risk that was already there.",
+      },
+      {
+        label: "Outcome",
+        body: "We didn’t ship on time and there were technical delays, but keeping the design simple meant we mitigated as many issues as we could. A simpler design that partially works beats a richer design that doesn’t work at all.",
+      },
+    ],
+  },
+  {
+    title: "Open lines of communication",
+    parts: [
+      {
+        label: "Situation",
+        body: "Two platforms migrating in parallel — the hiring platform and the corporate web platform. Blockers in one stalled the other, and weekly status meetings were too slow to keep up.",
+      },
+      {
+        label: "Decision",
+        body: "We opened a direct line to stakeholders and surfaced every blocker the moment it appeared — no batching, no waiting for the next standup.",
+      },
+      {
+        label: "Outcome",
+        body: "Issues moved to remedy in hours, not weeks. Neither migration waited on the other.",
+      },
+    ],
+  },
+  {
+    title: "Design for incomplete states from the start",
+    parts: [
+      {
+        label: "Situation",
+        body: "Content was still being written during design. Early templates assumed full content — which meant they broke visually the moment real copy arrived.",
+      },
+      {
+        label: "Decision",
+        body: "We redesigned every template to look intentional with two items or ten, and to handle missing fields. We also provided content guidelines and character counts for each component, so copy arrived already shaped to fit.",
+      },
+      {
+        label: "Outcome",
+        body: "This removed a whole category of end-stage fixes and gave the development team stable, predictable components to build against.",
+      },
+    ],
+  },
+];
+
+const impact: DetailItem[] = [
+  {
+    title: "Single destination",
+    parts: [
+      { label: "Before", body: "Information scattered across five tools" },
+      { label: "After", body: "Single role-based destination for every user type" },
+    ],
+  },
+  {
+    title: "Fewer support requests",
+    parts: [
+      { label: "Before", body: "Human resources support channels flooded during transition" },
+      {
+        label: "After",
+        body: "Reduced dependency on support — answers built into the experience",
+      },
+    ],
+  },
+  {
+    title: "Confident on day one",
+    parts: [
+      { label: "Before", body: "High anxiety heading into go-live" },
+      { label: "After", body: "Employees confident and equipped on day one" },
+    ],
+  },
+];
+
+const reflection: PointItem[] = [
+  {
+    title: "Design within constraints",
+    body: "Limitations sharpen thinking. The best solutions in this project came from working with what was possible, not fighting for what was ideal.",
+  },
+  {
+    title: "Simplicity scales better than complexity",
+    body: "Every time we reduced friction for one user, it reduced it for all of them.",
+  },
+  {
+    title: "Stakeholder alignment is part of the product",
+    body: "The deliverable wasn’t just the site. It was the shared clarity we built along the way.",
+  },
+];
+
+const chapter = "px-quiet-gutter pt-quiet-section";
 
 export default function HiringPlatformCaseStudy() {
   return (
     <>
       <Nav />
-      <main id="main-content">
-        {/* Hero */}
-        <section className="bg-dark-hero pt-[100px] pb-[120px] text-cream max-[900px]:pb-20 max-[600px]:pb-16 max-[600px]:px-5">
-          {/* Breadcrumb */}
-          <nav
-            className="mx-auto mb-16 max-w-[1200px] px-12 max-[900px]:px-6 max-[600px]:mb-12 max-[600px]:px-5"
-            aria-label="Breadcrumb"
+      <main id="main-content" className="flex-1">
+        <article>
+          <PageHero
+            breadcrumb={[
+              { label: "Home", href: "/" },
+              { label: "Work", href: "/#work" },
+            ]}
+            eyebrow="Cisco"
+            title={TITLE}
+            lede={LEDE}
+            meta={meta}
+            image={{
+              src: HERO_IMAGE,
+              alt: HERO_ALT,
+              caption:
+                "The onboarding hub gave each role, from hiring leaders to interviewers, its own entry point.",
+            }}
+          />
+
+          <section id="overview" aria-labelledby="overview-heading" className={chapter}>
+            <SectionHeading id="overview-heading" title="Overview" />
+            <Prose className="mt-12">
+              <p>
+                Cisco was moving its global recruiting platform from Avature to Phenom, and every
+                recruiter, hiring manager, and interviewer was affected. I owned the onboarding
+                experience: centralized training and role-based content. It lived on a site that
+                was moving too, from Adobe Experience Manager to ServiceNow, mid-project.
+              </p>
+            </Prose>
+          </section>
+
+          <section id="problem" aria-labelledby="problem-heading" className={chapter}>
+            <SectionHeading
+              id="problem-heading"
+              eyebrow="The problem"
+              title="Five tools. One confused recruiter."
+            />
+            <Prose className="mt-12">
+              <p>
+                The information employees needed to navigate the transition was scattered across
+                multiple SharePoint sites, email threads, and undocumented tribal knowledge. There
+                was no single source of truth — and the stakes were high.
+              </p>
+              <ul role="list">
+                <li>Information everywhere</li>
+                <li>No single source of truth</li>
+                <li>High confusion during transition</li>
+                <li>
+                  <strong>Risk to hiring pipeline</strong>
+                </li>
+              </ul>
+            </Prose>
+          </section>
+
+          <Insight>A confused recruiter means a delayed hire.</Insight>
+
+          {/* Full pt after the Insight's py: the extra air is the intended pause (spec). */}
+          <section id="goals" aria-labelledby="goals-heading" className={chapter}>
+            <SectionHeading
+              id="goals-heading"
+              eyebrow="Goals"
+              title="What success looked like."
+              intro="The project had no shortage of opinions about what to build. We scoped it to three measurable outcomes so every design decision had something to answer to."
+            />
+            <PointList items={goals} className="mt-12" />
+          </section>
+
+          <section id="constraints" aria-labelledby="constraints-heading" className={chapter}>
+            <SectionHeading
+              id="constraints-heading"
+              eyebrow="Constraints"
+              title="Short runway. Late content. A new platform."
+              intro="None of these were surprises — they were the environment. Good design meant accounting for them from day one rather than working around them later."
+            />
+            <PointList items={constraints} className="mt-12" />
+          </section>
+
+          <section id="solution" aria-labelledby="solution-heading" className={chapter}>
+            <SectionHeading
+              id="solution-heading"
+              eyebrow="Solution"
+              title="Role-based clarity at every entry point."
+              intro="A role-based onboarding hub with curated training, workflows, and resources — designed so each user only ever saw what they needed. No noise. No guesswork."
+            />
+            <PointList items={solution} className="mt-12" />
+          </section>
+
+          <section id="platform" aria-labelledby="platform-heading" className={chapter}>
+            <SectionHeading
+              id="platform-heading"
+              eyebrow="Platform"
+              title="Designing within ServiceNow"
+            />
+            <DetailList items={platform} partsLayout="columns" className="mt-12" />
+          </section>
+
+          <section id="key-decisions" aria-labelledby="key-decisions-heading" className={chapter}>
+            <SectionHeading
+              id="key-decisions-heading"
+              eyebrow="Key decisions"
+              title="How we navigated ambiguity."
+              intro="Every project hits moments where the right move isn’t obvious. These were ours — and why we made the calls we did."
+            />
+            <DetailList items={decisions} className="mt-12" />
+          </section>
+
+          {/* T2: Highlight before Impact. The page's one canvas-alt band. */}
+          <section
+            id="highlight"
+            aria-labelledby="highlight-heading"
+            className="mt-quiet-section bg-quiet-canvas-alt px-quiet-gutter py-quiet-section"
           >
-            <ol className="flex list-none gap-2 text-[11px] uppercase tracking-[2px] text-text-muted">
-              <li>
-                <Link href="/" className="text-gold no-underline hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li className="before:mr-2 before:text-text-faint before:content-['/']">
-                <Link
-                  href="/#work"
-                  className="text-gold no-underline hover:underline"
-                >
-                  Work
-                </Link>
-              </li>
-              <li
-                className="before:mr-2 before:text-text-faint before:content-['/']"
-                aria-current="page"
-              >
-                Onboarding a New Hiring Platform
-              </li>
-            </ol>
-          </nav>
-          <div className="mx-auto max-w-[1200px] px-12 max-[900px]:px-6">
-            <div className="text-center">
-              <Reveal className="mb-4 text-[11px] uppercase tracking-[3px] text-gold">
-                Cisco
-              </Reveal>
-              <Reveal
-                as="h1"
-                delay={0.1}
-                className="mb-5 font-serif text-[length:var(--font-size-section)] font-bold leading-none tracking-[var(--tracking-section)]"
-              >
-                Onboarding a New
-                <br />
-                <em className="font-normal italic text-gold">
-                  Hiring Platform
-                </em>
-              </Reveal>
-              <Reveal
-                as="p"
-                delay={0.2}
-                className="mx-auto mb-10 max-w-[560px] text-base leading-[1.8] text-text-muted"
-              >
-                When a global hiring platform changed overnight, clarity became
-                the product.
-              </Reveal>
-              <Reveal delay={0.3}>
-                <div className="mx-auto flex max-w-[540px] gap-px bg-dark-border max-[900px]:max-w-full max-[900px]:flex-col">
-                  <StatCard label="Year" value="2025" />
-                  <StatCard label="Role" value="Lead Product Designer" />
-                  <StatCard label="Process" value="End-to-end" />
-                </div>
-              </Reveal>
-            </div>
-          </div>
-          <Reveal direction="scale" delay={0.4}>
-            <div className="mx-auto mt-16 max-w-[1100px] px-12 max-[900px]:px-6 max-[600px]:px-5">
-              <Image
-                src="/assets/cs-hiring-overview/ui-preview.webp"
-                alt="Hiring platform UI overview"
-                width={1200}
-                height={675}
-                className="w-full rounded-lg"
-                preload
-                sizes="(max-width: 900px) 100vw, 1100px"
-              />
-            </div>
-          </Reveal>
-        </section>
+            <SectionHeading
+              id="highlight-heading"
+              eyebrow="Highlight moment"
+              title="When things didn’t go as planned."
+            />
+            <Prose className="mt-12">
+              <p>
+                The main site wasn’t ready on launch day. Rather than delay or push forward with a
+                broken experience, I built a fully mirrored backup on SharePoint overnight — same
+                structure, same content, fully functional. Employees never knew anything was
+                wrong.
+              </p>
+            </Prose>
+            {/* BeforeAfter is its own Reveal figure: no outer Reveal (DD § 3.19). No caption (CH-9). */}
+            <BeforeAfter
+              beforeSrc="/assets/cs-hiring-overview/sharepoint-screen-capture.webp"
+              afterSrc="/assets/cs-hiring-overview/servicenow-screen-capture.webp"
+              beforeLabel="SharePoint backup"
+              afterLabel="ServiceNow"
+              alt="Platform comparison"
+              className="mb-0"
+            />
+          </section>
 
-        {/* Overview */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-6">
-            <SectionLabel>Overview</SectionLabel>
-            <Reveal delay={0.1}>
-              <div className="mb-10 flex gap-px bg-dark-border max-[900px]:flex-col">
-                <StatCard
-                  label="Users"
-                  value="Recruiters, Hiring Managers, Interviewers"
-                />
-                <StatCard
-                  label="Scope"
-                  value="Training + Process + Platform onboarding"
-                />
-                <StatCard
-                  label="Platforms"
-                  value="Adobe Experience Manager → ServiceNow"
-                />
-              </div>
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="text-[15px] leading-[1.85] text-text-muted"
-            >
-              Cisco was migrating its global recruiting platform from Avature to
-              Phenom — every recruiter, hiring manager, and interviewer
-              affected. I owned the onboarding experience: centralized training,
-              role-based content, and a platform built to survive a live
-              migration.
-            </Reveal>
-          </div>
-        </section>
+          <section id="impact" aria-labelledby="impact-heading" className={chapter}>
+            <SectionHeading
+              id="impact-heading"
+              eyebrow="Impact"
+              title="What it moved."
+              intro="The shift wasn’t just visual — it changed how people found information, got help, and experienced the transition."
+            />
+            <DetailList items={impact} layout="grid" className="mt-12" />
+          </section>
 
-        {/* Problem */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>The Problem</SectionLabel>
-            <div className="grid grid-cols-2 gap-12 max-[900px]:grid-cols-1 max-[900px]:gap-10">
-              <div>
-                <Reveal
-                  as="h2"
-                  delay={0.1}
-                  className="mb-5 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-                >
-                  <em className="font-normal italic text-gold">Five tools.</em>{" "}
-                  One confused recruiter.
-                </Reveal>
-                <Reveal
-                  as="p"
-                  delay={0.2}
-                  className="text-[15px] leading-[1.85] text-text-muted"
-                >
-                  The information employees needed to navigate the transition was
-                  scattered across multiple SharePoint sites, email threads, and
-                  undocumented tribal knowledge. There was no single source of
-                  truth — and the stakes were high. A confused recruiter means a
-                  delayed hire.
-                </Reveal>
-              </div>
-              <div className="flex flex-col gap-3">
-                <Reveal delay={0.15}>
-                  <Callout>Information everywhere</Callout>
-                </Reveal>
-                <Reveal delay={0.2}>
-                  <Callout>No single source of truth</Callout>
-                </Reveal>
-                <Reveal delay={0.25}>
-                  <Callout>High confusion during transition</Callout>
-                </Reveal>
-                <Reveal delay={0.3}>
-                  <Callout danger>Risk to hiring pipeline</Callout>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
+          <section
+            id="reflection"
+            aria-labelledby="reflection-heading"
+            className={`${chapter} pb-quiet-section`}
+          >
+            <SectionHeading
+              id="reflection-heading"
+              eyebrow="Reflection"
+              title="What this taught me."
+            />
+            <PointList items={reflection} layout="stack" className="mt-12" />
+          </section>
+        </article>
 
-        {/* Parallax break */}
-        <ParallaxImage
-          src="/assets/cs-hiring-overview/hiring_parallax_bg.webp"
-          alt=""
-          className="h-[600px] max-[600px]:h-[350px]"
-        />
-
-        {/* Goals */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>01 — Goals</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What <em className="font-normal italic text-gold">success</em>{" "}
-              looked like.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              The project had no shortage of opinions about what to build. We
-              scoped it to three measurable outcomes so every design decision had
-              something to answer to.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <GoalCard
-                delay={0.1}
-                title="Centralize resources"
-                description="One destination for everything — training, workflows, frequently asked questions, and role-specific guidance."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg>}
-              />
-              <GoalCard
-                delay={0.15}
-                title="Reduce confusion & support tickets"
-                description="Design that answered questions before they were asked, reducing load on human resources support channels."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.9 4.9 4.2 4.2"/><path d="m14.8 14.8 4.3 4.3"/><path d="m14.8 9.2 4.3-4.3"/><path d="m4.9 19.1 4.2-4.2"/></svg>}
-              />
-              <GoalCard
-                delay={0.2}
-                title="Ensure seamless transition"
-                description="Zero disruption at go-live. Employees were equipped and confident on day one."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Constraints */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>02 — Constraints</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              Designing within{" "}
-              <em className="font-normal italic text-gold">reality</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              None of these were surprises — they were the environment. Good
-              design meant accounting for them from day one rather than working
-              around them later.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ConstraintCard
-                delay={0.1}
-                title="Short runway"
-                description="Launch was weeks away when the project kicked off. Design, content, and development had to move simultaneously with no room for iteration cycles."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></svg>}
-              />
-              <ConstraintCard
-                delay={0.15}
-                title="Delayed content"
-                description="Training materials and process documentation were still being written while the platform was being designed — requiring templates that could hold incomplete states gracefully."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg>}
-              />
-              <ConstraintCard
-                delay={0.2}
-                title="Platform migration"
-                description="Moving from Adobe Experience Manager to ServiceNow mid-project meant building for a platform the development team had never touched — limiting what was technically possible and forcing simpler UI decisions."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="22" x2="2" y1="12" y2="12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /><line x1="6" x2="6.01" y1="16" y2="16" /><line x1="10" x2="10.01" y1="16" y2="16" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Solution */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>03 — Solution</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              <em className="font-normal italic text-gold">
-                Role-based clarity
-              </em>{" "}
-              at every entry point.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[640px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              A role-based onboarding hub with curated training, workflows, and
-              resources — designed so each user only ever saw what they needed.
-              No noise. No guesswork.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ConstraintCard
-                delay={0.1}
-                title="Designed for roles, not systems"
-                description="Each user type got a tailored entry point — removing irrelevant information and letting them focus on what mattered to their workflow."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>}
-              />
-              <ConstraintCard
-                delay={0.15}
-                title="Reducing cognitive overload"
-                description="Dense paragraphs buried in SharePoint became scannable sections, numbered steps, and clear hierarchy. Less was more."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 12H3"/><path d="M16 6H3"/><path d="M16 18H3"/><path d="M21 12h-6"/></svg>}
-              />
-              <ConstraintCard
-                delay={0.2}
-                title="Designing for speed & scale"
-                description="Reusable templates allowed faster implementation and handled incomplete content gracefully — critical when copy was still arriving right up to launch."
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Parallax break */}
-        <ParallaxImage
-          src="/assets/cs-hiring-overview/hiring_parallax_bg.webp"
-          alt=""
-          className="h-[500px] max-[600px]:h-[300px]"
-        />
-
-        {/* Platform */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>04 — Platform</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-10 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              Designing within{" "}
-              <em className="font-normal italic text-gold">ServiceNow</em>
-            </Reveal>
-            <div className="flex flex-col gap-4">
-              <PlatformRow
-                delay={0.1}
-                challenge="Platform limitations on custom UI"
-                response="Simplified the UI to what the platform could reliably support"
-              />
-              <PlatformRow
-                delay={0.15}
-                challenge="First-time development team on ServiceNow"
-                response="Reduced complexity to protect development timelines"
-              />
-              <PlatformRow
-                delay={0.2}
-                challenge="Limited component flexibility"
-                response="Prioritized reliability over visual polish"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Key Decisions */}
-        <section className="bg-dark py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>05 — Key Decisions</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              How we navigated{" "}
-              <em className="font-normal italic text-gold">ambiguity</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              Every project hits moments where the right move isn&apos;t
-              obvious. These were ours — and why we made the calls we did.
-            </Reveal>
-            <div className="flex flex-col gap-8">
-              <DecisionStory
-                delay={0.1}
-                title="Lean into constraints, don't fight them"
-                situation="ServiceNow's limited component library made it tempting to push for workarounds and custom builds to match the original design vision."
-                call="We chose to design within what the platform could reliably do — simplifying the interface rather than compounding the technical risk that was already there."
-                outcome="We didn't ship on time and there were technical delays, but keeping the design simple meant we mitigated as many issues as we could. A simpler design that partially works beats a richer design that doesn't work at all."
-              />
-              <DecisionStory
-                delay={0.15}
-                title="Open lines of communication"
-                situation="Two platforms migrating in parallel — the hiring platform and the corporate web platform. Blockers in one stalled the other, and weekly status meetings were too slow to keep up."
-                call="We opened a direct line to stakeholders and surfaced every blocker the moment it appeared — no batching, no waiting for the next standup."
-                outcome="Issues moved to remedy in hours, not weeks. Neither migration waited on the other."
-              />
-              <DecisionStory
-                delay={0.2}
-                title="Design for incomplete states from the start"
-                situation="Content was still being written during design. Early templates assumed full content — which meant they broke visually the moment real copy arrived."
-                call="Every template was redesigned to be content-agnostic: layouts that looked intentional whether a section had two items or ten, and gracefully handled missing fields. We also provided content guidelines and character counts for each component so that copy arrived already shaped to fit the design — no last-minute reformatting required."
-                outcome="This removed a whole category of end-stage fixes and gave the development team stable, predictable components to build against."
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Impact */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <SectionLabel>06 — Impact</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What it{" "}
-              <em className="font-normal italic text-gold">moved</em>.
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mb-12 max-w-[600px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              The shift wasn&apos;t just visual — it changed how people found
-              information, got help, and experienced the transition.
-            </Reveal>
-            <div className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-1">
-              <ImpactCard
-                delay={0.1}
-                title="Single destination"
-                before="Information scattered across five tools"
-                after="Single role-based destination for every user type"
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>}
-              />
-              <ImpactCard
-                delay={0.15}
-                title="Fewer support requests"
-                before="Human resources support channels flooded during transition"
-                after="Reduced dependency on support — answers built into the experience"
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7" /><polyline points="16 17 22 17 22 11" /></svg>}
-              />
-              <ImpactCard
-                delay={0.2}
-                title="Zero disruption at launch"
-                before="High anxiety heading into go-live"
-                after="Employees confident and equipped on day one"
-                icon={<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>}
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Highlight Moment */}
-        <section className="bg-dark py-[120px] text-cream max-[900px]:py-20 max-[600px]:py-14 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 text-center max-[900px]:px-6">
-            <Reveal className="mb-6 text-[10px] uppercase tracking-[4px] text-gold">Highlight Moment</Reveal>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-6 font-serif text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-[-2px]"
-            >
-              When things{" "}
-              <em className="font-normal italic text-gold">
-                didn&apos;t go as planned
-              </em>
-              .
-            </Reveal>
-            <Reveal
-              as="p"
-              delay={0.2}
-              className="mx-auto mb-12 max-w-[640px] text-[15px] leading-[1.85] text-text-muted"
-            >
-              The main site wasn&apos;t ready on launch day. Rather than delay
-              or push forward with a broken experience, I built a fully mirrored
-              backup on SharePoint overnight — same structure, same content,
-              fully functional. Employees never knew anything was wrong.
-            </Reveal>
-          </div>
-          <div className="mx-auto max-w-[1100px] px-12 max-[900px]:px-6">
-            <Reveal delay={0.3}>
-              <BeforeAfter
-                beforeSrc="/assets/cs-hiring-overview/sharepoint-screen-capture.webp"
-                afterSrc="/assets/cs-hiring-overview/servicenow-screen-capture.webp"
-                beforeLabel="SharePoint backup"
-                afterLabel="ServiceNow"
-                alt="Platform comparison"
-              />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Reflection */}
-        <section className="bg-dark-hero py-[100px] text-cream max-[900px]:py-16 max-[600px]:py-12 max-[600px]:px-5">
-          <div className="mx-auto max-w-[720px] px-12 max-[900px]:px-6">
-            <SectionLabel>Reflection</SectionLabel>
-            <Reveal
-              as="h2"
-              delay={0.1}
-              className="mb-10 font-serif text-[length:var(--font-size-cs-h2)] font-bold leading-[1.05]"
-            >
-              What this{" "}
-              <em className="font-normal italic text-gold">taught</em> me.
-            </Reveal>
-            <div className="flex flex-col gap-8">
-              <ReflectionItem
-                delay={0.1}
-                heading="Design within constraints"
-                body="Limitations sharpen thinking. The best solutions in this project came from working with what was possible, not fighting for what was ideal."
-              />
-              <ReflectionItem
-                delay={0.15}
-                heading="Simplicity scales better than complexity"
-                body="Every time we reduced friction for one user, it reduced it for all of them."
-              />
-              <ReflectionItem
-                delay={0.2}
-                heading="Stakeholder alignment is part of the product"
-                body="The deliverable wasn't just the site. It was the shared clarity we built along the way."
-              />
-            </div>
-          </div>
-        </section>
-
-        <NextCaseStudy currentSlug="onboarding-a-new-hiring-platform" />
+        <CaseStudyPager currentSlug={SLUG} />
       </main>
       <Footer />
     </>
