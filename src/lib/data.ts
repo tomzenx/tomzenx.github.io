@@ -1,60 +1,67 @@
 export type Project = {
-  num: string;
   slug: string;
-  category: string;
-  role: string;
+  /** Sentence case (T8). */
   title: string;
-  /** Substring of `title` rendered in italic gold accent. */
-  titleAccent?: string;
-  description: string;
-  cta: string;
+  /** Company label above the tile title. */
+  eyebrow: string;
+  /** Tile summary, one or two sentences. */
+  summary: string;
+  /** Role · year, under the tile summary. */
+  meta?: string;
   image: string;
   alt: string;
   href: string;
+  /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
+  num: string;
+  /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
+  category: string;
+  /** @deprecated Removed in F3. */
+  role: string;
+  /** @deprecated Removed in F3. Substring of `title` the legacy Work section set in gold. */
+  titleAccent?: string;
+  /** @deprecated Removed in F3. */
+  description: string;
+  /** @deprecated Removed in F3. */
+  cta: string;
 };
 
+/** Listed case studies, in display order (tiles, pager, sitemap). The tabled case study is unlisted (direct URL only, noindex). */
 export const projects: Project[] = [
   {
-    num: "01",
     slug: "onboarding-a-new-hiring-platform",
+    title: "Onboarding a new hiring platform",
+    eyebrow: "Cisco",
+    summary:
+      "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn't ready.", // COPY: AR-3 pending Tommy
+    meta: "Product Designer · 2025", // COPY: AR-4 pending Tommy
+    image: "/assets/cs-hiring-overview/ui-preview.webp",
+    alt: "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.",
+    href: "/work/onboarding-a-new-hiring-platform",
+    num: "01",
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
-    title: "Onboarding a New Hiring Platform",
-    titleAccent: "Hiring Platform",
+    titleAccent: "hiring platform",
     description:
       "Led the onboarding experience for Cisco's global ATS migration. Zero disruption at go-live — and when the main site failed on launch day, a full mirror went live by morning.",
     cta: "Read case study →",
-    image: "/assets/cs-hiring-overview/ui-preview.webp",
-    alt: "Hiring Platform UI",
-    href: "/work/onboarding-a-new-hiring-platform",
   },
   {
-    num: "02",
     slug: "consolidating-ciscos-benefits-experience",
+    title: "Consolidating Cisco's benefits experience",
+    eyebrow: "Cisco",
+    summary:
+      "A new benefits experience and template system, live in 11 countries and rolling out to all 96.", // COPY: AR-2 pending Tommy
+    meta: "Product Designer · 2024–2025", // COPY: AR-4 pending Tommy
+    image: "/assets/cs-global-benefits/cisco_benefits-collage.webp",
+    alt: "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.",
+    href: "/work/consolidating-ciscos-benefits-experience",
+    num: "02",
     category: "Enterprise UX · Cisco",
     role: "Product Designer · Cisco · 2013–Present",
-    title: "Consolidating Cisco's Benefits Experience",
     titleAccent: "Cisco's",
     description:
       "Three fragmented platforms. 80,000+ employees across 96 countries. One portal, one source of truth — and a content lifecycle system built to outlast the project.",
     cta: "Read case study →",
-    image: "/assets/cs-global-benefits/cisco_benefits-collage.webp",
-    alt: "Cisco Benefits Portal",
-    href: "/work/consolidating-ciscos-benefits-experience",
-  },
-  {
-    num: "03",
-    slug: "rebuilding-flux-marketing-site",
-    category: "Brand & System · Flux",
-    role: "Lead Designer · Freelance · 2026",
-    title: "Rebuilding Flux's Marketing Site",
-    titleAccent: "Flux's",
-    description:
-      "An engineering intelligence platform deserved a marketing surface that read the part. Brand voice, design system, and seven custom pages — built from a templated Webflow site to a code-first design system.",
-    cta: "Read case study →",
-    image: "/assets/cs-flux/flux-collage.webp",
-    alt: "Flux marketing site collage",
-    href: "/work/rebuilding-flux-marketing-site",
   },
 ];
 
@@ -83,38 +90,47 @@ export const clients: Client[] = [
   { name: "Work-Bench", logo: "/assets/logos/logo_work-bench.webp", scale: 0.88 },
 ];
 
-export type Discipline = { num: string; name: string; desc: string };
+export type Discipline = {
+  /** @deprecated Removed in F3. */
+  num: string;
+  name: string;
+  desc: string;
+  /** Hidden from /about and JSON-LD `knowsAbout` (P4). */
+  hidden?: boolean;
+};
 
 export const disciplines: Discipline[] = [
   {
     num: "01",
-    name: "Product Design",
-    desc: "End-to-end experience design — from ambiguous brief to shipped product.",
+    name: "Product design",
+    desc: "From an ambiguous brief to a shipped product.",
   },
   {
     num: "02",
-    name: "Design Systems",
-    desc: "Scalable component libraries and token-based systems built for growing teams.",
+    name: "Design systems",
+    desc: "Component libraries, tokens, and templates that teams build on.",
   },
   {
     num: "03",
-    name: "Data Interfaces",
-    desc: "Complex, data-rich UIs that make dense information legible and actionable.",
+    name: "Data interfaces",
+    desc: "Data-rich screens that make dense information easy to read and act on.",
   },
   {
     num: "04",
     name: "Investor Materials",
     desc: "Pitch decks and board presentations designed to make complex ideas land — fast.",
+    hidden: true,
   },
   {
     num: "05",
-    name: "User Research",
-    desc: "Facilitated usability studies and insight synthesis that validate before you build.",
+    name: "User research",
+    desc: "Usability studies and synthesis that test an idea before it gets built.",
   },
   {
     num: "06",
     name: "Print & Presentation",
     desc: "Layout and editorial design that carries the same story across every medium.",
+    hidden: true,
   },
 ];
 
@@ -127,50 +143,29 @@ export type Testimonial = {
   name: string;
   role: string;
   avatar: string;
+  /** Shown on the homepage (P2). */
+  featured?: boolean;
 };
 
+/** Plain quote text: fragments joined, `strong` emphasis dropped. */
+export const quoteText = (t: Testimonial) =>
+  t.fragments.map((f) => f.text).join("");
+
+/** Featured voices render on the homepage in this order (P2). */
 export const testimonials: Testimonial[] = [
   {
     fragments: [
       { text: "We call working with Tommy " },
-      { text: "'magic'", strong: true },
-      { text: " — how he can turn any asset of ours " },
-      { text: "100x better", strong: true },
+      { text: "‘magic’", strong: true },
       {
-        text: ". He's a terrific communicator, speedy, and his talent is in knowing exactly what we're looking for, even more than we can.",
+        // Ellipsis trim approved (H-10, H-11). Never reword.
+        text: "… He's a terrific communicator, speedy, and his talent is in knowing exactly what we're looking for, even more than we can.",
       },
     ],
     name: "Jessica Lin",
     role: "Co-founder & GP, Work-Bench",
     avatar: "/assets/referrels/jessica-lin.webp",
-  },
-  {
-    fragments: [
-      { text: "Tommy would be an " },
-      { text: "invaluable asset", strong: true },
-      {
-        text: " to any team. He always keeps the end-user at the center of everything he does — applying his analytical eye to ensure all assets deliver ",
-      },
-      { text: "maximum impact", strong: true },
-      { text: "." },
-    ],
-    name: "Kate Naron",
-    role: "Marketing Manager, Cisco",
-    avatar: "/assets/referrels/kate-naron.webp",
-  },
-  {
-    fragments: [
-      { text: "Tommy was able to " },
-      { text: "quickly grasp", strong: true },
-      {
-        text: " highly complex and technical concepts and turn around illustrations that were both ",
-      },
-      { text: "fun and descriptive", strong: true },
-      { text: " in very tight timeframes." },
-    ],
-    name: "Julia Geller",
-    role: "Director of Product Marketing, GLG",
-    avatar: "/assets/referrels/julia-gellar.webp",
+    featured: true,
   },
   {
     fragments: [
@@ -185,6 +180,36 @@ export const testimonials: Testimonial[] = [
     name: "Tim Delisle",
     role: "CEO, 514 · Prev VP Data Engineering, Nike",
     avatar: "/assets/referrels/tim-delisle.webp",
+    featured: true,
+  },
+  {
+    fragments: [
+      { text: "Tommy would be an " },
+      { text: "invaluable asset", strong: true },
+      {
+        text: " to any team. He always keeps the end-user at the center of everything he does — applying his analytical eye to ensure all assets deliver ",
+      },
+      { text: "maximum impact", strong: true },
+      { text: "." },
+    ],
+    name: "Kate Naron",
+    role: "Marketing Manager, Cisco",
+    avatar: "/assets/referrels/kate-naron.webp",
+    featured: true,
+  },
+  {
+    fragments: [
+      { text: "Tommy was able to " },
+      { text: "quickly grasp", strong: true },
+      {
+        text: " highly complex and technical concepts and turn around illustrations that were both ",
+      },
+      { text: "fun and descriptive", strong: true },
+      { text: " in very tight timeframes." },
+    ],
+    name: "Julia Geller",
+    role: "Director of Product Marketing, GLG",
+    avatar: "/assets/referrels/julia-gellar.webp",
   },
   {
     fragments: [
@@ -213,5 +238,6 @@ export const testimonials: Testimonial[] = [
     name: "Mark Settle",
     role: "CIO & Author",
     avatar: "/assets/referrels/mark-settle.webp",
+    featured: false,
   },
 ];
