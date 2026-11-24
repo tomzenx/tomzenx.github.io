@@ -108,16 +108,133 @@
   }
 }
 
-/* Hide cursor on desktop */
-@media (hover: hover) {
-  body {
-    cursor: none;
+
+/* ─────────────────────────────────────────────────────────────
+   Quiet design system (DD § 1.9). Added beside the legacy tokens;
+   components on redesigned surfaces bind to `quiet-*` aliases only.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --quiet-p-white: #ffffff;
+  --quiet-p-gray-50: #f5f5f7;
+  --quiet-p-gray-300: #d2d2d7;
+  --quiet-p-gray-600: #636366; /* fallback if Tommy declines: #6e6e73 */
+  --quiet-p-gray-950: #1d1d1f;
+  --quiet-p-blue-600: #0066cc;
+  --quiet-p-blue-700: #0055b3;
+  --quiet-p-white-80: rgb(255 255 255 / 0.8);
+  --quiet-p-white-92: rgb(255 255 255 / 0.92);
+  --quiet-p-black-6: rgb(0 0 0 / 0.06);
+  --quiet-duration-fast: 150ms;
+  --quiet-duration-base: 320ms;
+  --quiet-duration-slow: 600ms;
+}
+
+@theme inline {
+  --font-quiet: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+
+  --color-quiet-canvas: var(--quiet-p-white);
+  --color-quiet-canvas-alt: var(--quiet-p-gray-50);
+  --color-quiet-chrome: var(--quiet-p-white-80);
+  --color-quiet-ink: var(--quiet-p-gray-950);
+  --color-quiet-ink-secondary: var(--quiet-p-gray-600);
+  --color-quiet-ink-inverse: var(--quiet-p-white);
+  --color-quiet-link: var(--quiet-p-blue-600);
+  --color-quiet-link-hover: var(--quiet-p-blue-700);
+  --color-quiet-accent: var(--quiet-p-blue-600);
+  --color-quiet-hairline: var(--quiet-p-gray-300);
+  --color-quiet-focus: var(--quiet-p-blue-600);
+
+  /* Type (DD § 2.2): size + line-height + tracking + weight per level */
+  --text-quiet-display: clamp(3rem, 8vw, 6rem);
+  --text-quiet-display--line-height: 1.05;
+  --text-quiet-display--letter-spacing: -0.025em;
+  --text-quiet-display--font-weight: 600;
+
+  --text-quiet-h1: clamp(2rem, 5vw, 3.5rem);
+  --text-quiet-h1--line-height: 1.07;
+  --text-quiet-h1--letter-spacing: -0.02em;
+  --text-quiet-h1--font-weight: 600;
+
+  --text-quiet-h2: clamp(1.75rem, 4vw, 3rem);
+  --text-quiet-h2--line-height: 1.08;
+  --text-quiet-h2--letter-spacing: -0.02em;
+  --text-quiet-h2--font-weight: 600;
+
+  --text-quiet-h3: clamp(1.5rem, 3vw, 2rem);
+  --text-quiet-h3--line-height: 1.125;
+  --text-quiet-h3--letter-spacing: -0.015em;
+  --text-quiet-h3--font-weight: 600;
+
+  --text-quiet-h4: 1.3125rem;
+  --text-quiet-h4--line-height: 1.19;
+  --text-quiet-h4--letter-spacing: -0.01em;
+  --text-quiet-h4--font-weight: 600;
+
+  --text-quiet-lede: clamp(1.3125rem, 2.4vw, 1.75rem);
+  --text-quiet-lede--line-height: 1.3;
+  --text-quiet-lede--letter-spacing: -0.01em;
+  --text-quiet-lede--font-weight: 400;
+
+  --text-quiet-body-lg: clamp(1.1875rem, 2vw, 1.5rem);
+  --text-quiet-body-lg--line-height: 1.35;
+  --text-quiet-body-lg--letter-spacing: 0;
+  --text-quiet-body-lg--font-weight: 400;
+
+  --text-quiet-body: 1.0625rem;
+  --text-quiet-body--line-height: 1.47;
+  --text-quiet-body--letter-spacing: -0.022em;
+  --text-quiet-body--font-weight: 400;
+
+  --text-quiet-body-sm: 0.875rem;
+  --text-quiet-body-sm--line-height: 1.43;
+  --text-quiet-body-sm--letter-spacing: -0.016em;
+  --text-quiet-body-sm--font-weight: 400;
+
+  --text-quiet-caption: 0.75rem;
+  --text-quiet-caption--line-height: 1.33;
+  --text-quiet-caption--letter-spacing: -0.01em;
+  --text-quiet-caption--font-weight: 400;
+
+  --spacing-quiet-nav: 52px;
+  --spacing-quiet-gutter: clamp(20px, 2.5vw, 24px);
+  --spacing-quiet-section: clamp(64px, 9vw, 96px);
+  --spacing-quiet-page-top: calc(52px + clamp(72px, 10vw, 120px));
+
+  --container-quiet-wide: 1100px;
+  --container-quiet-content: 980px;
+  --container-quiet-headline: 820px;
+  --container-quiet-prose: 692px;
+
+  --radius-quiet-md: 12px;
+  --radius-quiet-lg: 18px;
+  --radius-quiet-full: 9999px;
+
+  --ease-quiet-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quiet-standard: cubic-bezier(0.4, 0, 0.6, 1);
+
+  --breakpoint-quiet-md: 45.9375rem;
+  --breakpoint-quiet-lg: 66.8125rem;
+  --breakpoint-quiet-xl: 90.0625rem;
+}
+
+/* Nav chrome: the blur lives on a child layer, never on <header>/<nav> (DD § 1.8). */
+@utility quiet-chrome {
+  background-color: var(--color-quiet-chrome);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid var(--quiet-p-black-6);
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--quiet-p-white-92);
   }
 }
 
-/* Focus styles */
+body {
+  font-synthesis: none;
+}
+
+/* Focus styles: Quiet blue ring, site-wide (replaces the legacy gold rule) */
 :focus-visible {
-  outline: 2px solid #c8a96e;
+  outline: 2px solid var(--color-quiet-focus);
   outline-offset: 3px;
 }
 

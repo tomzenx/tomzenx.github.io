@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
-import { CustomCursor } from "@/components/ui/custom-cursor";
+import { disciplines } from "@/lib/data";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -23,17 +23,18 @@ const inter = Inter({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://tommytruong.design";
 
-const description =
-  "Enterprise discipline. Startup speed. Product designer helping founders and venture-backed teams turn complex ideas into experiences people remember.";
+const title = "Tommy Truong — Product Designer";
+
+const description = "Product designer, currently at Cisco Systems."; // COPY: M-2 pending Tommy
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Tommy Truong — Portfolio",
+    default: title,
     template: "%s",
   },
   description,
-  applicationName: "Tommy Truong — Portfolio",
+  applicationName: title,
   authors: [{ name: "Tommy Truong" }],
   creator: "Tommy Truong",
   alternates: { canonical: "/" },
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "Tommy Truong",
-    title: "Tommy Truong — Portfolio",
+    title,
     description,
     images: [
       {
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tommy Truong — Portfolio",
+    title,
     description,
     images: ["/assets/cs-hiring-overview/ui-preview.webp"],
   },
@@ -76,13 +77,13 @@ const personJsonLd = {
   sameAs: ["https://linkedin.com/in/tomzenx"],
   worksFor: { "@type": "Organization", name: "Cisco" },
   description,
-  knowsAbout: [
-    "Product Design",
-    "Design Systems",
-    "Data Interfaces",
-    "Investor Materials",
-    "User Research",
-  ],
+  // Mirrors the visible /about Disciplines (hidden ones excluded; P4).
+  knowsAbout: disciplines.filter((d) => !d.hidden).map((d) => d.name),
+};
+
+// Mirrors `quiet-canvas`; the only raw hex allowed in TS (metadata can't read CSS vars).
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -91,18 +92,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} antialiased`}
-    >
-      <body className="min-h-screen overflow-x-hidden bg-cream text-dark font-sans">
+    <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
+      <head>
+        {/* Without JS, Reveal content would stay at its SSR opacity: 0. */}
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+      </head>
+      <body className="min-h-screen overflow-x-hidden bg-quiet-canvas font-quiet text-quiet-ink antialiased">
         <a
           href="#main-content"
-          className="skip-link fixed -top-24 left-4 z-[9999] bg-gold text-dark px-4 py-2 text-xs font-semibold no-underline transition-[top] duration-200 focus:top-4"
+          className="fixed -top-24 left-4 z-60 rounded-quiet-full bg-quiet-accent px-4 py-2 text-quiet-caption font-semibold text-quiet-ink-inverse focus:top-4"
         >
           Skip to main content
         </a>
-        <CustomCursor />
         {children}
         <script
           type="application/ld+json"
