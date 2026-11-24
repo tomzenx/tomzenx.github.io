@@ -1,30 +1,52 @@
-import { Reveal } from "@/components/ui/reveal";
+import { TextLink } from "@/components/ui/text-link";
+import { contact } from "@/lib/data";
 
+// Inline links ignore min-height, so the 44px target (DD § 1.6 touch rule)
+// needs a flex box. No chevron here, so blockified children can't take the underline.
+const target = "inline-flex min-h-11 items-center";
+
+const links = [
+  { label: "Resume", href: contact.resume },
+  { label: "LinkedIn", href: contact.linkedin },
+] as const;
+
+/** Site footer (DD § 3.3). Server component; no reveal, no button. */
 export function Footer() {
   return (
-    <footer id="contact" className="bg-dark-footer py-[100px] pb-[60px] max-[900px]:py-20 max-[900px]:pb-12 max-[600px]:px-5 max-[600px]:py-16 max-[600px]:pb-10">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-center px-12 text-center max-[900px]:px-6">
-        <Reveal as="h2" className="mb-5 font-serif text-[length:var(--font-size-footer-hed)] font-bold leading-none tracking-[var(--tracking-footer)] text-cream">
-          Let&apos;s take an
-          <br />
-          <em className="font-normal italic text-gold">adventure</em> together.
-        </Reveal>
-        <Reveal as="p" delay={0.1} className="mb-10 text-sm text-text-muted">
-          Open to collaborations, full-time roles, and the occasional wild idea.
-        </Reveal>
-        <Reveal delay={0.2}>
-          <a
-            href="mailto:tomzenx@gmail.com"
-            className="relative inline-flex items-center gap-2.5 overflow-hidden bg-gold px-12 py-5 text-[13px] font-semibold uppercase tracking-[3px] text-dark no-underline transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            Say Hello →
-            <span className="absolute inset-0 -translate-x-full bg-[rgba(255,255,255,0.12)] transition-transform duration-300 hover:translate-x-0" />
-          </a>
-        </Reveal>
-        <p className="mt-16 text-[10px] uppercase tracking-[3px] text-text-footer">
-          &copy; 2026 Tommy Truong
-        </p>
-      </div>
+    <footer
+      id="contact"
+      className="scroll-mt-quiet-nav border-t border-quiet-hairline bg-quiet-canvas px-quiet-gutter pt-quiet-section pb-10 text-center"
+    >
+      <h2 className="text-quiet-h2 text-balance text-quiet-ink">Get in touch.</h2>
+      <p className="mt-3 text-quiet-body text-quiet-ink-secondary">
+        Open to senior product design roles.
+      </p>
+      <p className="mt-2">
+        <TextLink
+          variant="standalone"
+          href={`mailto:${contact.email}`}
+          className={`${target} text-quiet-body-lg`}
+        >
+          {contact.email}
+        </TextLink>
+      </p>
+      <ul role="list" className="mt-4 flex justify-center gap-8">
+        {links.map(({ label, href }) => (
+          <li key={label}>
+            <TextLink
+              variant="quiet"
+              href={href}
+              external
+              className={`${target} text-quiet-body-sm`}
+            >
+              {label}
+            </TextLink>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-20 text-quiet-caption text-quiet-ink-secondary">
+        © 2026 Tommy Truong
+      </p>
     </footer>
   );
 }
