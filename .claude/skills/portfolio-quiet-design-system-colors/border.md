@@ -7,7 +7,7 @@ Dividers, hairlines, the focus ring, the chrome bottom edge, and the two outline
 | Alias (CSS var → utility) | Primitive | Value | Role |
 |---|---|---|---|
 | `--color-quiet-hairline` → `border-quiet-hairline` | `--quiet-p-gray-300` | `#d2d2d7` | **Decorative dividers only:** footer top, PointList `stack` item separators, DetailList `stack` item separators, CaseStudyPager top. 1.51:1 on canvas / 1.37:1 on canvas-alt — decorative, not a UI boundary. |
-| `--color-quiet-focus` (global `:focus-visible`) | `--quiet-p-blue-600` | `#0066cc` | The only focus treatment: `outline: 2px solid var(--color-quiet-focus); outline-offset: 3px`. 5.57 / 5.11 / 3.39 (Flux `#04131a`) — all ≥3:1. |
+| `--color-quiet-focus` (global `:focus-visible`) | `--quiet-p-blue-600` | `#0066cc` | The only focus treatment: `outline: 2px solid var(--color-quiet-focus); outline-offset: 3px`. 5.57 / 5.11 / 3.39 (Flux `#04131a`, Exhibit not built — Flux tabled) — all ≥3:1. |
 | `--color-quiet-ink` → `outline-quiet-ink` / `ring-quiet-ink` | `--quiet-p-gray-950` | `#1d1d1f` | 1px outline on the BeforeAfter divider and 1px ring on its handle. The two-tone (canvas fill + ink outline) holds ≥3:1 on both light Cisco and dark Flux screenshots. |
 | *(utility-internal)* `--quiet-p-black-6` | — | `rgb(0 0 0 / 0.06)` | Chrome bottom edge, **only** inside `@utility quiet-chrome`. Always on (no scroll JS). |
 
@@ -19,7 +19,7 @@ Dividers, hairlines, the focus ring, the chrome bottom edge, and the two outline
 - **Don't remove the focus offset.** At 0 offset the ring sits against ink (3.02:1).
 - **Don't use `quiet-link` as a border** except the dormant P3 pill Button (1px `quiet-link` border) — which doesn't exist in v1.
 - **Don't add the chrome edge by hand** (`border-b border-black/5` on `<header>`). It lives inside the `quiet-chrome` utility.
-- **Don't border images, cards, or plates.** Image edges read through `canvas-alt` plates, not strokes or shadows.
+- **Don't border images, cards, or plates.** Image edges read through `canvas-alt` plates, not strokes or shadows. White testimonial cards read against the `canvas-alt` testimonials band, not a stroke.
 
 ## Quick reference — common slots
 
@@ -29,4 +29,4 @@ Dividers, hairlines, the focus ring, the chrome bottom edge, and the two outline
 - Every focusable element → global `focus` outline (2px, 3px offset)
 - Nav bottom edge → built into `quiet-chrome` (6% black)
 - BeforeAfter divider outline / handle ring → `ink`, 1px
-- Testimonial cards, Figure plates, Exhibit panel → **no border**
+- Testimonial cards, Figure plates, Exhibit panel (not built — Flux tabled) → **no border**

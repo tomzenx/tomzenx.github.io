@@ -42,7 +42,7 @@ The global frame and the link primitive: **Nav, MobileMenu, Footer (+ SkipLink),
   - email as TextLink `standalone` in body-lg style, `mt-4`
   - `<ul role="list" class="mt-6 flex justify-center gap-8">` — Resume, LinkedIn as TextLink `quiet`, body-sm, `min-h-11`
   - `<p class="mt-20">© 2026 Tommy Truong</p>` — caption style, secondary ink
-- **No reveal. No CTA button.** The hairline separates it from the canvas testimonials band above.
+- **No reveal. No CTA button.** It follows the **canvas-alt** testimonials band (project-spec § 4.3); the surface change carries the boundary and the hairline top is decorative.
 - **SkipLink** (5 lines in `layout.tsx`, not a component): `fixed -top-24 left-4 z-60 rounded-quiet-full px-4 py-2 font-semibold focus:top-4`, accent fill + inverse ink label, caption style.
 
 ## TextLink

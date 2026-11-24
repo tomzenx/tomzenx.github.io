@@ -1,11 +1,11 @@
 ---
 name: portfolio-quiet-design-system-components
-description: Use when building, editing, or auditing any Portfolio "Quiet" component (Tommy Truong's portfolio) — Nav, MobileMenu, Footer, SkipLink, TextLink, Intro, CaseStudyTile, Testimonial, PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit, CaseStudyPager, or Reveal. Enforces the radius grammar (md 12px small/prose media, lg 18px large media + cards at ≥735px, full for skip link/avatars/handle), the 20-component inventory with no Button, the layout tokens (containers, section rhythm, quiet-* breakpoints), 16:9 case-study images, the backdrop-filter-on-a-child-layer rule, ink-only nav, underlined inline links, and the single Reveal (same element always, zero-duration transition under reduced motion, no parallax). Four groups — chrome, index, case-study, motion.
+description: Use when building, editing, or auditing any Portfolio "Quiet" component (Tommy Truong's portfolio) — Nav, MobileMenu, Footer, SkipLink, TextLink, Intro, CaseStudyTile, Testimonial, PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (specced, not built — Flux tabled), CaseStudyPager, or Reveal. Enforces the radius grammar (md 12px small/prose media, lg 18px large media + cards at ≥735px, full for skip link/avatars/handle), the 20-component inventory with no Button, the layout tokens (containers, section rhythm, quiet-* breakpoints), 16:9 case-study images, the backdrop-filter-on-a-child-layer rule, ink-only nav, underlined inline links, and the single Reveal (same element always, zero-duration transition under reduced motion, no parallax). Four groups — chrome, index, case-study, motion.
 ---
 
 # Portfolio "Quiet" design system — components
 
-Quiet is an editorial portfolio: a homepage index of three case studies, three long-form case-study pages, /about, and a 404. Its vocabulary is **20 components, no Button**. Every CTA is a text link with "›". This skill catalogs what exists and how it's assembled; sibling skills carry the token-level color and type rules each component binds to.
+Quiet is an editorial portfolio: a homepage index of two case studies (Hiring, Benefits), two long-form case-study pages, /about, and a 404. **Flux is tabled (2026-11-23):** no tile, no pager link, no rebuild; its legacy page stays live, unlisted, `noindex`, frozen. Its vocabulary is **20 components (19 built — Exhibit is specced but not built while Flux is tabled), no Button**. Every CTA is a text link with "›". This skill catalogs what exists and how it's assembled; sibling skills carry the token-level color and type rules each component binds to.
 
 ## Groups
 
@@ -13,7 +13,7 @@ Quiet is an editorial portfolio: a homepage index of three case studies, three l
 |---|---|---|
 | Chrome | Building the global frame or any link: Nav, MobileMenu, Footer (+ SkipLink), TextLink | [`chrome.md`](./chrome.md) |
 | Index | Building the homepage: Intro, WorkIndex + CaseStudyTile, Testimonial (+ grid) | [`index.md`](./index.md) |
-| Case study | Building a case study, /about, or 404: PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit, CaseStudyPager | [`case-study.md`](./case-study.md) |
+| Case study | Building a case study, /about, or 404: PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (not built — Flux tabled), CaseStudyPager | [`case-study.md`](./case-study.md) |
 | Motion | Anything that moves: Reveal, the reveal / never-reveal table, hover behavior, reduced motion, durations and easings | [`motion.md`](./motion.md) |
 
 Every component lives in exactly one group. PageHero is used by /about and 404 too, but it lives in case-study because that's its primary surface.
@@ -24,13 +24,13 @@ Every component lives in exactly one group. PageHero is used by /about and 404 t
    | Radius | Value | Goes on |
    |---|---|---|
    | `rounded-quiet-md` | 12px | **Every image at small (≤734px).** Images inside Prose (`Figure width="prose"`) at **all** sizes. |
-   | `rounded-quiet-lg` | 18px | At ≥735px: tile images, wide/content figures, BeforeAfter frame, Exhibit panel. **At all sizes:** testimonial cards and Figure plates. |
+   | `rounded-quiet-lg` | 18px | At ≥735px: tile images, wide/content figures, BeforeAfter frame, Exhibit panel (not built — Flux tabled). **At all sizes:** testimonial cards and Figure plates. |
    | `rounded-quiet-full` | 9999px | Skip link, avatars, BeforeAfter handle. (Reserved for the dormant P3 pill Button.) |
    - Responsive large-media pattern: `rounded-quiet-md quiet-md:rounded-quiet-lg`.
    - **Nothing else is rounded:** no rounded sections, bands, nav, tags, or links. No `rounded-xl`/`rounded-2xl`/`rounded-[20px]`. *(Amendment § 5 #10: lg is 18px, not the brand guide's 20px.)*
 2. **No Button in v1.** CTAs are TextLink `standalone` + chevron. The menu toggle and BeforeAfter handle are specialized controls inside their own components. If P3 makes the footer CTA a pill, `Button` (transparent fill, 1px link border, `rounded-quiet-full`, `quiet-body`, `px-5 py-3`) returns with `quiet-accent-hover` **through the § 10 gate** — don't pre-build it.
 3. **No new component types without an amendment.** If a slot doesn't fit the 20, log it in `docs/ds-gaps.md` and run the § 10 gate. Don't ship a one-off card, callout, or badge. Legacy shapes (`IconCard`, `Callout`, `StatCard`, `ParallaxImage`, …) map to Quiet components per design-decisions § 3.22 — never restyle a legacy component as a new type.
-4. **Atoms before composition.** TextLink and Reveal are shared primitives pre-written before builders dispatch; builders are read-only on them. Build Figure before BeforeAfter/Exhibit (they reuse its caption), MetaBlock before PageHero, SectionHeading before Exhibit plates.
+4. **Atoms before composition.** TextLink and Reveal are shared primitives pre-written before builders dispatch; builders are read-only on them. Build Figure before BeforeAfter (it reuses Figure's caption), MetaBlock before PageHero. (Exhibit and its SectionHeading plates: not built — Flux tabled.)
 5. **Color and type bind through sibling skills.** This skill names the role ("canvas-alt surface", "h1 style", "secondary ink"). The token lives in `portfolio-quiet-design-system-colors/*` and `portfolio-quiet-design-system-type/*`. Don't restate color or type rules here.
 6. **`backdrop-filter` goes on a child layer, never on `<nav>` or `<header>`.** Neither `<header>` nor `<nav>` (nor any ancestor of the mobile overlay) gets `backdrop-filter`, `filter`, `transform`, `perspective`, `will-change: transform`, or `contain: layout|paint`. Code review checks this.
 7. **Nav text is ink only. Inline links are underlined.** (Colors skill hard rules 4–5; enforced in TextLink variants.)
@@ -55,7 +55,7 @@ Every component lives in exactly one group. PageHero is used by /about and 404 t
 
 | Token | Value | Use |
 |---|---|---|
-| `max-w-quiet-wide` | 1100px | Nav, footer, tile images, testimonial grid, hero/wide figures, BeforeAfter, Exhibit, breadcrumb |
+| `max-w-quiet-wide` | 1100px | Nav, footer, tile images, testimonial grid, hero/wide figures, BeforeAfter, Exhibit (not built), breadcrumb |
 | `max-w-quiet-content` | 980px | Intro, MetaBlock row, PointList/DetailList/StatList grids, pager |
 | `max-w-quiet-headline` | 820px | Tile text group, PageHero title + lede, Insight |
 | `max-w-quiet-prose` | 692px | Prose, SectionHeading, captions, `stack` lists |
@@ -87,7 +87,7 @@ If this skill conflicts with `design-decisions.md`, that file wins. Update this 
 
 - **Which color token** → `portfolio-quiet-design-system-colors`
 - **Which type token** → `portfolio-quiet-design-system-type`
-- **Copy** — sketch copy ("In their words", "Let's work together.", "Contact", "View case study", Flux label) is placeholder until P2/P3 and the spec pass. Never invent copy.
+- **Copy** — sketch copy ("In their words", "Let's work together.", "Contact", "View case study") is placeholder until it's approved in `project-spec.md` § 5 (the sketch's Flux label is gone with the Flux tile — Flux tabled). Never invent copy.
 - **Sitemap, section specs, isolation markers** — next dispatch (`project-spec.md`).
 - **`/presentation-design`** — untouched until P6; it inherits Quiet Nav/Footer/Reveal and keeps legacy tokens alive.
 - **Shadows / elevation** — none, by design.

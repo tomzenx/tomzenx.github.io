@@ -20,7 +20,7 @@ All text colors — headings, body, captions, eyebrows, meta labels, attribution
 - **Nav text is ink only.** *(Amendment, design-decisions § 5 #14.)* Logo, Work, About, Resume, Contact — all `quiet-ink`, including Contact (the sketch's blue Contact is 3.47:1 on worst-case chrome). No `ink-secondary` on chrome (3.73:1).
 - **The mobile-menu overlay is opaque canvas**, so Contact *may* use `quiet-link` there (5.57:1). Work / About / Resume stay ink.
 - **`ink-inverse` only sits on `accent`.** No white text on images, on canvas-alt, or anywhere else.
-- **Small secondary text on canvas-alt** (14px attributions, plate captions) depends on `#636366` (5.50:1). If Tommy reverts to `#6e6e73` (4.66:1), the a11y agent re-verifies those slots.
+- **Small secondary text on canvas-alt** (14px plate captions; testimonial attributions now sit on white `canvas` cards at 5.99:1, project-spec § 4.3) depends on `#636366` (5.50:1). If Tommy reverts to `#6e6e73` (4.66:1), the a11y agent re-verifies those slots.
 
 ## Icons (merged section)
 
@@ -46,7 +46,7 @@ No icon uses a hue other than ink, ink-secondary, or link. No icon on a filled a
 - **Don't use `ink-secondary` for body paragraphs in Prose.** Prose is ink. Secondary is for supporting copy: captions, ledes, intros, meta, attributions, PointList bodies.
 - **Don't use a third gray, opacity on ink (`text-quiet-ink/70`), or a literal hex.**
 - **Don't use `quiet-link` for `quiet`-variant footer links.** Those rest in `ink-secondary` and hover to `ink` + underline.
-- **Don't carry legacy text tokens into the Exhibit** (`text-text-faint` `#555` fails at 2.52:1 on `#04131a`). Re-point to `--exhibit-fg` / `--exhibit-fg-muted` (see `surface.md`).
+- **Don't carry legacy text tokens into the Exhibit** (not built — Flux tabled; applies if it returns) (`text-text-faint` `#555` fails at 2.52:1 on `#04131a`). Re-point to `--exhibit-fg` / `--exhibit-fg-muted` (see `surface.md`).
 
 ## Quick reference — common slots
 

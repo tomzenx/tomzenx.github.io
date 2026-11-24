@@ -11,7 +11,7 @@ Quiet is white space, black and gray type, **one blue**, and full-color product 
 
 | Axis | Use when | File |
 |---|---|---|
-| Surface | Picking a background or fill: page canvas, alternate band, image plate, testimonial card, nav blur layer, skip-link fill, mobile-menu overlay | [`surface.md`](./surface.md) |
+| Surface | Picking a background or fill: page canvas, alternate band (incl. the homepage testimonials band), image plate, testimonial card, nav blur layer, skip-link fill, mobile-menu overlay | [`surface.md`](./surface.md) |
 | Border | Picking a divider, hairline, focus ring, chrome bottom edge, or outline | [`border.md`](./border.md) |
 | Text (+ icons) | Picking a color for text — headings, body, captions, eyebrows, meta labels, links, link hover, inverse text — **and for any icon or glyph** (chevrons, menu bars, the BeforeAfter handle icon), since icons use `currentColor` and inherit the text aliases | [`text.md`](./text.md) |
 
@@ -21,7 +21,7 @@ A slot usually touches more than one axis. The skip link, for example, takes its
 
 1. **One accent: `#0066cc`.** It appears as `quiet-link`, `quiet-accent`, and `quiet-focus` (same primitive, three roles). `#0055b3` (`quiet-link-hover`) is a **hover/active shade of the same blue, not a second accent.** No secondary, success, warning, error, or info color exists. Adding one needs Tommy's approval and the simplification gate (`design-system-template.md` § 10).
 2. **Bind through `quiet-*` aliases only.** Every Quiet color utility is `*-quiet-<role>` (`bg-quiet-canvas`, `text-quiet-ink`, `border-quiet-hairline`). Never a literal hex (`text-[#1d1d1f]`), never `bg-[rgba(…)]`, never a `--quiet-p-*` primitive in a component, never a legacy token (`gold*`, `cream*`, `dark*`, `text-primary`, `text-muted`, …). The `quiet-` prefix exists because legacy already owns the generic names during the side-by-side migration.
-3. **Light only.** `color-scheme: light`. No `prefers-color-scheme: dark` styles, no dark sections, no dark/light chapter alternation. The one dark mass on the site is the Flux Exhibit, and its colors are client specimens, not Quiet tokens (see `surface.md` → Exhibit exception).
+3. **Light only.** `color-scheme: light`. No `prefers-color-scheme: dark` styles, no dark sections, no dark/light chapter alternation. Redesigned pages have **no** dark mass: the Flux Exhibit (client specimens, not Quiet tokens) is not built — Flux tabled 2026-11-23 (see `surface.md` → Exhibit exception).
 4. **Nav text is `quiet-ink` only.** *(Amendment, design-decisions § 5 #14 — overrules the sketch's blue "Contact".)* Worst-case chrome (80% white over black ≈ `#ccc`) drops `quiet-link` to 3.47:1 and `quiet-ink-secondary` to 3.73:1 — both fail. Ink holds at 10.48:1. No blue and no gray text in the nav.
 5. **Inline links are always underlined.** `quiet-link` vs surrounding `quiet-ink` is 3.02:1 — it clears the 3:1 link-distinction rule by 0.02 — and vs `quiet-ink-secondary` it's 1.08:1. Color alone never marks a link in running text.
 6. **`backdrop-filter` goes on a child layer, never on `<nav>` (or its wrapping `<header>`).** `quiet-chrome` is only applied through the `quiet-chrome` utility on an `aria-hidden` `<div class="quiet-chrome absolute inset-0 -z-10">` inside the fixed `<header>`, as a sibling of `<nav>`. `backdrop-filter`, `filter`, `transform`, `perspective`, `will-change: transform`, or `contain: layout|paint` on `<header>`/`<nav>` creates a containing block that traps the fixed mobile overlay (the 40px collapse bug).
@@ -46,7 +46,7 @@ A slot usually touches more than one axis. The skip link, for example, takes its
 | ink-inverse on accent | 5.57 | AA |
 | link vs surrounding ink | 3.02 | Underline required |
 | ink / link / ink-secondary on chrome, worst case | 10.48 / 3.47 / 3.73 | Ink only |
-| focus ring on canvas / canvas-alt / Flux `#04131a` | 5.57 / 5.11 / 3.39 | ≥3:1 non-text |
+| focus ring on canvas / canvas-alt / Flux `#04131a` (Exhibit not built — Flux tabled) | 5.57 / 5.11 / 3.39 | ≥3:1 non-text |
 
 The brand guide lists canvas-alt ratios 0.05–0.16 lower (rounding). No pass/fail changes. The a11y agent's measurement is final.
 
@@ -67,4 +67,4 @@ If this skill conflicts with `design-decisions.md`, that file wins. Update this 
 - **Spacing, containers, radius, breakpoints, motion** → [portfolio-quiet-design-system-components/skill.md](../portfolio-quiet-design-system-components/skill.md) (layout tokens + radius grammar) and `motion.md`
 - **Dark mode** — out of scope by design (DS template § 2). Revisit only if Tommy asks; that's a new phase.
 - **Status colors** (success/warning/error/info), disabled, tertiary text, shadows — deliberately N/A; the site has no forms or status UI.
-- **The Flux Exhibit's internal palette** — client specimens scoped as `--exhibit-*` locals inside the Exhibit only.
+- **The Flux Exhibit's internal palette** — client specimens scoped as `--exhibit-*` locals inside the Exhibit only. Not built — Flux tabled.

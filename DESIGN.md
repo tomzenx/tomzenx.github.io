@@ -149,13 +149,13 @@ components:
     textColor: "{colors.ink-secondary}"
     typography: "{typography.body}"
   testimonial-card:
-    backgroundColor: "{colors.canvas-alt}"
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink}"
     typography: "{typography.body}"
     rounded: "{rounded.lg}"
     padding: "{spacing.step-8}"
   testimonial-attribution:
-    backgroundColor: "{colors.canvas-alt}"
+    backgroundColor: "{colors.canvas}"
     textColor: "{colors.ink-secondary}"
     typography: "{typography.body-sm}"
   page-hero-lede:
@@ -213,7 +213,7 @@ components:
 - **Responsive values:** YAML sizes are the large-breakpoint (1440px) values. In code, display/h1/h2/h3/lede/body-lg, `gutter`, `section`, and `page-top` are `clamp()`s (see Typography and Layout).
 - **Pending Tommy (build against the current value):** `ink-secondary` is `#636366` (fallback `#6e6e73`, one-line swap); visited links are the same blue as unvisited.
 
-**What this file does NOT cover** (stays in `brand-guide.md` / `design-decisions.md` / the components skill): voice and copy, motion and animation (Reveal, durations, easings, reduced-motion behavior — see `portfolio-quiet-design-system-components/motion.md`), iconography, breakpoints (`quiet-md` 735px / `quiet-lg` 1069px / `quiet-xl` 1441px), the nav chrome blur utility, asset references, and the Flux Exhibit's client palette.
+**What this file does NOT cover** (stays in `brand-guide.md` / `design-decisions.md` / the components skill): voice and copy, motion and animation (Reveal, durations, easings, reduced-motion behavior — see `portfolio-quiet-design-system-components/motion.md`), iconography, breakpoints (`quiet-md` 735px / `quiet-lg` 1069px / `quiet-xl` 1441px), the nav chrome blur utility, asset references, and the Flux Exhibit's client palette (Exhibit not built — Flux tabled 2026-11-23).
 
 ## Colors
 
@@ -224,8 +224,8 @@ One accent. Everything else is near-black or gray on white or `#f5f5f7`.
 - **Ink (`#1d1d1f`):** headings, body, all nav text, icons (via `currentColor`). 16.83:1 on canvas, 15.46:1 on canvas-alt.
 - **Ink-secondary (`#636366`, pending Tommy; fallback `#6e6e73`):** captions, eyebrows, meta labels, ledes, attributions. 5.99:1 / 5.50:1. Never on the translucent nav.
 - **Ink-inverse (`#ffffff`):** only on the accent fill (skip link).
-- **Canvas (`#ffffff`):** page background, default section, mobile-menu overlay.
-- **Canvas-alt (`#f5f5f7`):** alternate homepage band, image plates behind white screenshots, testimonial cards.
+- **Canvas (`#ffffff`):** page background, default section, homepage Benefits tile band, testimonial cards, mobile-menu overlay.
+- **Canvas-alt (`#f5f5f7`):** alternate homepage bands (Hiring tile, Testimonials), image plates behind white screenshots, the one Highlight band per case study.
 - **Chrome (`rgb(255 255 255 / 0.8)`, code alias `--color-quiet-chrome`; not in the YAML because the pinned 0.1.1 linter accepts only 6-digit hex):** the nav blur layer only, with `saturate(180%) blur(24px)` and a 6% black bottom edge, on a **child** layer — never on `<nav>`.
 - **Hairline (`#d2d2d7`):** decorative dividers only (footer top, list separators, pager top). Never the only boundary of a control.
 
@@ -260,29 +260,29 @@ Mobile-first with Apple's breakpoints (small ≤734, medium 735–1068, large 10
 - **page-top** `calc(52px + clamp(72px, 10vw, 120px))` — first block under the fixed nav.
 - **Containers:** wide 1100 (nav, footer, tile images, wide figures), content 980 (intro, grids, pager), headline 820 (tile text, PageHero title, Insight), prose 692 (running text, captions).
 
-Headers are centered; long-form content is start-aligned. Homepage bands alternate canvas / canvas-alt by role: Intro canvas → tiles canvas-alt, canvas, canvas-alt → testimonials canvas (cards canvas-alt) → footer canvas + hairline.
+Headers are centered; long-form content is start-aligned. Homepage bands alternate canvas / canvas-alt by role (project-spec § 4.3; Flux tabled 2026-11-23, two tiles): Intro canvas → Hiring tile canvas-alt → Benefits tile canvas → Testimonials canvas-alt (cards canvas, white) → Footer canvas + hairline. No two adjacent bands share a surface.
 
 ## Elevation & Depth
 
-Flat. No shadows, glows, or gradients. Depth comes from canvas vs canvas-alt and white space. The only translucent surface is the nav chrome blur layer. The one intentional dark mass is the Flux case study's Exhibit panel, which shows the client's own palette as a specimen.
+Flat. No shadows, glows, or gradients. Depth comes from canvas vs canvas-alt and white space. The only translucent surface is the nav chrome blur layer. Redesigned pages have no dark mass (the Flux Exhibit specimen panel is not built — Flux tabled).
 
 ## Shapes
 
 Three radii, assigned by surface:
 
 - **md (12px):** every image at small (≤734px); images inside prose at all sizes.
-- **lg (18px):** at ≥735px, tile images, wide figures, BeforeAfter, Exhibit; testimonial cards and image plates at all sizes.
+- **lg (18px):** at ≥735px, tile images, wide figures, BeforeAfter (and Exhibit, not built — Flux tabled); testimonial cards and image plates at all sizes.
 - **full (9999px):** skip link, avatars, BeforeAfter handle.
 
 Nothing else is rounded: no rounded sections, nav, tags, or links. Case-study images are always **16:9** (the /about portrait is the only 4:5).
 
 ## Components
 
-20 components and **no Button** — every CTA is a text link with "›". Full anatomy lives in `portfolio-quiet-design-system-components/`.
+20 components (19 built; Exhibit specced but not built — Flux tabled) and **no Button** — every CTA is a text link with "›". Full anatomy lives in `portfolio-quiet-design-system-components/`.
 
 - **Chrome:** Nav (fixed, 52px, blur on a child layer, ink-only links), MobileMenu (≤734px, opaque canvas overlay, focus-trapped dialog), Footer (canvas + hairline top, h2 heading, email link, © line), TextLink (`inline` underlined / `standalone` / `quiet` / `nav`), SkipLink (accent pill).
-- **Index:** Intro (name, "Product Designer.", "Currently at Cisco Systems." — no reveal), CaseStudyTile (full-width band, text above a 16:9 image, one stretched link, hover scale ≤1.02), Testimonial (canvas-alt card on a canvas band).
-- **Case study:** PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit, CaseStudyPager.
+- **Index:** Intro (name, "Product Designer.", "Currently at Cisco Systems." — no reveal), CaseStudyTile (full-width band, text above a 16:9 image, one stretched link, hover scale ≤1.02; two tiles, Hiring → Benefits), Testimonial (canvas/white card on a canvas-alt band).
+- **Case study:** PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (not built — Flux tabled), CaseStudyPager.
 - **Motion primitive:** Reveal — fade + 16px rise, 600ms, once; always the same element; zero-duration transition under reduced motion.
 
 ## Do's and Don'ts
@@ -299,5 +299,5 @@ Nothing else is rounded: no rounded sections, nav, tags, or links. Case-study im
 - Do keep case-study images 16:9 on a neutral canvas; don't wash, recolor, overlay text on, or shadow them.
 - Do use the system font stack with Inter as the fallback; don't add `system-ui` ahead of Inter.
 - Don't add a Button, status colors, dark sections, or new component types without passing the simplification gate.
-- Don't place two canvas-alt bands next to each other.
+- Don't place two same-surface bands next to each other (two canvas or two canvas-alt).
 - Do treat `ink-secondary #636366` and same-color visited links as pending Tommy's approval.

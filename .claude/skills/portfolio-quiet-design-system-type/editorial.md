@@ -8,7 +8,7 @@
 |---|---|---|
 | `<h1>` (PageHero) | `quiet-h1` | One per page. Sentence case, `text-balance`. |
 | `<h2>` chapter (SectionHeading) | `quiet-h2` | `id` required (slug). Optional eyebrow **before** the heading when the h2 doesn't name the topic (e.g. eyebrow "Impact" over "What it moved."). |
-| `<h3>` sub-section (SectionHeading `as="h3"`, Exhibit plate heads) | `quiet-h3` | |
+| `<h3>` sub-section (SectionHeading `as="h3"`; Exhibit plate heads — not built, Flux tabled) | `quiet-h3` | |
 | `<h3>`/`<h4>` list item titles (PointList, DetailList) | `quiet-h4` | `headingLevel` follows the outline, style stays h4 |
 | Insight | `quiet-h3` on a `<p>` | Not a heading, not a blockquote — not in the outline |
 
@@ -43,7 +43,7 @@ Headers are centered (PageHero). Long-form content is start-aligned (Prose, Sect
 - **Don't italicize** outcomes, pull quotes, or emphasis words.
 - **Don't use strikethrough for "before" values** — use explicit "Before" / "After" part labels (DetailList); `line-through` isn't announced.
 - **Don't exceed the prose measure** for running text, and don't run prose at body-lg.
-- **Don't apply editorial rules to the Exhibit's internals.** Specimens keep Flux type (Manrope / Geist Mono); only the framing (SectionHeading h3 above, caption below) is Quiet.
+- **Don't apply editorial rules to the Exhibit's internals** (not built — Flux tabled; applies if it returns). Specimens keep Flux type (Manrope / Geist Mono); only the framing (SectionHeading h3 above, caption below) is Quiet.
 
 ## Quick reference — case-study page top to bottom
 

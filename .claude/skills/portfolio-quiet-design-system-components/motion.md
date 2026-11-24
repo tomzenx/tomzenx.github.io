@@ -61,10 +61,10 @@ No springs, no bounce (legacy `stiffness 200 / damping 20` retires).
 
 | Reveals (one block at a time) | Never reveals |
 |---|---|
-| CaseStudyTile as a whole `<article>` (tiles 2–3) | **Intro** (first viewport, LCP) |
+| CaseStudyTile as a whole `<article>` (tile 2; Flux tabled) | **Intro** (first viewport, LCP) |
 | Testimonial figures (stagger ≤3) | **Tile 1** (above the fold, LCP image) |
 | SectionHeading + its intro, as one block | **PageHero** (breadcrumb, h1, lede, MetaBlock, hero image) |
-| Figure, BeforeAfter, Exhibit, StatList, PointList, DetailList, Insight | **Prose paragraphs** |
+| Figure, BeforeAfter, Exhibit (not built — Flux tabled), StatList, PointList, DetailList, Insight | **Prose paragraphs** |
 | | Nav, MobileMenu links, Footer, CaseStudyPager |
 | | Any single word or letter; any looping or ambient animation |
 

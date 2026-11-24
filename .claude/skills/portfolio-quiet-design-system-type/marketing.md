@@ -16,7 +16,7 @@ Sizes are rem inside clamps (WCAG 1.4.4). Tracking is `em` so it carries across 
 | `quiet-display` | 600 | `clamp(3rem, 8vw, 6rem)` | 1.05 | -0.025em | 48 | 58.7 | 85.4 | 96 | Homepage `<h1>` second line "Product Designer." **Homepage only.** |
 | `quiet-h1` | 600 | `clamp(2rem, 5vw, 3.5rem)` | 1.07 | -0.02em | 32 | 36.7 | 53.4 | 56 | PageHero `<h1>` (case studies, /about, 404). Homepage tile titles (`<h3>`). |
 | `quiet-h2` | 600 | `clamp(1.75rem, 4vw, 3rem)` | 1.08 | -0.02em | 28 | 29.4 | 42.7 | 48 | Case-study chapter `<h2>`, footer heading, stat numerals, mobile-menu links |
-| `quiet-h3` | 600 | `clamp(1.5rem, 3vw, 2rem)` | 1.125 | -0.015em | 24 | 24 | 32 | 32 | Homepage section head `<h2>` (testimonials), sub-section `<h3>` (Exhibit plate heads), Insight line |
+| `quiet-h3` | 600 | `clamp(1.5rem, 3vw, 2rem)` | 1.125 | -0.015em | 24 | 24 | 32 | 32 | Homepage section head `<h2>` (testimonials), sub-section `<h3>` (Exhibit plate heads: not built — Flux tabled), Insight line |
 | `quiet-h4` | 600 | `1.3125rem` (21) | 1.19 | -0.01em | 21 | 21 | 21 | 21 | PointList / DetailList item titles, pager titles |
 | `quiet-lede` | 400 | `clamp(1.3125rem, 2.4vw, 1.75rem)` | 1.3 | -0.01em | 21 | 21 | 25.6 | 28 | Intro "Currently at Cisco Systems.", PageHero lede, /about lede |
 
@@ -30,7 +30,7 @@ Sizes are rem inside clamps (WCAG 1.4.4). Tracking is `em` so it carries across 
 ## When NOT to use type tokens here
 
 - **Don't use `quiet-display` off the homepage intro.** One per site.
-- **Don't add a visible "Selected work" heading.** It's an `sr-only` `<h2>`; one 96px + three 56px semibold headings is already heavy.
+- **Don't add a visible "Selected work" heading.** It's an `sr-only` `<h2>`; one 96px + two 56px semibold headings (two tiles; Flux tabled) is already heavy.
 - **Don't make the eyebrow uppercase, tracked, smaller than 17px, or a separate token** (`quiet-h6`/`quiet-eyebrow`). It's the body-600-secondary recipe, sentence case.
 - **Don't use `quiet-h4` (24px) for tile titles** — the brand guide's original H4 tile rule was overruled; tiles use `quiet-h1` style.
 - **Don't put `quiet-h4` and `quiet-lede` next to each other.** Both are 21px at small; they're told apart by weight and color and must not share a region (lede = hero only, h4 = list items only).
@@ -59,7 +59,7 @@ Sizes are rem inside clamps (WCAG 1.4.4). Tracking is `em` so it carries across 
 - Footer heading → `quiet-h2`
 - Mobile-menu links → `quiet-h2`
 - Testimonials section heading → `quiet-h3` (`<h2>`)
-- Exhibit plate head (SectionHeading `as="h3"`) → `quiet-h3`
+- Exhibit plate head (SectionHeading `as="h3"`) → `quiet-h3` (not built — Flux tabled)
 - Insight sentence → `quiet-h3` (a `<p>`, not a heading)
 - PointList / DetailList item title, pager title → `quiet-h4`
 - Intro line 3, PageHero lede → `quiet-lede`

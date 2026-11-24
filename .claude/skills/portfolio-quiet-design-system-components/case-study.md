@@ -1,8 +1,8 @@
 # Portfolio "Quiet" components — case study
 
-Long-form pages: the three case studies, plus /about and 404 (which reuse PageHero, Prose, Figure, PointList). **PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit, CaseStudyPager.** Outline and prose type rules live in [portfolio-quiet-design-system-type/editorial.md](../portfolio-quiet-design-system-type/editorial.md).
+Long-form pages: the two listed case studies (Hiring, Benefits; **Flux tabled 2026-11-23** — its legacy page stays frozen, unlisted, `noindex`), plus /about and 404 (which reuse PageHero, Prose, Figure, PointList). **PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (not built — Flux tabled), CaseStudyPager.** Outline and prose type rules live in [portfolio-quiet-design-system-type/editorial.md](../portfolio-quiet-design-system-type/editorial.md).
 
-Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and at most one full band per page. Don't alternate chapters.
+Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and one full band per page, on the Highlight moment (project-spec § 4.3). Don't alternate chapters.
 
 ## Page frame
 
@@ -31,7 +31,7 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 
 ### CaseStudyPager
 
-- **Props:** `currentSlug`; prev/next wrap Hiring → Benefits → Flux → Hiring.
+- **Props:** `currentSlug`. Two studies (Hiring ↔ Benefits; Flux tabled), so the pager shows **one** link, "Next ›" to the other study — no "Previous", which would point to the same page (project-spec § 2.1). The two-column prev/next layout below applies only if a third study returns.
 - `<nav aria-label="More case studies" class="mx-auto max-w-quiet-content border-t px-quiet-gutter py-quiet-section">` (hairline top) → `grid gap-8 quiet-md:grid-cols-2`. Each link is one `<a>` (`min-h-11`): "Previous"/"Next" label (body-sm, secondary, ‹ / › `aria-hidden` inline-block) + title (h4 style, link blue). Next is end-aligned at ≥735px. Below: centered TextLink `standalone` "View all work" → `/#work`.
 - Hover underlines the title (instant). **No image, no Reveal.**
 
@@ -50,7 +50,7 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 
 ### PointList
 
-- Short sets of titled points: goals, constraints, approach, reflections, /about disciplines, Flux process stages/pillars.
+- Short sets of titled points: goals, constraints, approach, reflections, /about disciplines. (Flux process stages/pillars: tabled.)
 - **Props:** `items: { eyebrow?, title, lede?, body?, meta? }[]`, `layout: "grid" | "stack"`, `ordered?` (`<ol>`, **no visible numerals**), `headingLevel?: "h3" | "h4"`.
 - `<Reveal as="ul|ol" role="list" class="mx-auto max-w-quiet-content">`.
   - `grid`: `grid gap-x-8 gap-y-12 quiet-lg:grid-cols-3` (one column below 1069px).
@@ -87,9 +87,11 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
   - `<figcaption>` per Figure.
 - **A11y:** `role="slider"`, `tabIndex=0`, Arrows ±2%, PageUp/Down ±10%, Home/End, `aria-label="{alt}: comparison slider"`, `aria-valuetext="{n}% {beforeLabel}"`, `touch-action: pan-y`. No tween on drag/keys. No `preload`/`priority` (below the fold).
 
-### Exhibit (Flux BrandShowcase frame)
+### Exhibit (Flux BrandShowcase frame) — not built, Flux tabled
 
-- The one intentional dark mass on the site — a client's live brand system shown as a specimen.
+> **Not built — Flux tabled 2026-11-23** (project-spec § 4.1, § 6 row 10). No builder implements Exhibit and no redesigned page has a dark mass. The frozen legacy Flux page keeps its own `_panels.tsx`. Spec kept below for if Flux is un-tabled.
+
+- Would be the one intentional dark mass on the site — a client's live brand system shown as a specimen.
 - **Props:** `surface` (client hex, e.g. `#04131a`), `caption`, `fontClassName?` (Manrope / Geist Mono scoped here), `children`.
 - `<Reveal as="figure" class="mx-auto my-16 max-w-quiet-wide">` → `<div class="rounded-quiet-lg p-6 quiet-md:p-10 quiet-lg:p-14" style={{ background: surface }}>` → children → `<figcaption>` **on canvas, below the panel**.
 - Inside: specimens keep Flux values; legacy tokens re-point to `--exhibit-*` locals (see [portfolio-quiet-design-system-colors/surface.md](../portfolio-quiet-design-system-colors/surface.md) → Exhibit exception). Labels sentence case, no tracking.
@@ -102,10 +104,10 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 - **Don't reintroduce retired shapes:** `StatCard` boxes, `Callout`, `IconCard`/`GoalCard`/`ConstraintCard`, `SectionLabel`, `ParallaxImage`, `NextCaseStudy` image card, gold rules, italic outcomes, strikethrough before-values, numbered pipeline arrows.
 - **Don't use parallax anywhere** — *amendment § 5 #24 overrules the brand guide's "≤8% parallax allowed"*. Insight or a static Figure replaces it.
 - **Don't put BeforeAfter labels on the image** or toggle their opacity. Don't make the handle glass.
-- **Don't let Exhibit colors or fonts leak** outside the panel, put its caption inside the dark panel, or place two dark specimens back to back without prose between.
+- **Don't build Exhibit in this phase** (Flux tabled). If it returns: **don't let Exhibit colors or fonts leak** outside the panel, put its caption inside the dark panel, or place two dark specimens back to back without prose between.
 - **Don't invent stats, captions, or Insight sentences.** Flag gaps.
 - **Don't put a start-aligned SectionHeading over a 980 grid without its intro.**
-- **Don't put the Exhibit on a canvas-alt band.**
+- **Don't put the Exhibit on a canvas-alt band** (if un-tabled).
 
 ## Quick reference — common slots
 
@@ -118,5 +120,5 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 - Real numbers → StatList
 - Former parallax break → Insight (lifted sentence) or static Figure
 - Old vs new screen → BeforeAfter
-- Flux brand specimens → Exhibit
+- Flux brand specimens → Exhibit (not built — Flux tabled)
 - End of case study → CaseStudyPager
