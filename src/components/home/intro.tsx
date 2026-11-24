@@ -1,5 +1,3 @@
-// SHELL — owned by home-intro after dispatch
-
 /**
  * Homepage intro (DD § 3.7). First viewport and LCP, so never revealed.
  * Copy is exact (brief). The sr-only comma makes screen readers pause.
