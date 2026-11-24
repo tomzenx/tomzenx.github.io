@@ -14,78 +14,45 @@ See `~/Desktop/dashi/CLAUDE.md` for vault-wide conventions (workflow, verificati
 # Portfolio — Project Guide
 
 ## Stack
-Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Framer Motion, shadcn/ui, `next/font` (Playfair Display + Inter).
+Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Framer Motion, shadcn/ui, `next/font` (Inter as the fallback inside the Apple system stack; Playfair Display loaded only for the frozen legacy routes below).
 
 ## Brand & Visual Identity
+The site uses the **Quiet** design system: light only, one blue accent, system type, full-color screenshots on a neutral canvas. **Don't restate token values here.** The sources of truth are:
 
-### Colors
-| Token | Hex | Usage |
-|---|---|---|
-| `gold` | `#c8a96e` | Primary accent — CTAs, em text on dark, section labels, underline sweeps |
-| `gold-muted` | `#8b7355` | Em text on cream sections |
-| `gold-label` | `#b5a48a` | Chapter labels on cream backgrounds |
-| `cream` | `#fdfbf7` | Light section backgrounds, heading text on dark |
-| `dark-hero` | `#111111` | Hero sections (homepage + case study heroes) |
-| `dark` | `#1a1a1a` | Standard dark sections |
-| `dark-footer` | `#0d0d0d` | Footer background |
+- **DS skills (load before any UI work):** `.claude/skills/portfolio-quiet-design-system-colors` (surfaces, text, borders, contrast), `.claude/skills/portfolio-quiet-design-system-type` (the 10 `text-quiet-*` levels and recipes), `.claude/skills/portfolio-quiet-design-system-components` (the component inventory, radius grammar, layout tokens, motion).
+- **`DESIGN.md`** (project root): the portable token and component spec for non-Claude agents.
+- **Code:** `src/app/globals.css` (the `quiet-*` tokens), `src/lib/motion.ts` (Framer Motion values), `src/components/ui/*` and `src/components/case-study/*` (shared primitives).
 
-### Typography
-- **Headlines:** Playfair Display (serif) — bold, sometimes italic for gold-accented words
-- **Body:** Inter (sans) — 15px, line-height 1.85
-- **Labels/eyebrows:** Inter — 10-11px, uppercase, tracking 3-4px
-- **Hero headline:** `clamp(52px, 7.5vw, 100px)`, tracking -3px
-- **Section headings:** `clamp(36px, 4.5vw, 60px)`, tracking -2px
+Rules that apply everywhere:
+- Bind only to `quiet-*` tokens (`bg-quiet-canvas`, `text-quiet-ink`, `text-quiet-h2`, `max-w-quiet-prose`, `quiet-md:`/`quiet-lg:`/`quiet-xl:` breakpoints, and so on). No raw hex, no arbitrary values (except sub-pixel icon geometry such as the 1.5px menu bars), no default Tailwind breakpoints on Quiet surfaces.
+- Every Quiet page shell's `<main id="main-content">` gets `flex-1` so the footer sits at the bottom on short pages.
+- Never edit `src/app/globals.css`, `src/lib/*`, or the shared primitives from a page; flag it instead.
 
-### Section Backgrounds — Alternation Pattern
-The homepage uses **dark/cream alternation** to create chapter rhythm:
-```
-Hero        → dark-hero (#111)
-Work        → cream (#fdfbf7)
-Clients     → dark-hero (#111)
-About       → cream (#fdfbf7)
-Testimonials→ dark (#1a1a1a)
-Footer      → dark-footer (#0d0d0d)
-```
+### Frozen legacy routes
+Two routes keep the pre-Quiet look (gold / cream / dark, Playfair headlines) and are **not** part of Quiet:
+- `/work/rebuilding-flux-marketing-site`: **Flux is tabled** (2026-11-23). It's live but unlisted (not in `projects`, the homepage, the pager, or `sitemap.xml`) and `noindex, nofollow`. Nothing links to it.
+- `/presentation-design`: unlinked, `noindex, nofollow` (via its own `layout.tsx`).
 
-Case study pages stay **all dark** — immersive, cinematic feel. Strictly alternate `bg-dark` (#1a1a1a) and `bg-dark-hero` (#111) between every section, no exceptions. Cards use `bg-[rgba(255,255,255,0.04)]` — never `bg-white`.
-
-**Homepage rule:** Alternate dark/cream between every section.
-**Case study rule:** Alternate `dark`/`dark-hero` between every section. Gold accent on emphasis text — no off-palette colors.
-
-### Container Widths
-| Context | Width | Usage |
-|---|---|---|
-| `max-w-[1200px]` | Full | Homepage sections, case study hero |
-| `max-w-[1100px]` | Wide | Case study multi-column content (problem, goals, cards) |
-| `max-w-[720px]` | Narrow | Case study prose (overview, highlight, reflection) |
+They inherit the Quiet Nav, Footer, Reveal, and BeforeAfter automatically. Their files are **frozen**: `rebuilding-flux-marketing-site/page.tsx` and `_panels.tsx`, `presentation-design/page.tsx`, `src/components/case-study/cards.tsx`, and `src/components/case-study/next-case-study.tsx`. Don't edit or delete them. The legacy tokens in the first `@theme` block of `globals.css` (`gold`, `cream`, `dark*`, `text-*`, `font-serif`, the `--font-size-*` / `--tracking-*` pairs), the Playfair load, and Inter 500 exist **only for these files**. Never use them on a Quiet surface. Delete them along with the last frozen consumer. `Project.num` and `Project.category` in `data.ts` stay for the same reason (`next-case-study.tsx` reads them).
 
 ### Motion
-- **Scroll reveals:** Framer Motion `whileInView` with blur-in (`Reveal` component)
-- **Hero entrance:** Word-by-word blur deblur, staggered 0.4s-1.5s
-- **Hover interactions:** Spring physics (stiffness 200, damping 20)
-- **Custom cursor:** Gold dot + lagging ring, 0.12 lerp, hidden on touch
-- **Parallax:** `useScroll` + `useTransform` on images, subtle vertical shift
-- **Reduced motion:** `useReducedMotion()` — all animations skip entirely
+See the components skill, `motion.md`. In short: one `Reveal` (opacity + 16px rise, no blur, ease-out, viewport amount 0.15, stagger capped at 0.16s), one reveal per block, nothing in the first viewport reveals. Hover is limited to the tile image's 1.02 scale (`motion-safe` only) and link color. No parallax, no custom cursor, no spring hovers. Under reduced motion Reveal keeps the same element tree, sets the transition to 0, and shows content on mount (it branches on props, never on the element, so hydration stays clean). Values come from `src/lib/motion.ts` only.
 
 ### Navigation
-- Fixed nav, scrolled state adds dark blurred background
-- Logo ("Tommy Truong") links to `/` on all pages
-- Nav links use absolute paths (`/#work`, `/#about`, `/#contact`) so they work from any page. `#contact` lands on the footer (which declares `id="contact"`).
-- Resume opens in new tab
-- Mobile: hamburger at `< 900px`, full-screen overlay with `role="dialog"`, focus trap, and Escape-to-close
+See the components skill, `chrome.md`. In short: a fixed 52px nav, translucent chrome with the blur on an `aria-hidden` child layer (never on `<header>`/`<nav>`), all links ink. Items: Work (`/#work`), About (`/about`), Resume (PDF, new tab), Contact (`mailto:`). Logo → `/`. The current page gets `aria-current="page"`. Below `quiet-md` (735px) a menu button opens a full-screen overlay (`role="dialog"`, `inert` background, Escape and focus return). Contact links and the resume come from `contact` in `src/lib/data.ts`.
 
 ### Routes
-- Case studies live under `/work/<slug>` (e.g. `/work/onboarding-a-new-hiring-platform`). Legacy top-level slugs redirect permanently.
-- Each case study ends with a `NextCaseStudy` section that advances to the next project and a secondary "View all work" link.
+- Case studies live under `/work/<slug>`. Legacy `.html` and top-level slugs redirect permanently (`next.config.ts`).
+- Listed studies come from `projects` in `src/lib/data.ts` (Hiring → Benefits). They drive the homepage tiles, `CaseStudyPager`, and `sitemap.xml`. With two studies the pager shows only "Next ›" plus "View all work ›" (`/#work`).
 
 ### Iconography
-Case study cards use Lucide-style SVG icons (20-24px, stroke 1.5, `currentColor`). Goals, constraints, solution, platform, and impact cards each get a relevant icon to aid scannability.
+See the components skill. v1 uses no icon set. CTAs are text links with a "›" chevron (inline-block, not underlined, `aria-hidden`). The menu button draws its own bars. The one Lucide icon is `ChevronsLeftRight` in the BeforeAfter handle (20px, stroke 1.5). Card icons are retired.
 
 ### Accessibility
-- Skip link, ARIA labels, focus-visible gold outline (2px, 3px offset)
-- `prefers-reduced-motion`: all animations disabled (globals.css sweep + per-component `useReducedMotion()`)
-- Body text on cream uses `text-text-body (#666666)` (~5.6:1 on `#fdfbf7`) for AA compliance. Gold on cream is reserved for eyebrow labels, italic emphasis, and decorative accents — never body text.
-- Custom cursor disabled on touch devices
+- The skip link is the first Tab stop. The focus ring is 2px `quiet-focus` blue with a 3px offset, site-wide.
+- Content lives in server HTML. Tabs and accordions keep every panel in the DOM. Reveals have a `<noscript>` fallback.
+- `prefers-reduced-motion`: the `globals.css` sweep plus Reveal's zero-duration transition.
+- Contrast targets and pairs: the colors skill.
 
 ## Tone & Voice
 Refer to the vault-level CLAUDE.md — confident, warm, concrete, designer's eye. No emojis, no jargon, no hedging.

@@ -3,19 +3,23 @@ import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { contact, disciplines } from "@/lib/data";
 
+// Legacy: only the frozen routes set Playfair (/presentation-design, the
+// tabled Flux case study, cards.tsx, next-case-study.tsx). 400 italic + 700.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
   display: "swap",
   preload: false,
 });
 
+// Fallback in `--font-quiet` after the Apple system faces. 400/600 = Quiet;
+// 500 = `font-medium` in the frozen cards.tsx / presentation-design.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
   preload: true,
 });

@@ -1,111 +1,35 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Legacy tokens: kept ONLY for the frozen routes (F3 close-out).
+   Consumers: /presentation-design (page.tsx),
+   the tabled Flux case study (page.tsx, _panels.tsx),
+   and components/case-study/{cards,next-case-study}.tsx.
+   Everything unreferenced there was deleted in F3. Never use these on
+   Quiet surfaces; delete with the last frozen consumer.
+   ───────────────────────────────────────────────────────────── */
 @theme inline {
-  /* Fonts */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
-  /* Brand colors */
   --color-gold: #c8a96e;
-  --color-gold-hover: #b8996e;
-  --color-gold-muted: #8b7355;
   --color-gold-label: #b5a48a;
-  --color-gold-light: #e5ddd0;
   --color-cream: #fdfbf7;
-  --color-cream-warm: #faf5ee;
   --color-dark: #1a1a1a;
   --color-dark-hero: #111111;
-  --color-dark-footer: #0d0d0d;
-  --color-dark-card: #1e1e1e;
   --color-dark-border: #2a2a2a;
-  --color-dark-subtle: #252525;
-  --color-dark-grid: #242424;
 
-  /* Text colors */
-  --color-text-primary: #1a1a1a;
   --color-text-body: #666666;
   --color-text-muted: #888888;
   --color-text-light: #aaaaaa;
-  --color-text-lighter: #999999;
   --color-text-faint: #555555;
-  --color-text-cream: #fdfbf7;
   --color-text-cream-muted: rgba(253, 251, 247, 0.55);
-  --color-text-gold-strong: #ddd8ce;
-  --color-text-warm: #e0d8cc;
-  --color-text-count: #c8c0b0;
-  --color-text-disc-num: #d4ccc2;
-  --color-text-footer: #333333;
-  --color-text-mark: #272727;
 
-  /* Font sizes (responsive clamps) */
-  --font-size-hero: clamp(52px, 7.5vw, 100px);
   --font-size-section: clamp(36px, 4.5vw, 60px);
-  --font-size-footer-hed: clamp(36px, 5vw, 72px);
   --font-size-about-hed: clamp(36px, 4vw, 56px);
-  --font-size-clients-hed: clamp(28px, 3.5vw, 44px);
-  --font-size-card-title: 28px;
   --font-size-cs-h2: clamp(28px, 3.5vw, 44px);
-  --font-size-cs-h3: clamp(22px, 2.5vw, 28px);
 
-  /* Letter spacing */
-  --tracking-hero: -3px;
   --tracking-section: -2px;
   --tracking-card: -0.5px;
-  --tracking-footer: -2.5px;
-  --tracking-clients: -1.5px;
-  --tracking-label: 4px;
-  --tracking-eyebrow: 3px;
-  --tracking-nav: 2px;
-  --tracking-cta: 2px;
-
-  /* Animations */
-  --animate-grain: grain 8s steps(10) infinite;
-  --animate-float-1: float 20s linear infinite;
-  --animate-float-2: float 26s linear infinite reverse;
-  --animate-float-3: float 16s linear infinite;
-  --animate-ticker: ticker 65s linear infinite;
-  --animate-scroll-down: scrollDown 1.8s ease-in-out infinite;
-  --animate-fade-up: fadeUp 0.8s forwards;
-  --animate-fade-down: fadeDown 0.8s forwards;
-  --animate-slide-up: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes slideUp {
-    from { transform: translateY(110%); }
-    to { transform: translateY(0); }
-  }
-  @keyframes grain {
-    0%, 100% { transform: translate(0, 0); }
-    10% { transform: translate(-2%, -2%); }
-    20% { transform: translate(2%, -1%); }
-    30% { transform: translate(-1%, 2%); }
-    40% { transform: translate(1%, 1%); }
-    50% { transform: translate(-2%, 1%); }
-    60% { transform: translate(2%, 2%); }
-    70% { transform: translate(0, -2%); }
-    80% { transform: translate(-1%, -1%); }
-    90% { transform: translate(1%, -1%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    33% { transform: translateY(-24px) rotate(4deg); }
-    66% { transform: translateY(12px) rotate(-3deg); }
-  }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  @keyframes scrollDown {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100%); }
-  }
 }
 
 
@@ -232,7 +156,7 @@ body {
   font-synthesis: none;
 }
 
-/* Focus styles: Quiet blue ring, site-wide (replaces the legacy gold rule) */
+/* Focus styles: Quiet blue ring, site-wide (replaces the legacy focus rule) */
 :focus-visible {
   outline: 2px solid var(--color-quiet-focus);
   outline-offset: 3px;

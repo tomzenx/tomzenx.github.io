@@ -22,14 +22,6 @@ export type Project = {
   num: string;
   /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
   category: string;
-  /** @deprecated Removed in F3. */
-  role: string;
-  /** @deprecated Removed in F3. Substring of `title` the legacy Work section set in gold. */
-  titleAccent?: string;
-  /** @deprecated Removed in F3. */
-  description: string;
-  /** @deprecated Removed in F3. */
-  cta: string;
 };
 
 /** Listed case studies, in display order (tiles, pager, sitemap). The tabled case study is unlisted (direct URL only, noindex). */
@@ -46,11 +38,6 @@ export const projects: Project[] = [
     href: "/work/onboarding-a-new-hiring-platform",
     num: "01",
     category: "Enterprise UX · Cisco",
-    role: "Product Designer · Cisco · 2022–Present",
-    titleAccent: "hiring platform",
-    description:
-      "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn’t ready.",
-    cta: "Read case study →",
   },
   {
     slug: "consolidating-ciscos-benefits-experience",
@@ -64,42 +51,10 @@ export const projects: Project[] = [
     href: "/work/consolidating-ciscos-benefits-experience",
     num: "02",
     category: "Enterprise UX · Cisco",
-    role: "Product Designer · Cisco · 2022–Present",
-    titleAccent: "Cisco’s",
-    description:
-      "A new benefits experience and template system, live in 11 countries and rolling out to all 96.",
-    cta: "Read case study →",
   },
 ];
 
-export type Client = { name: string; logo: string; scale?: number };
-
-export const clients: Client[] = [
-  { name: "Alice", logo: "/assets/logos/logo_alice.webp", scale: 0.88 },
-  { name: "Backtrace", logo: "/assets/logos/logo_backtrace.webp", scale: 1.15 },
-  { name: "BigID", logo: "/assets/logos/logo_bigid.webp", scale: 1.08 },
-  { name: "Borneo", logo: "/assets/logos/logo_borneo.webp", scale: 0.9 },
-  { name: "Bridgr", logo: "/assets/logos/logo_bridgr.webp" },
-  { name: "Catalyst", logo: "/assets/logos/logo_catalyst.webp" },
-  { name: "Datalogue", logo: "/assets/logos/logo_datalogue.webp" },
-  { name: "Encoded", logo: "/assets/logos/logo_encoded.webp", scale: 1.1 },
-  { name: "FireHydrant", logo: "/assets/logos/logo_firehydrant.webp" },
-  { name: "Inscopix", logo: "/assets/logos/logo_inscopix.webp", scale: 1.15 },
-  { name: "Pillar Tech", logo: "/assets/logos/logo_pillartech.webp" },
-  { name: "Seva", logo: "/assets/logos/logo_seva.webp", scale: 0.92 },
-  { name: "Seven Hill VC", logo: "/assets/logos/logo_sevenhillvc.webp", scale: 1.12 },
-  { name: "Shockwave", logo: "/assets/logos/logo_shockwave.webp" },
-  { name: "Socure", logo: "/assets/logos/logo_socure.webp", scale: 1.25 },
-  { name: "Spirl", logo: "/assets/logos/logo_spirl.webp" },
-  { name: "Tive", logo: "/assets/logos/logo_tive.webp", scale: 1.1 },
-  { name: "Twine", logo: "/assets/logos/logo_twine.webp", scale: 0.9 },
-  { name: "VibeBio", logo: "/assets/logos/logo_vibebio.webp", scale: 0.92 },
-  { name: "Work-Bench", logo: "/assets/logos/logo_work-bench.webp", scale: 0.88 },
-];
-
 export type Discipline = {
-  /** @deprecated Removed in F3. */
-  num: string;
   name: string;
   desc: string;
   /** Hidden from /about and JSON-LD `knowsAbout` (P4). */
@@ -108,33 +63,27 @@ export type Discipline = {
 
 export const disciplines: Discipline[] = [
   {
-    num: "01",
     name: "Product design",
     desc: "From an ambiguous brief to a shipped product.",
   },
   {
-    num: "02",
     name: "Design systems",
     desc: "Component libraries, tokens, and templates that teams build on.",
   },
   {
-    num: "03",
     name: "Data interfaces",
     desc: "Data-rich screens that make dense information easy to read and act on.",
   },
   {
-    num: "04",
     name: "Investor Materials",
     desc: "Pitch decks and board presentations designed to make complex ideas land — fast.",
     hidden: true,
   },
   {
-    num: "05",
     name: "User research",
     desc: "Usability studies and synthesis that test an idea before it gets built.",
   },
   {
-    num: "06",
     name: "Print & Presentation",
     desc: "Layout and editorial design that carries the same story across every medium.",
     hidden: true,

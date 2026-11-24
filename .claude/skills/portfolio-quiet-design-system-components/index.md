@@ -26,7 +26,7 @@ The homepage: **Intro, WorkIndex + CaseStudyTile, Testimonial (+ grid).** Band o
   - image `mx-auto mt-12 max-w-quiet-wide overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg` → `next/image` **16:9**, `sizes="(min-width: 1148px) 1100px, 100vw"`, real `alt`.
 - **States:** hover anywhere → CTA underlines (`group-hover:underline`) + image `motion-safe:group-hover:scale-102` (`transition-transform duration-600 ease-quiet-out`). Focus-visible → ring on the CTA; `group-focus-within` underlines it. Reduced motion: no scale.
 - **Tile 1:** `priority` → `preload`, **no Reveal** (above the fold, LCP). Tile 2 reveals as a whole `<article>`.
-- **Data contract** (`lib/data.ts`): `eyebrow`, `summary` added; `num`, `titleAccent`, `category`, `cta` retired. Copy from data only.
+- **Data contract** (`lib/data.ts`): `eyebrow`, `summary` added; `titleAccent`, `cta` removed; `num`, `category` kept only for the frozen `next-case-study.tsx` (never read on Quiet surfaces). Copy from data only.
 
 | Property | Binds to |
 |---|---|
