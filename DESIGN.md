@@ -1,0 +1,303 @@
+---
+version: alpha
+name: Portfolio Quiet
+description: Tommy Truong's product-design portfolio. Light-only, one blue accent, system type, full-color screenshots on a neutral canvas.
+colors:
+  primary: "#0066cc"
+  primary-hover: "#0055b3"
+  link: "{colors.primary}"
+  link-hover: "{colors.primary-hover}"
+  accent: "{colors.primary}"
+  focus: "{colors.primary}"
+  ink: "#1d1d1f"
+  ink-secondary: "#636366"
+  ink-inverse: "#ffffff"
+  canvas: "#ffffff"
+  canvas-alt: "#f5f5f7"
+  hairline: "#d2d2d7"
+typography:
+  display:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 96px
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: -0.025em
+  h1:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 56px
+    fontWeight: 600
+    lineHeight: 1.07
+    letterSpacing: -0.02em
+  h2:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 48px
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: -0.02em
+  h3:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 32px
+    fontWeight: 600
+    lineHeight: 1.125
+    letterSpacing: -0.015em
+  h4:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 21px
+    fontWeight: 600
+    lineHeight: 1.19
+    letterSpacing: -0.01em
+  lede:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 1.3
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 24px
+    fontWeight: 400
+    lineHeight: 1.35
+    letterSpacing: 0em
+  body:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.47
+    letterSpacing: -0.022em
+  body-sm:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.43
+    letterSpacing: -0.016em
+  caption:
+    fontFamily: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 1.33
+    letterSpacing: -0.01em
+rounded:
+  md: 12px
+  lg: 18px
+  full: 9999px
+spacing:
+  step-1: 4px
+  step-2: 8px
+  step-3: 12px
+  step-4: 16px
+  step-5: 20px
+  step-6: 24px
+  step-8: 32px
+  step-10: 40px
+  step-12: 48px
+  step-16: 64px
+  step-20: 80px
+  nav: 52px
+  gutter: 24px
+  section: 96px
+  page-top: 172px
+  container-wide: 1100px
+  container-content: 980px
+  container-headline: 820px
+  container-prose: 692px
+components:
+  page:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+  band-alt:
+    backgroundColor: "{colors.canvas-alt}"
+    textColor: "{colors.ink}"
+  nav-chrome:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+    height: "{spacing.nav}"
+  mobile-menu:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.h2}"
+  skip-link:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.ink-inverse}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+  text-link-inline:
+    textColor: "{colors.link}"
+    typography: "{typography.body}"
+  text-link-inline-hover:
+    textColor: "{colors.link-hover}"
+  text-link-standalone:
+    textColor: "{colors.link}"
+    typography: "{typography.body-lg}"
+  text-link-standalone-hover:
+    textColor: "{colors.link-hover}"
+  text-link-quiet:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.body-sm}"
+  text-link-quiet-hover:
+    textColor: "{colors.ink}"
+  text-link-nav:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-sm}"
+  case-study-tile:
+    backgroundColor: "{colors.canvas-alt}"
+    textColor: "{colors.ink}"
+    typography: "{typography.h1}"
+    rounded: "{rounded.lg}"
+  case-study-tile-eyebrow:
+    backgroundColor: "{colors.canvas-alt}"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.body}"
+  testimonial-card:
+    backgroundColor: "{colors.canvas-alt}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.step-8}"
+  testimonial-attribution:
+    backgroundColor: "{colors.canvas-alt}"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.body-sm}"
+  page-hero-lede:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.lede}"
+  figure-caption:
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.body-sm}"
+  figure-plate:
+    backgroundColor: "{colors.canvas-alt}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.step-12}"
+  prose:
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    width: "{spacing.container-prose}"
+  insight:
+    textColor: "{colors.ink}"
+    typography: "{typography.h3}"
+    width: "{spacing.container-headline}"
+  stat-value:
+    textColor: "{colors.ink}"
+    typography: "{typography.h2}"
+  pager-title:
+    textColor: "{colors.link}"
+    typography: "{typography.h4}"
+  divider:
+    backgroundColor: "{colors.hairline}"
+    height: 1px
+  footer:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    typography: "{typography.h2}"
+  footer-fine-print:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink-secondary}"
+    typography: "{typography.caption}"
+  before-after-handle:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    size: 44px
+---
+
+# Portfolio "Quiet"
+
+## Overview
+
+**Quiet, confident, the work up front.** Tommy Truong is a product designer, currently at Cisco. The site is white space, black and gray type, one blue, and full-color product screenshots — the screenshots supply the color. Apple-level restraint: system type, no decoration, no tricks. One idea per section.
+
+- **Mode:** light only (`color-scheme: light`). No dark mode, no dark sections.
+- **Code-first:** no Figma file. Tokens live in `src/app/globals.css` (Tailwind v4): primitives in `:root` as `--quiet-p-*`, aliases in `@theme inline` with the **`quiet-` prefix** in every namespace (`--color-quiet-ink` → `text-quiet-ink`, `--text-quiet-h1` → `text-quiet-h1`, `--radius-quiet-lg` → `rounded-quiet-lg`). Token names below drop the `quiet-` prefix; in code, always add it.
+- **Source of truth:** `design-decisions.md` (token map § 1, type scale § 2, component inventory § 3, reconciliation § 5) wins over `brand-guide.md` wherever § 5 reconciled them. Claude-shaped depth lives in the sibling skills `portfolio-quiet-design-system-{colors,type,components}` in this folder.
+- **Responsive values:** YAML sizes are the large-breakpoint (1440px) values. In code, display/h1/h2/h3/lede/body-lg, `gutter`, `section`, and `page-top` are `clamp()`s (see Typography and Layout).
+- **Pending Tommy (build against the current value):** `ink-secondary` is `#636366` (fallback `#6e6e73`, one-line swap); visited links are the same blue as unvisited.
+
+**What this file does NOT cover** (stays in `brand-guide.md` / `design-decisions.md` / the components skill): voice and copy, motion and animation (Reveal, durations, easings, reduced-motion behavior — see `portfolio-quiet-design-system-components/motion.md`), iconography, breakpoints (`quiet-md` 735px / `quiet-lg` 1069px / `quiet-xl` 1441px), the nav chrome blur utility, asset references, and the Flux Exhibit's client palette.
+
+## Colors
+
+One accent. Everything else is near-black or gray on white or `#f5f5f7`.
+
+- **Primary / Link / Accent / Focus (`#0066cc`, Apple link blue):** the **only** accent. Links, the skip-link fill, and the 2px focus outline (3px offset). Never decorative, never tinted, never on a heading.
+- **Primary-hover / Link-hover (`#0055b3`):** the hover/active **shade** of the same blue — a state, not a second accent.
+- **Ink (`#1d1d1f`):** headings, body, all nav text, icons (via `currentColor`). 16.83:1 on canvas, 15.46:1 on canvas-alt.
+- **Ink-secondary (`#636366`, pending Tommy; fallback `#6e6e73`):** captions, eyebrows, meta labels, ledes, attributions. 5.99:1 / 5.50:1. Never on the translucent nav.
+- **Ink-inverse (`#ffffff`):** only on the accent fill (skip link).
+- **Canvas (`#ffffff`):** page background, default section, mobile-menu overlay.
+- **Canvas-alt (`#f5f5f7`):** alternate homepage band, image plates behind white screenshots, testimonial cards.
+- **Chrome (`rgb(255 255 255 / 0.8)`, code alias `--color-quiet-chrome`; not in the YAML because the pinned 0.1.1 linter accepts only 6-digit hex):** the nav blur layer only, with `saturate(180%) blur(24px)` and a 6% black bottom edge, on a **child** layer — never on `<nav>`.
+- **Hairline (`#d2d2d7`):** decorative dividers only (footer top, list separators, pager top). Never the only boundary of a control.
+
+No secondary, success, warning, error, or info colors exist. Link vs body ink is only 3.02:1, so **inline links are always underlined**. Link on worst-case nav chrome is 3.47:1, so **nav text is ink only**.
+
+## Typography
+
+**One family:** the system stack `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif` — SF Pro on Apple devices, Inter (via `next/font`, `--font-inter`) everywhere else. Code token: `--font-quiet`. No serif, no italic, no uppercase, no tracked labels. **Weights 400 and 600 only.** Hierarchy comes from size, weight, and ink vs ink-secondary.
+
+| Token | Code size | Use |
+|---|---|---|
+| display | `clamp(3rem, 8vw, 6rem)` | Homepage "Product Designer." only |
+| h1 | `clamp(2rem, 5vw, 3.5rem)` | Page titles; homepage tile titles (as `<h3>`) |
+| h2 | `clamp(1.75rem, 4vw, 3rem)` | Case-study chapters, footer heading, stat numerals, mobile-menu links |
+| h3 | `clamp(1.5rem, 3vw, 2rem)` | Homepage section heads, sub-sections, Insight line |
+| h4 | `1.3125rem` | List item titles, pager titles |
+| lede | `clamp(1.3125rem, 2.4vw, 1.75rem)` | Intro line 3, PageHero lede |
+| body-lg | `clamp(1.1875rem, 2vw, 1.5rem)` | Tile summary and CTA, footer email, section intros |
+| body | `1.0625rem` | Default body, prose, quotes |
+| body-sm | `0.875rem` | Nav, captions, meta, attribution, breadcrumb |
+| caption | `0.75rem` | © line, skip link — **site minimum** |
+
+Style ≠ element: the heading level comes from the outline. One `<h1>` per page, no skipped levels, sentence case, `text-balance` instead of `<br />`. Eyebrows are a recipe (body, 600, ink-secondary), not a token. Prose measure ≤ 692px.
+
+## Layout
+
+Mobile-first with Apple's breakpoints (small ≤734, medium 735–1068, large 1069–1440). Spacing uses a 4px scale limited to steps 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20. The block gap is 48px (step-12); figure margin in a case study is 64px (step-16).
+
+- **nav** 52px — nav height, overlay offset, anchor scroll offset.
+- **gutter** `clamp(20px, 2.5vw, 24px)` — horizontal page padding.
+- **section** `clamp(64px, 9vw, 96px)` — vertical padding of every section and tile band.
+- **page-top** `calc(52px + clamp(72px, 10vw, 120px))` — first block under the fixed nav.
+- **Containers:** wide 1100 (nav, footer, tile images, wide figures), content 980 (intro, grids, pager), headline 820 (tile text, PageHero title, Insight), prose 692 (running text, captions).
+
+Headers are centered; long-form content is start-aligned. Homepage bands alternate canvas / canvas-alt by role: Intro canvas → tiles canvas-alt, canvas, canvas-alt → testimonials canvas (cards canvas-alt) → footer canvas + hairline.
+
+## Elevation & Depth
+
+Flat. No shadows, glows, or gradients. Depth comes from canvas vs canvas-alt and white space. The only translucent surface is the nav chrome blur layer. The one intentional dark mass is the Flux case study's Exhibit panel, which shows the client's own palette as a specimen.
+
+## Shapes
+
+Three radii, assigned by surface:
+
+- **md (12px):** every image at small (≤734px); images inside prose at all sizes.
+- **lg (18px):** at ≥735px, tile images, wide figures, BeforeAfter, Exhibit; testimonial cards and image plates at all sizes.
+- **full (9999px):** skip link, avatars, BeforeAfter handle.
+
+Nothing else is rounded: no rounded sections, nav, tags, or links. Case-study images are always **16:9** (the /about portrait is the only 4:5).
+
+## Components
+
+20 components and **no Button** — every CTA is a text link with "›". Full anatomy lives in `portfolio-quiet-design-system-components/`.
+
+- **Chrome:** Nav (fixed, 52px, blur on a child layer, ink-only links), MobileMenu (≤734px, opaque canvas overlay, focus-trapped dialog), Footer (canvas + hairline top, h2 heading, email link, © line), TextLink (`inline` underlined / `standalone` / `quiet` / `nav`), SkipLink (accent pill).
+- **Index:** Intro (name, "Product Designer.", "Currently at Cisco Systems." — no reveal), CaseStudyTile (full-width band, text above a 16:9 image, one stretched link, hover scale ≤1.02), Testimonial (canvas-alt card on a canvas band).
+- **Case study:** PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit, CaseStudyPager.
+- **Motion primitive:** Reveal — fade + 16px rise, 600ms, once; always the same element; zero-duration transition under reduced motion.
+
+## Do's and Don'ts
+
+- Do use `#0066cc` as the single accent; treat `#0055b3` as its hover shade, never a second accent.
+- Do prefix every code token with `quiet-` and bind components to aliases only; don't use literal hex, `bg-[rgba(…)]`, primitives, or legacy tokens in components.
+- Do underline every inline link in running text; don't rely on blue alone.
+- Do keep all nav text in ink; don't color the nav "Contact" link blue or use secondary gray on the chrome.
+- Do put `backdrop-filter` on a child layer inside the fixed header; don't put `backdrop-filter`, `filter`, or `transform` on `<nav>` or `<header>`.
+- Do keep Reveal rendering the same element and set its transition to zero under reduced motion; don't branch the rendered tree.
+- Don't reveal the intro, the first tile, page heroes, or prose paragraphs.
+- Don't use serif type, italic emphasis, uppercase or tracked labels, or a third weight.
+- Don't use grain, orbs, gradients, glows, a custom cursor, word-by-word reveals, blur-in reveals, springs, or parallax.
+- Do keep case-study images 16:9 on a neutral canvas; don't wash, recolor, overlay text on, or shadow them.
+- Do use the system font stack with Inter as the fallback; don't add `system-ui` ahead of Inter.
+- Don't add a Button, status colors, dark sections, or new component types without passing the simplification gate.
+- Don't place two canvas-alt bands next to each other.
+- Do treat `ink-secondary #636366` and same-color visited links as pending Tommy's approval.
