@@ -7,6 +7,8 @@ import { Prose } from "@/components/ui/prose";
 import { PointList, type PointItem } from "@/components/case-study/point-list";
 import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
 import { CaseStudyPager } from "@/components/case-study/case-study-pager";
+import { NumberHook } from "@/components/case-study/number-hook";
+import { PinnedFigure } from "@/components/case-study/pinned-figure";
 
 const SLUG = "consolidating-ciscos-benefits-experience";
 const PATH = `/work/${SLUG}`;
@@ -15,9 +17,23 @@ const LEDE =
   "When 80,000 employees across 96 countries can’t find their benefits, the experience is the problem.";
 const OG_DESCRIPTION =
   "Benefits content spread across AEM, SharePoint, vendor sites, and PDFs. One new benefits experience, live in 11 priority countries and rolling out to all 96.";
+// A1 swap: when the 3840w collage lands, change HERO_IMAGE only (hero + M5 follow).
 const HERO_IMAGE = "/assets/cs-global-benefits/cisco_benefits-collage.webp";
+// Share card stays on the 1920 × 1080 source, independent of HERO_IMAGE.
+const OG_IMAGE = "/assets/cs-global-benefits/cisco_benefits-collage.webp";
 const HERO_ALT =
   "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.";
+
+// Iteration 2 copy (project-spec § 5.1). Writer-suggested, not yet approved.
+// Accuracy rule: 11 are live; 96 is only ever the total. Never imply 96 live.
+const HOOK_EYEBROW = "Phase 1"; // COPY: BH-1 pending Tommy
+const HOOK_CONTEXT = "of 96"; // COPY: BH-2 pending Tommy
+const HOOK_CAPTION =
+  "Live in 11 priority countries and rolling out to all 96."; // COPY: BH-3 pending Tommy
+const ZOOM_ALT =
+  "Cisco Benefits portal, zoomed to the country selector: “Explore your country-specific benefits” with a country dropdown."; // COPY: BP-1 pending Tommy
+const ZOOM_CAPTION =
+  "Global programs sit at the top level, and the selector routes employees to country-specific content."; // COPY: BP-2 pending Tommy
 
 export const metadata: Metadata = {
   title: `${TITLE} — Tommy Truong`,
@@ -29,13 +45,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: OG_DESCRIPTION,
     url: PATH,
-    images: [{ url: HERO_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
+    images: [{ url: OG_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: OG_DESCRIPTION,
-    images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
+    images: [{ url: OG_IMAGE, alt: HERO_ALT }],
   },
 };
 
@@ -217,7 +233,7 @@ export default function CiscoBenefitsCaseStudy() {
   return (
     <>
       <Nav />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1" data-study="benefits">
         <article>
           <PageHero
             breadcrumb={[
@@ -316,6 +332,17 @@ export default function CiscoBenefitsCaseStudy() {
               intro="A templated portal that gave every country a consistent experience while leaving room for the regional nuance that made each market unique."
             />
             <PointList items={solution} className="mt-12" />
+            {/* M5: push in on the country selector (Solution point 2). Origin measured on the 1920 source. */}
+            <PinnedFigure
+              src={HERO_IMAGE}
+              width={1920}
+              height={1080}
+              effect={{ type: "zoom", scale: 1.15, origin: [37, 60] }}
+              plate
+              alt={ZOOM_ALT}
+              caption={ZOOM_CAPTION}
+              className="mb-0"
+            />
           </section>
 
           <section id="platform" aria-labelledby="platform-heading" className={chapter}>
@@ -337,11 +364,22 @@ export default function CiscoBenefitsCaseStudy() {
             <DetailList items={decisions} className="mt-12" />
           </section>
 
-          {/* The page's one canvas-alt band. No image: the Highlight is text only. */}
+          {/* M2: pays off decision 2. Counts to 11, never past it; 96 is context only. */}
+          <NumberHook
+            variant="count"
+            value={11}
+            from={0}
+            eyebrow={HOOK_EYEBROW}
+            context={HOOK_CONTEXT}
+            caption={HOOK_CAPTION}
+            grid={{ total: 96, filled: 11 }}
+          />
+
+          {/* The page's one study-tint band (the hook supplies the gap above). Text only. */}
           <section
             id="highlight"
             aria-labelledby="highlight-heading"
-            className="mt-quiet-section bg-quiet-canvas-alt px-quiet-gutter py-quiet-section"
+            className="bg-quiet-study-tint px-quiet-gutter py-quiet-section"
           >
             <SectionHeading
               id="highlight-heading"
