@@ -224,9 +224,7 @@ const reflection: PointItem[] = [
 // M4 (DD § 3.25): the pan reuses the BeforeAfter "after" capture. No new asset.
 const PAN_SRC = "/assets/cs-hiring-overview/servicenow-screen-capture.webp";
 const PAN_ALT =
-  "Cisco’s Hiring Support Hub on ServiceNow: an intro video at the top, then guidance cards for every role."; // COPY: HP-1 pending Tommy
-const PAN_CAPTION =
-  "Below the intro, the hub splits by role, so each person sees what matters to their workflow."; // COPY: HP-2 pending Tommy
+  "Cisco’s Hiring Support Hub on ServiceNow: an intro video at the top, then guidance cards for every role.";
 
 const chapter = "px-quiet-gutter pt-quiet-section";
 
@@ -327,7 +325,6 @@ export default function HiringPlatformCaseStudy() {
               effect={{ type: "pan" }}
               plate
               alt={PAN_ALT}
-              caption={PAN_CAPTION}
               className="mb-0"
             />
           </section>
@@ -355,15 +352,15 @@ export default function HiringPlatformCaseStudy() {
           <NumberHook
             variant="timeline"
             start={{
-              eyebrow: "Launch day", // COPY: HH-1 pending Tommy
-              line: "The main site wasn’t ready.", // COPY: HH-2 pending Tommy
+              eyebrow: "Launch day",
+              line: "We didn’t ship on time.",
             }}
             middle={{
-              label: "Overnight", // COPY: HH-3 pending Tommy
+              label: "Overnight",
             }}
             end={{
-              eyebrow: "By morning", // COPY: HH-4 pending Tommy
-              line: "A SharePoint backup was live.", // COPY: HH-5 pending Tommy
+              eyebrow: "By morning",
+              line: "A SharePoint backup was live.",
             }}
           />
 

@@ -24,16 +24,14 @@ const OG_IMAGE = "/assets/cs-global-benefits/cisco_benefits-collage.webp";
 const HERO_ALT =
   "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.";
 
-// Iteration 2 copy (project-spec § 5.1). Writer-suggested, not yet approved.
+// Iteration 2 copy (project-spec § 5.1), approved by Tommy 2026-11-24.
 // Accuracy rule: 11 are live; 96 is only ever the total. Never imply 96 live.
-const HOOK_EYEBROW = "Phase 1"; // COPY: BH-1 pending Tommy
-const HOOK_CONTEXT = "of 96"; // COPY: BH-2 pending Tommy
+const HOOK_EYEBROW = "Phase 1";
+const HOOK_CONTEXT = "of 96";
 const HOOK_CAPTION =
-  "Live in 11 priority countries and rolling out to all 96."; // COPY: BH-3 pending Tommy
+  "The priority countries are live. The rest are rolling out.";
 const ZOOM_ALT =
-  "Cisco Benefits portal, zoomed to the country selector: “Explore your country-specific benefits” with a country dropdown."; // COPY: BP-1 pending Tommy
-const ZOOM_CAPTION =
-  "Global programs sit at the top level, and the selector routes employees to country-specific content."; // COPY: BP-2 pending Tommy
+  "Cisco Benefits portal, zoomed to the country selector: “Explore your country-specific benefits” with a country dropdown.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Tommy Truong`,
@@ -340,7 +338,6 @@ export default function CiscoBenefitsCaseStudy() {
               effect={{ type: "zoom", scale: 1.15, origin: [37, 60] }}
               plate
               alt={ZOOM_ALT}
-              caption={ZOOM_CAPTION}
               className="mb-0"
             />
           </section>
