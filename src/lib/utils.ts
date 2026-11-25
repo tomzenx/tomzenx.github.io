@@ -21,11 +21,12 @@ const twMerge = extendTailwindMerge({
         "quiet-body",
         "quiet-body-sm",
         "quiet-caption",
+        "quiet-numeral",
       ],
       spacing: ["quiet-nav", "quiet-gutter", "quiet-section", "quiet-page-top"],
       container: ["quiet-wide", "quiet-content", "quiet-headline", "quiet-prose"],
       radius: ["quiet-md", "quiet-lg", "quiet-full"],
-      ease: ["quiet-out", "quiet-standard"],
+      ease: ["quiet-out", "quiet-standard", "quiet-scrub"],
     },
   },
 })

@@ -1,13 +1,16 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { Reveal } from "@/components/ui/reveal";
+import { InsetToBleed } from "@/components/ui/inset-to-bleed";
 import { TextLink } from "@/components/ui/text-link";
 import { cn } from "@/lib/utils";
+import type { Project } from "@/lib/data";
 
 /**
- * One case study on the homepage (DD § 3.8). The whole tile is one link
- * (stretched CTA) and one reveal. The stretched `::after` lives inside the
- * revealed <article>, never across it (containing-block rule, DD § 3.4).
+ * One case study on the homepage (DD § 3.8, Iteration 2 amendment). The whole
+ * tile is one link (stretched CTA). No Reveal: the image's InsetToBleed scrub
+ * (M1) is the tile's one moment, and the tile text is static.
+ *
+ * `study` scopes the identity accent (`data-study` on the <article>); only the
+ * eyebrow reads it. The CTA stays `quiet-link`, the title stays ink.
  */
 
 interface CaseStudyTileProps {
@@ -18,7 +21,9 @@ interface CaseStudyTileProps {
   href: string;
   image: { src: string; alt: string };
   surface?: "canvas" | "canvas-alt";
-  /** Tile 1: above the fold, LCP. Plain <article> (no Reveal) and a preloaded image. */
+  /** Study-accent scope (`Project.study`). Rendered as `data-study` on the <article>. */
+  study?: Project["study"];
+  /** Tile 1: above the fold, LCP. Preloads the image (affects the image only). */
   priority?: boolean;
 }
 
@@ -35,17 +40,19 @@ export function CaseStudyTile({
   href,
   image,
   surface = "canvas",
+  study,
   priority = false,
 }: CaseStudyTileProps) {
-  const className = cn(
-    "group relative px-quiet-gutter pt-quiet-section pb-10 text-center quiet-md:pb-16",
-    surfaceClasses[surface],
-  );
-
-  const content: ReactNode = (
-    <>
+  return (
+    <article
+      data-study={study}
+      className={cn(
+        "group relative px-quiet-gutter pt-quiet-section pb-10 text-center quiet-md:pb-16",
+        surfaceClasses[surface],
+      )}
+    >
       <div className="mx-auto max-w-quiet-headline">
-        <p className="text-quiet-body font-semibold text-quiet-ink-secondary">{eyebrow}</p>
+        <p className="text-quiet-body font-semibold text-quiet-study-accent">{eyebrow}</p>
         <h3 className="mt-2 text-quiet-h1 text-balance text-quiet-ink">{title}</h3>
         <p className="mt-3 text-quiet-body-lg text-pretty text-quiet-ink">{summary}</p>
         {meta && <p className="mt-2 text-quiet-body-sm text-quiet-ink-secondary">{meta}</p>}
@@ -67,8 +74,10 @@ export function CaseStudyTile({
       </div>
 
       {/* pointer-events-none: the hover scale makes the image paint above the
-          stretched ::after, which would otherwise swallow clicks on the image. */}
-      <div className="pointer-events-none mx-auto mt-12 max-w-quiet-wide overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg">
+          stretched ::after, which would otherwise swallow clicks on the image.
+          Width cap (--quiet-bleed-max), centering, and radius live in the
+          primitive; at ≤734px it ends edge-to-edge. */}
+      <InsetToBleed bleed="small" className="pointer-events-none mt-12">
         <Image
           src={image.src}
           alt={image.alt}
@@ -78,17 +87,7 @@ export function CaseStudyTile({
           className="h-auto w-full transition-transform duration-600 ease-quiet-out motion-safe:group-hover:scale-102"
           {...(priority ? { preload: true, fetchPriority: "high" as const } : {})}
         />
-      </div>
-    </>
-  );
-
-  // The branch depends on a prop, so server and client render the same tree.
-  if (priority) {
-    return <article className={className}>{content}</article>;
-  }
-  return (
-    <Reveal as="article" className={className}>
-      {content}
-    </Reveal>
+      </InsetToBleed>
+    </article>
   );
 }

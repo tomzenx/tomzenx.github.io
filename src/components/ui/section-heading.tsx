@@ -42,7 +42,7 @@ export function SectionHeading({
     >
       <hgroup>
         {eyebrow && (
-          <p className="mb-2 text-quiet-body font-semibold text-quiet-ink-secondary">{eyebrow}</p>
+          <p className="mb-2 text-quiet-body font-semibold text-quiet-study-accent">{eyebrow}</p>
         )}
         <Heading
           id={id}

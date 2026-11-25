@@ -18,6 +18,13 @@ export type Project = {
   image: string;
   alt: string;
   href: string;
+  /**
+   * Study-accent scope key (DD § 1.10). The tile renders it as `data-study`
+   * on its <article>; each case-study page hard-codes the same key on <main>.
+   * Adding a study: three primitives + one `[data-study]` block in
+   * globals.css + this union. Zero component edits.
+   */
+  study: "hiring" | "benefits";
   /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
   num: string;
   /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
@@ -36,6 +43,7 @@ export const projects: Project[] = [
     image: "/assets/cs-hiring-overview/ui-preview.webp",
     alt: "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.",
     href: "/work/onboarding-a-new-hiring-platform",
+    study: "hiring",
     num: "01",
     category: "Enterprise UX · Cisco",
   },
@@ -49,6 +57,7 @@ export const projects: Project[] = [
     image: "/assets/cs-global-benefits/cisco_benefits-collage.webp",
     alt: "Cisco Benefits portal: the country selector, a Singapore country page, and global benefit spotlights.",
     href: "/work/consolidating-ciscos-benefits-experience",
+    study: "benefits",
     num: "02",
     category: "Enterprise UX · Cisco",
   },

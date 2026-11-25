@@ -93,7 +93,7 @@ export function Reveal({
       // mount with zero duration, so nothing waits for a scroll to appear.
       animate={reduce ? "visible" : undefined}
       whileInView={reduce ? undefined : "visible"}
-      viewport={{ once: true, amount: MOTION.revealAmount }}
+      viewport={{ once: true, amount: MOTION.revealAmount, margin: MOTION.revealMargin }}
       variants={variants}
       transition={
         reduce

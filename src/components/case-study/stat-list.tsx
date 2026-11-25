@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
-/** Real numbers only (DD § 3.17). 2–4 items. No boxes, rules, or accent lines. */
+/**
+ * Real numbers only (DD § 3.17). 2–4 items. No boxes, rules, or accent lines.
+ * Never inside the tint band (vivid on tint, B5).
+ */
 
 export type StatItem = {
   value: string;
@@ -31,7 +34,7 @@ export function StatList({ items, className }: StatListProps) {
     >
       {items.map((item) => (
         <li key={item.label}>
-          <p className="text-quiet-h2 tabular-nums text-quiet-ink">
+          <p className="text-quiet-h2 tabular-nums text-quiet-study-vivid">
             {item.value}
             {item.unit && <> {item.unit}</>}
           </p>
