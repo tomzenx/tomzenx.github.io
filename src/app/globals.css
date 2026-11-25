@@ -397,6 +397,9 @@ body {
         display: grid;
         align-content: safe center;
         padding-top: 52px; /* nav */
+        /* Centering supplies the air; the static block's bottom padding would
+           push the stage past the viewport on 560–620px-tall windows. */
+        padding-bottom: 0;
       }
       /* Grid items with auto margins shrink to fit; keep the static widths
          (content / prose containers) so the rule spans the full container. */
