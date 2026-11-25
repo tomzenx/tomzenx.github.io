@@ -58,7 +58,7 @@ Every text link on the site. Props: `href`, `variant: "inline" | "standalone" | 
 
 - **Chevron:** `<span aria-hidden class="inline-block ps-1">›</span>` — `inline-block` keeps the underline off it.
 - **External:** `target="_blank" rel="noopener noreferrer"` + `<span class="sr-only"> (opens in new tab)</span>`. `mailto:`, PDFs, off-site → `<a>`; internal → `next/link`.
-- **States:** `transition-colors duration-150`; underline is instant. Visited = unvisited (**pending Tommy**).
+- **States:** `transition-colors duration-150`; underline is instant. Visited = unvisited (approved 2026-11-22).
 
 ## When NOT to use components here
 

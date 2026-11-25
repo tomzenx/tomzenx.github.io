@@ -14,7 +14,7 @@ The homepage: **Intro, WorkIndex + CaseStudyTile, Testimonial (+ grid).** Band o
   <p class="mt-4">Currently at Cisco Systems.</p>   <!-- lede style, secondary ink -->
   ```
 - **Copy is exact** (brief). Don't paraphrase or add a line.
-- **Props:** `cta?: { href, label }` — **default off.** The sketch's "More about me ›" is **pending Tommy** (recommend off; it duplicates nav About).
+- **Props:** `cta?: { href, label }` — **default off.** The sketch's "More about me ›" is **off** (approved 2026-11-22; it duplicates nav About).
 - **No Reveal** (first viewport, LCP). No word reveal, grain, orbs, tenure eyebrow, gold buttons, scroll indicator.
 
 ## WorkIndex + CaseStudyTile
@@ -26,12 +26,16 @@ The homepage: **Intro, WorkIndex + CaseStudyTile, Testimonial (+ grid).** Band o
   - image `mx-auto mt-12 max-w-quiet-wide overflow-hidden rounded-quiet-md quiet-md:rounded-quiet-lg` → `next/image` **16:9**, `sizes="(min-width: 1148px) 1100px, 100vw"`, real `alt`.
 - **States:** hover anywhere → CTA underlines (`group-hover:underline`) + image `motion-safe:group-hover:scale-102` (`transition-transform duration-600 ease-quiet-out`). Focus-visible → ring on the CTA; `group-focus-within` underlines it. Reduced motion: no scale.
 - **Tile 1:** `priority` → `preload`, **no Reveal** (above the fold, LCP). Tile 2 reveals as a whole `<article>`.
+- **Iteration 2 (approved by Tommy 2026-11-24, DD § 3.8 amendment):**
+  - New prop **`study: "hiring" | "benefits"`** → `data-study` on the `<article>` (the study-accent scope). The eyebrow takes `text-quiet-study-accent` (Hiring `#005b7f` on canvas-alt 6.88, Benefits `#38731d` on canvas 5.77). Tommy chose accent eyebrows over brand B1's neutral option. The CTA stays link blue and the title stays ink.
+  - **No Reveal on either tile.** `priority` affects the image only.
+  - The image wrapper becomes **`<InsetToBleed bleed="small">`** (moment M1, [motion.md](./motion.md) → Product moments). At ≤734px it breaks out of the gutter and ends edge-to-edge with square corners. At ≥735px it ends on the 1100 frame, radius 18. The radius lives in the clip, not in `rounded-*`. The hover `scale-102` stays on the `<img>`.
 - **Data contract** (`lib/data.ts`): `eyebrow`, `summary` added; `titleAccent`, `cta` removed; `num`, `category` kept only for the frozen `next-case-study.tsx` (never read on Quiet surfaces). Copy from data only.
 
 | Property | Binds to |
 |---|---|
 | Band surface | canvas / canvas-alt → [colors/surface.md](../portfolio-quiet-design-system-colors/surface.md) |
-| Eyebrow | eyebrow recipe → [type/marketing.md](../portfolio-quiet-design-system-type/marketing.md) |
+| Eyebrow | eyebrow recipe → [type/marketing.md](../portfolio-quiet-design-system-type/marketing.md); color `study-accent` → [colors/study-accent.md](../portfolio-quiet-design-system-colors/study-accent.md) (Iteration 2) |
 | Title | h1 style → [type/marketing.md](../portfolio-quiet-design-system-type/marketing.md) |
 | Summary, CTA | body-lg → [type/interface.md](../portfolio-quiet-design-system-type/interface.md); CTA link blue → [colors/text.md](../portfolio-quiet-design-system-colors/text.md) |
 

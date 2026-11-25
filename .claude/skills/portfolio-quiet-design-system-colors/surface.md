@@ -11,6 +11,9 @@ Backgrounds and fills: the page canvas, alternate bands, image plates, the testi
 | `--color-quiet-chrome` (via `@utility quiet-chrome` only) | `--quiet-p-white-80` | `rgb(255 255 255 / 0.8)` | Nav blur layer. **Only** on the `aria-hidden` child layer inside the fixed `<header>`. |
 | `--color-quiet-accent` → `bg-quiet-accent` | `--quiet-p-blue-600` | `#0066cc` | **Only use in v1: the skip link fill.** There is no Button. |
 | `--color-quiet-ink` → `bg-quiet-ink` | `--quiet-p-gray-950` | `#1d1d1f` | Fill only for the three mobile-menu bars (they're glyphs drawn as fills). Not a surface. |
+| *(Iteration 2, approved 2026-11-24)* `--color-quiet-study-tint` → `bg-quiet-study-tint` | scope var `--quiet-study-tint` | Hiring `#e8f3fa` · Benefits `#edf5e7` · neutral fallback `#f5f5f7` | **The Highlight band of a case study only** (one per page). It replaces `canvas-alt` there. See [`study-accent.md`](./study-accent.md) |
+
+> **Iteration 2:** on case studies the Highlight band moves from `canvas-alt` to `study-tint`. `canvas-alt` remains for Figure plates and the homepage bands. **Tint never touches canvas-alt** (1.03:1), so no plates go inside the tint band.
 
 ### Utility-internal primitives (never bind in components)
 
@@ -46,7 +49,7 @@ Intro `canvas` → Hiring tile `canvas-alt` → Benefits tile `canvas` → Testi
 - **Don't put `backdrop-filter` (or `quiet-chrome`) on `<nav>` or `<header>`.** Child layer only. A filter on either creates a containing block that traps the fixed mobile overlay.
 - **Don't use `quiet-chrome` anywhere except the nav blur layer.** The mobile-menu overlay is opaque `canvas`, no blur. The BeforeAfter handle is opaque `canvas`, not glass (glass over dark screenshots drops the icon's contrast).
 - **Don't use `quiet-accent` as a section, card, tag, or button fill.** v1 has no Button; the skip link is its only use. If P3 makes the footer CTA a pill, `Button` and `quiet-accent-hover` return through the § 10 gate — don't pre-build them.
-- **Don't tint, wash, or put opacity on the blue** (`bg-quiet-accent/10` etc.). Nothing is tinted.
+- **Don't tint, wash, or put opacity on the blue** (`bg-quiet-accent/10` etc.). Nothing is tinted. *(Iteration 2's study tint is a solid token on one band per case study, not opacity on an accent. The homepage stays untinted.)*
 - **Don't add dark sections or alternate chapters dark/light.** Light only. The legacy `dark`/`dark-hero` alternation is retired.
 - **Don't alternate case-study chapters mechanically** between `canvas` and `canvas-alt`. Case studies stay mostly `canvas`; `canvas-alt` appears as Figure plates and one full band per page (the Highlight moment, project-spec § 4.3).
 - **Don't put two same-surface bands next to each other** (two `canvas` or two `canvas-alt`). The boundary disappears. A hairline is decorative (1.51:1) and doesn't substitute for alternation.

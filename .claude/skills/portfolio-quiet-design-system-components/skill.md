@@ -5,7 +5,7 @@ description: Use when building, editing, or auditing any Portfolio "Quiet" compo
 
 # Portfolio "Quiet" design system — components
 
-Quiet is an editorial portfolio: a homepage index of two case studies (Hiring, Benefits), two long-form case-study pages, /about, and a 404. **Flux is tabled (2026-11-23):** no tile, no pager link, no rebuild; its legacy page stays live, unlisted, `noindex`, frozen. Its vocabulary is **20 components (19 built — Exhibit is specced but not built while Flux is tabled), no Button**. Every CTA is a text link with "›". This skill catalogs what exists and how it's assembled; sibling skills carry the token-level color and type rules each component binds to.
+Quiet is an editorial portfolio: a homepage index of two case studies (Hiring, Benefits), two long-form case-study pages, /about, and a 404. **Flux is tabled (2026-11-23):** no tile, no pager link, no rebuild; its legacy page stays live, unlisted, `noindex`, frozen. Its vocabulary is **20 components (19 built — Exhibit is specced but not built while Flux is tabled), no Button**. *(Iteration 2, approved by Tommy 2026-11-24: +3 motion primitives, InsetToBleed, NumberHook, PinnedFigure, for 23. All are server components, owned by foundation. See `motion.md` → Product moments and `case-study.md`.)* Every CTA is a text link with "›". This skill catalogs what exists and how it's assembled; sibling skills carry the token-level color and type rules each component binds to.
 
 ## Groups
 
@@ -14,7 +14,7 @@ Quiet is an editorial portfolio: a homepage index of two case studies (Hiring, B
 | Chrome | Building the global frame or any link: Nav, MobileMenu, Footer (+ SkipLink), TextLink | [`chrome.md`](./chrome.md) |
 | Index | Building the homepage: Intro, WorkIndex + CaseStudyTile, Testimonial (+ grid) | [`index.md`](./index.md) |
 | Case study | Building a case study, /about, or 404: PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (not built — Flux tabled), CaseStudyPager | [`case-study.md`](./case-study.md) |
-| Motion | Anything that moves: Reveal, the reveal / never-reveal table, hover behavior, reduced motion, durations and easings | [`motion.md`](./motion.md) |
+| Motion | Anything that moves: Reveal, the reveal / never-reveal table, hover behavior, reduced motion, durations and easings, and *(Iteration 2)* the CSS scroll-driven product moments (InsetToBleed, NumberHook, PinnedFigure) | [`motion.md`](./motion.md) |
 
 Every component lives in exactly one group. PageHero is used by /about and 404 too, but it lives in case-study because that's its primary surface.
 
@@ -36,9 +36,20 @@ Every component lives in exactly one group. PageHero is used by /about and 404 t
 7. **Nav text is ink only. Inline links are underlined.** (Colors skill hard rules 4–5; enforced in TextLink variants.)
 8. **Case-study images are 16:9** (sources 1920×1080 / 2000×1125). The only exception is the `/about` portrait (4:5). No other crops, no washes, no text over images, no shadows, no logos.
 9. **One reveal, and Reveal always renders the same element.** Under reduced motion it sets the transition to `{ duration: 0 }` — it never returns a different element or a plain `<div>`. No parallax, no word-by-word reveal, no blur-in. Details in `motion.md`.
-10. **Banned outright:** serif type, grain, orbs, custom cursor (`body { cursor: none }` is deleted), word-by-word reveals, parallax, springs/bounce, scroll-hijacking, looping animation, client-logo walls, numerals/rules as section ornaments.
-11. **Content in initial HTML.** Every component server-renders its content. Only Nav/MobileMenu, BeforeAfter, and Reveal are `"use client"`. Reveal needs the `<noscript>` override in `layout.tsx`.
+10. **Banned outright:** serif type, grain, orbs, custom cursor (`body { cursor: none }` is deleted), word-by-word reveals, parallax, springs/bounce, scroll-hijacking, looping animation, client-logo walls, numerals/rules as section ornaments. *(Iteration 2: the CSS scroll-driven product moments in `motion.md` are **not** parallax or hijacking. They're allowed only through InsetToBleed, NumberHook, and PinnedFigure.)*
+11. **Content in initial HTML.** Every component server-renders its content. Only Nav/MobileMenu, BeforeAfter, and Reveal are `"use client"`. Reveal needs the `<noscript>` override in `layout.tsx`. *(Iteration 2's three primitives are server components. They need no `<noscript>` rule because they're CSS-only.)*
 12. **Global focus ring only** (2px focus outline, 3px offset). No component overrides it. **Touch targets ≥44px** (`min-h-11` / `size-11`) for the menu button, mobile-menu links, BeforeAfter handle, footer and pager links on small screens. Inline prose links are exempt (WCAG 2.5.8).
+13. **Study accents (Iteration 2, approved 2026-11-24).** Components that read the study accent, and only these, bind `quiet-study-*`. The scope (`data-study`) is set by the tile `<article>` and the case-study `<main>`. Outside a scope they render neutral (= v1).
+
+    | Component | Reads | Slot |
+    |---|---|---|
+    | CaseStudyTile | `study-accent` | eyebrow |
+    | SectionHeading | `study-accent` | eyebrow |
+    | StatList | `study-vivid` | value |
+    | NumberHook | `study-vivid` (numeral, rule fill), `study-accent` (eyebrows, filled dots). Timeline lines A and B stay `ink` (Tommy 2026-11-24) | — |
+    | Case-study page (Highlight `<section>`) | `study-tint` | band background |
+
+    **Never read the accent:** TextLink (any variant), PageHero (incl. eyebrow and breadcrumb), CaseStudyPager, Nav, MobileMenu, Footer, Prose, Insight, Figure, PinnedFigure, BeforeAfter, MetaBlock, PointList, DetailList, Testimonial, Intro. The token rules are in [colors/study-accent.md](../portfolio-quiet-design-system-colors/study-accent.md).
 
 ## Layout tokens (owned here)
 
@@ -75,9 +86,9 @@ Every component lives in exactly one group. PageHero is used by /about and 404 t
 
 ## Source of truth
 
-- Inventory, anatomy, props, states: [`design-decisions.md`](../../design-decisions.md) § 3 (and § 1.3–1.8 for layout/motion tokens, § 4 for composition, § 5 for amendments) — **wins**
-- Imagery, motion principles, voice: [`brand-guide.md`](../../brand-guide.md)
-- Architecture, § 10 gate: [`design-system-template.md`](../../design-system-template.md)
+- Inventory, anatomy, props, states: [`design-decisions.md`](../../../../../../dashi/personal/projects/portfolio/docs/design-decisions.md) § 3 (and § 1.3–1.8 for layout/motion tokens, § 4 for composition, § 5 for amendments) — **wins**
+- Imagery, motion principles, voice: [`brand-guide.md`](../../../../../../dashi/personal/projects/portfolio/docs/brand-guide.md)
+- Architecture, § 10 gate: [`design-system-template.md`](../../../../../../dashi/personal/projects/portfolio/docs/design-system-template.md)
 - Legacy code (read-only, for migration mapping): `~/Desktop/workshop/personal/portfolio/src/` — see design-decisions § 3.22 for the full disposition table
 - Sibling skills: `portfolio-quiet-design-system-colors`, `portfolio-quiet-design-system-type`
 

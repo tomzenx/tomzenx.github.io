@@ -5,7 +5,7 @@ description: Use when setting, editing, or auditing any type in the Portfolio "Q
 
 # Portfolio "Quiet" design system — type
 
-One family, two weights, ten sizes. Hierarchy comes from size, weight (400 ↔ 600), and color (ink ↔ ink-secondary), never from a second typeface, italics, or uppercase. The scale was reconciled against Tommy's browser-tested sketch (design-decisions § 5), so several values differ from the brand guide's original table — **the values here are the current ones.**
+One family, two weights, ten sizes *(eleven with Iteration 2's `quiet-numeral`, NumberHook only, approved 2026-11-24)*. Hierarchy comes from size, weight (400 ↔ 600), and color (ink ↔ ink-secondary), never from a second typeface, italics, or uppercase. The scale was reconciled against Tommy's browser-tested sketch (design-decisions § 5), so several values differ from the brand guide's original table — **the values here are the current ones.**
 
 ## Axes
 
@@ -49,8 +49,8 @@ One family, two weights, ten sizes. Hierarchy comes from size, weight (400 ↔ 6
 
 ## Source of truth
 
-- Scale, recipes, rules: [`design-decisions.md`](../../design-decisions.md) § 2 (and § 5 for the reconciliation) — **wins**
-- Family, pairing rules, voice: [`brand-guide.md`](../../brand-guide.md) § Typography, § Voice
+- Scale, recipes, rules: [`design-decisions.md`](../../../../../../dashi/personal/projects/portfolio/docs/design-decisions.md) § 2 (and § 5 for the reconciliation) — **wins**
+- Family, pairing rules, voice: [`brand-guide.md`](../../../../../../dashi/personal/projects/portfolio/docs/brand-guide.md) § Typography, § Voice
 - Code (once built): `src/app/globals.css` `@theme inline` → `--font-quiet`, `--text-quiet-*` (+ `--line-height`, `--letter-spacing`, `--font-weight` sub-vars). `next/font` Inter: `variable: "--font-inter"`, reduce weights to `["400","600"]` once legacy retires.
 - Sibling skills: `portfolio-quiet-design-system-colors` (text colors), `portfolio-quiet-design-system-components` (which component uses which style)
 

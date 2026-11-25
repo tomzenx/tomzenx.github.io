@@ -56,7 +56,7 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
   - `grid`: `grid gap-x-8 gap-y-12 quiet-lg:grid-cols-3` (one column below 1069px).
   - `stack`: `max-w-quiet-prose`, items `border-t pt-6` (hairline), `gap-8`.
   - Item: eyebrow (PointList-eyebrow recipe) → title (h4 style) → lede (`mt-2`, body 600) → body (`mt-2`, body, secondary) → meta (`mt-4`, body-sm, secondary).
-- **Icons off in v1** (pending Tommy; recommend off). If restored: Lucide 24px, stroke 1.5, secondary ink, `aria-hidden`.
+- **Icons off** (approved 2026-11-22). If ever restored: Lucide 24px, stroke 1.5, secondary ink, `aria-hidden`.
 
 ### DetailList
 
@@ -70,6 +70,32 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 
 - Real numbers only. `items: { value, label, note? }[]` (2–4).
 - `<Reveal as="ul" role="list" class="mx-auto grid max-w-quiet-content grid-cols-2 gap-x-8 gap-y-10">` + `quiet-lg:grid-cols-3|4`. Item: value (stat-numeral recipe) → `<p class="mt-1">` label (body) → optional `<p class="mt-2">` note (body-sm, secondary). No boxes, rules, or top lines.
+- **Iteration 2:** the value color is `text-quiet-study-vivid` (ink outside a study scope).
+
+### NumberHook (Iteration 2, approved 2026-11-24; DD § 3.24)
+
+- **One per case study, at most.** A full-viewport statement built from **approved facts only**. It goes between the Key decisions and Highlight `<section>`s, on canvas. Server component. CSS scroll-driven (no JS).
+- **`count`** (Benefits): `value` (real text in SSR, e.g. "11"), `from?` (0), `context` ("of 96"), `eyebrow?`, `caption`, `grid?: { total, filled }` (dev assert `filled === value`).
+  - The numeral is `quiet-numeral` + `study-vivid`. The context ("of 96") is `quiet-h2` ink, set off by `ps-3` after the numeral. The aria-hidden odometer overlays the real text, and its digits are CSS `content`, never DOM text.
+  - The 12 × 8 dot grid is `aria-hidden`: hairline dots, with the filled ones in `study-accent`.
+- **`timeline`** (Hiring): `start {eyebrow, line}` · `middle {label}` · `end {eyebrow, line}` as an `<ol>`. Lines are `quiet-h1`, and **both line A and line B are ink** (`text-quiet-ink`; Tommy 2026-11-24, brand B6). The eyebrows are `study-accent`. The rule fill uses `study-vivid` and scales on X from the left. No digits, no clock.
+- **Pinned** 50svh at `min-height: 35em` (560px at the default 16px; em so a larger user font size skips the pin, WCAG 1.4.4). All motion finishes by `contain 75%`, and the last 25% is a hold. Static (reduced motion and engines without scroll timelines; JS on/off doesn't matter, it's CSS) = a normal `py-quiet-section` block in the end state.
+- **Never:** above the fold, wrapped in Reveal, inside the tint band, more than one per page, counting past the approved value.
+
+### PinnedFigure (Iteration 2, approved 2026-11-24; DD § 3.25)
+
+- **Purpose:** a screenshot holds the screen and moves to show the detail the chapter just described. Allowed once per case study; it counts against the ≤2 image-moment budget, and BeforeAfter counts too.
+- **Props:** `src`, `alt` (required), `caption?`, `width`, `height` (intrinsic), `effect: { type: "pan" } | { type: "zoom", scale ≤ 1.25, origin: [x%, y%] }`, `plate?`, `className?`.
+- 16:9 frame (`aspect-video`). Image corners live in InsetToBleed's clip (`--q-inset-r`): unplated 18px at ≥735, 12px below; **plated 12px (`radius-quiet-md`) at every width**, inside the 18px plate. Frame and caption share one `.quiet-pin-frame` wrapper, so the caption starts at the frame's (or plate's) left edge.
+  - **Pan:** the media's base transform is the end (`translateY(-(1 - (9/16)/(h/w)) × 100%)`).
+  - **Zoom:** `scale(n)` at `transform-origin` = the detail.
+- **Margins:** default `my-16` (the figure rhythm). The last child of a chapter takes `className="mb-0"` from the page (DD § 3.25), so the pin doesn't add a 64px gap to the runway budget.
+- **Pins only at ≥1069 × 700** (gate in em: `66.8125em × 43.75em`), for 50svh. The frame is capped to fit the viewport. Below that: the static end frame inside `InsetToBleed bleed="none"`. Static (reduced motion and engines without scroll timelines; JS on/off doesn't matter, it's CSS): the end frame.
+- **Never:** above the fold, wrapped in Reveal, inside the tint band, with a decorative image, or with focusables inside.
+
+### InsetToBleed (Iteration 2, approved 2026-11-24; DD § 3.23; lives in `ui/`)
+
+- A wrapper that opens an image from an inset to its frame (`clip-path: inset()` scrub, `entry 10% → cover 55%`). `bleed?: "small" | "none"`. **No focusables inside** (the clip would cut the ring). Used by CaseStudyTile and by PinnedFigure below its pin threshold.
 
 ### Insight
 
@@ -102,7 +128,7 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 - **Don't Reveal PageHero, Prose paragraphs, or the pager.**
 - **Don't crop case-study images off 16:9** (4:5 is the /about portrait only). Don't overlay text, labels, washes, or shadows on images.
 - **Don't reintroduce retired shapes:** `StatCard` boxes, `Callout`, `IconCard`/`GoalCard`/`ConstraintCard`, `SectionLabel`, `ParallaxImage`, `NextCaseStudy` image card, gold rules, italic outcomes, strikethrough before-values, numbered pipeline arrows.
-- **Don't use parallax anywhere** — *amendment § 5 #24 overrules the brand guide's "≤8% parallax allowed"*. Insight or a static Figure replaces it.
+- **Don't use parallax anywhere** — *amendment § 5 #24 overrules the brand guide's "≤8% parallax allowed"*. Insight or a static Figure replaces it. *(Iteration 2: a PinnedFigure pan inside a pinned frame isn't parallax, and it's the only allowed scrubbed image motion besides InsetToBleed.)*
 - **Don't put BeforeAfter labels on the image** or toggle their opacity. Don't make the handle glass.
 - **Don't build Exhibit in this phase** (Flux tabled). If it returns: **don't let Exhibit colors or fonts leak** outside the panel, put its caption inside the dark panel, or place two dark specimens back to back without prose between.
 - **Don't invent stats, captions, or Insight sentences.** Flag gaps.
@@ -118,6 +144,9 @@ Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and 
 - Goals / constraints / reflections / disciplines → PointList
 - Decision stories / platform rows / impact before-after → DetailList
 - Real numbers → StatList
+- One fact, full screen, before the Highlight → NumberHook (Iteration 2; ≤1 per page)
+- A screenshot that needs to *show* a chapter's point in a long text run → PinnedFigure (Iteration 2; ≤1 per page)
+- Highlight band → `bg-quiet-study-tint` inside the page's `data-study` scope (Iteration 2)
 - Former parallax break → Insight (lifted sentence) or static Figure
 - Old vs new screen → BeforeAfter
 - Flux brand specimens → Exhibit (not built — Flux tabled)

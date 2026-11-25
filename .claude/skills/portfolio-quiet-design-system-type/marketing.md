@@ -19,17 +19,20 @@ Sizes are rem inside clamps (WCAG 1.4.4). Tracking is `em` so it carries across 
 | `quiet-h3` | 600 | `clamp(1.5rem, 3vw, 2rem)` | 1.125 | -0.015em | 24 | 24 | 32 | 32 | Homepage section head `<h2>` (testimonials), sub-section `<h3>` (Exhibit plate heads: not built — Flux tabled), Insight line |
 | `quiet-h4` | 600 | `1.3125rem` (21) | 1.19 | -0.01em | 21 | 21 | 21 | 21 | PointList / DetailList item titles, pager titles |
 | `quiet-lede` | 400 | `clamp(1.3125rem, 2.4vw, 1.75rem)` | 1.3 | -0.01em | 21 | 21 | 25.6 | 28 | Intro "Currently at Cisco Systems.", PageHero lede, /about lede |
+| `quiet-numeral` *(Iteration 2, approved 2026-11-24; built in foundation-i2; a11y re-measure pending)* | 600 | `clamp(6rem, 15vw, 13.5rem)` | 1 | -0.04em | 96 | 110 | 160 | 216 | **NumberHook value only** ("11" on Benefits). Always `tabular-nums`. Never a heading and never words. The Hiring timeline hook uses `quiet-h1` for its lines. **Logged § 10 gate exception (1 call site), approved by Tommy 2026-11-24.** Check the wide-set tabular "11" on SF and Inter; adjust tracking only, never size |
 
 ## Recipes (compositions, not tokens)
 
 | Role | Recipe | Why not a token |
 |---|---|---|
-| **Eyebrow** (tile company, optional chapter label, PageHero eyebrow) | `text-quiet-body font-semibold` + `ink-secondary`, sentence case | Body + weight. A token would duplicate `quiet-body`. |
-| **Stat numeral** | `text-quiet-h2 tabular-nums` + `ink` | Same metrics as h2; a third display-ish size would blur the scale |
+| **Eyebrow** (tile company, optional chapter label, PageHero eyebrow) | `text-quiet-body font-semibold` + `ink-secondary`, sentence case. **Iteration 2:** tile and SectionHeading eyebrows take color `study-accent` (neutral fallback = ink-secondary). The PageHero eyebrow stays ink-secondary (colors skill § study accents) | Body + weight. A token would duplicate `quiet-body`. |
+| **Stat numeral** | `text-quiet-h2 tabular-nums` + `ink`. **Iteration 2:** color `study-vivid` (ink outside a study scope) | Same metrics as h2; a third display-ish size would blur the scale |
+| **Hook context** (NumberHook "of 96") | `text-quiet-h2` + `ink`, inline after the numeral | Reuses h2; the numeral carries the size jump |
 
 ## When NOT to use type tokens here
 
 - **Don't use `quiet-display` off the homepage intro.** One per site.
+- **Don't use `quiet-numeral` outside a NumberHook**, for a heading, or for more than 2 glyphs. Once per case study at most.
 - **Don't add a visible "Selected work" heading.** It's an `sr-only` `<h2>`; one 96px + two 56px semibold headings (two tiles; Flux tabled) is already heavy.
 - **Don't make the eyebrow uppercase, tracked, smaller than 17px, or a separate token** (`quiet-h6`/`quiet-eyebrow`). It's the body-600-secondary recipe, sentence case.
 - **Don't use `quiet-h4` (24px) for tile titles** — the brand guide's original H4 tile rule was overruled; tiles use `quiet-h1` style.
