@@ -10,13 +10,18 @@ import { Insight } from "@/components/case-study/insight";
 import { PointList, type PointItem } from "@/components/case-study/point-list";
 import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
 import { CaseStudyPager } from "@/components/case-study/case-study-pager";
+import { NumberHook } from "@/components/case-study/number-hook";
+import { PinnedFigure } from "@/components/case-study/pinned-figure";
 
 const SLUG = "onboarding-a-new-hiring-platform";
 const TITLE = "Onboarding a new hiring platform";
 const LEDE = "When a global hiring platform changed overnight, clarity became the product.";
 const OG_DESCRIPTION =
   "Led the onboarding experience for Cisco’s global ATS migration. When the main site wasn’t ready on launch day, a SharePoint backup was live by morning.";
+// A1 swap (project-spec § 13): when ui-preview-3840.webp lands, change HERO_IMAGE only.
+// OG/Twitter stay on the 1920 file (width/height below).
 const HERO_IMAGE = "/assets/cs-hiring-overview/ui-preview.webp";
+const OG_IMAGE = "/assets/cs-hiring-overview/ui-preview.webp";
 const HERO_ALT =
   "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.";
 
@@ -30,13 +35,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: OG_DESCRIPTION,
     url: `/work/${SLUG}`,
-    images: [{ url: HERO_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
+    images: [{ url: OG_IMAGE, width: 1920, height: 1080, alt: HERO_ALT }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: OG_DESCRIPTION,
-    images: [{ url: HERO_IMAGE, alt: HERO_ALT }],
+    images: [{ url: OG_IMAGE, alt: HERO_ALT }],
   },
 };
 
@@ -216,13 +221,20 @@ const reflection: PointItem[] = [
   },
 ];
 
+// M4 (DD § 3.25): the pan reuses the BeforeAfter "after" capture. No new asset.
+const PAN_SRC = "/assets/cs-hiring-overview/servicenow-screen-capture.webp";
+const PAN_ALT =
+  "Cisco’s Hiring Support Hub on ServiceNow: an intro video at the top, then guidance cards for every role."; // COPY: HP-1 pending Tommy
+const PAN_CAPTION =
+  "Below the intro, the hub splits by role, so each person sees what matters to their workflow."; // COPY: HP-2 pending Tommy
+
 const chapter = "px-quiet-gutter pt-quiet-section";
 
 export default function HiringPlatformCaseStudy() {
   return (
     <>
       <Nav />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1" data-study="hiring">
         <article>
           <PageHero
             breadcrumb={[
@@ -307,6 +319,17 @@ export default function HiringPlatformCaseStudy() {
               intro="A role-based onboarding hub with curated training, workflows, and resources — designed so each user only ever saw what they needed. No noise. No guesswork."
             />
             <PointList items={solution} className="mt-12" />
+            {/* M4: the hub, hero → role cards. Last child of §solution; pins only at ≥1069×700 (component). */}
+            <PinnedFigure
+              src={PAN_SRC}
+              width={2398}
+              height={1926}
+              effect={{ type: "pan" }}
+              plate
+              alt={PAN_ALT}
+              caption={PAN_CAPTION}
+              className="mb-0"
+            />
           </section>
 
           <section id="platform" aria-labelledby="platform-heading" className={chapter}>
@@ -328,11 +351,27 @@ export default function HiringPlatformCaseStudy() {
             <DetailList items={decisions} className="mt-12" />
           </section>
 
-          {/* T2: Highlight before Impact. The page's one canvas-alt band. */}
+          {/* M3 (DD § 3.24): own block between Key decisions and Highlight. No heading, not a <section>. */}
+          <NumberHook
+            variant="timeline"
+            start={{
+              eyebrow: "Launch day", // COPY: HH-1 pending Tommy
+              line: "The main site wasn’t ready.", // COPY: HH-2 pending Tommy
+            }}
+            middle={{
+              label: "Overnight", // COPY: HH-3 pending Tommy
+            }}
+            end={{
+              eyebrow: "By morning", // COPY: HH-4 pending Tommy
+              line: "A SharePoint backup was live.", // COPY: HH-5 pending Tommy
+            }}
+          />
+
+          {/* T2: Highlight before Impact. The page's one tint band (DD § 1.10); the hook's py supplies the gap above. */}
           <section
             id="highlight"
             aria-labelledby="highlight-heading"
-            className="mt-quiet-section bg-quiet-canvas-alt px-quiet-gutter py-quiet-section"
+            className="bg-quiet-study-tint px-quiet-gutter py-quiet-section"
           >
             <SectionHeading
               id="highlight-heading"
@@ -343,14 +382,13 @@ export default function HiringPlatformCaseStudy() {
               <p>
                 The main site wasn’t ready on launch day. Rather than delay or push forward with a
                 broken experience, I built a fully mirrored backup on SharePoint overnight — same
-                structure, same content, fully functional. Employees never knew anything was
-                wrong.
+                structure, same content, fully functional.
               </p>
             </Prose>
             {/* BeforeAfter is its own Reveal figure: no outer Reveal (DD § 3.19). No caption (CH-9). */}
             <BeforeAfter
               beforeSrc="/assets/cs-hiring-overview/sharepoint-screen-capture.webp"
-              afterSrc="/assets/cs-hiring-overview/servicenow-screen-capture.webp"
+              afterSrc={PAN_SRC}
               beforeLabel="SharePoint backup"
               afterLabel="ServiceNow"
               alt="Platform comparison"
