@@ -4,12 +4,13 @@ import { projects } from "@/lib/data";
 /**
  * Selected work (DD § 3.8, § 4). One full-width tile per listed case study, in
  * `projects` order, at equal weight. This section only composes: anatomy,
- * stretched link, hover, and reveal belong to the tile.
+ * stretched link, and hover belong to the tile.
  *
  * - Surfaces alternate from canvas-alt. With an even tile count the last is
  *   canvas, which keeps testimonials (canvas-alt) distinct; an odd count needs
  *   a designer call.
- * - Tile 1 is the LCP: plain <article>, preloaded image. Later tiles reveal.
+ * - Tile 1 is the LCP: plain <article>, preloaded image.
+ * - No tile uses Reveal: each image's InsetToBleed (M1) is the tile's one moment.
  * - The H2 stays sr-only: the outline is h1 (intro) → h2 → h3 per tile.
  */
 export function WorkIndex() {
@@ -21,6 +22,7 @@ export function WorkIndex() {
       {projects.map((p, i) => (
         <CaseStudyTile
           key={p.slug}
+          study={p.study}
           eyebrow={p.eyebrow}
           title={p.title}
           summary={p.summary}
