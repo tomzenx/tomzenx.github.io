@@ -7,7 +7,7 @@ All text colors — headings, body, captions, eyebrows, meta labels, attribution
 | Alias (CSS var → utility) | Primitive | Value | Role |
 |---|---|---|---|
 | `--color-quiet-ink` → `text-quiet-ink` | `--quiet-p-gray-950` | `#1d1d1f` | Headings, body, prose, nav text (all of it), stat numerals, testimonial quotes, attribution names. The default. |
-| `--color-quiet-ink-secondary` → `text-quiet-ink-secondary` | `--quiet-p-gray-600` | **`#636366`** *(approved 2026-11-22)* | Captions, eyebrows, meta labels (`<dt>`), attributions (role), ledes, SectionHeading intros, breadcrumb current page + separators, © line, list markers, `quiet` link rest state. |
+| `--color-quiet-ink-secondary` → `text-quiet-ink-secondary` | `--quiet-p-gray-600` | **`#636366`** *(approved 2026-11-22)* | Captions, eyebrows outside a study scope (and the PageHero eyebrow), meta labels (`<dt>`), attributions (role), ledes, SectionHeading intros, breadcrumb current page + separators, © line, list markers, `quiet` link rest state. |
 | `--color-quiet-ink-inverse` → `text-quiet-ink-inverse` | `--quiet-p-white` | `#ffffff` | **Only on `quiet-accent`** — i.e. the skip link label. |
 | `--color-quiet-link` → `text-quiet-link`, `decoration-quiet-link` | `--quiet-p-blue-600` | `#0066cc` | Every link that isn't nav/quiet: prose inline links, standalone links (tile CTA, footer email, "View all work", 404), breadcrumb ancestors, pager titles, mobile-menu "Contact". |
 | `--color-quiet-link-hover` → `hover:text-quiet-link-hover` | `--quiet-p-blue-700` | `#0055b3` | Hover/active **state** of the same blue. Not a second accent. |

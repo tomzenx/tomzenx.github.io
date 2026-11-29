@@ -5,7 +5,7 @@ description: Use when generating, editing, or auditing any Portfolio "Quiet" UI 
 
 # Portfolio "Quiet" design system — colors
 
-Quiet is white space, black and gray type, **one blue**, and full-color product screenshots. The palette is tiny (11 aliases over the primitives in `design-decisions.md` § 1.9), but the usage rules are strict, because the work is supposed to be the only color on the page. **Don't pick a color from vibe.** Read the axis file, then bind the matching `quiet-*` alias.
+Quiet is white space, black and gray type, **one blue** for action, one quiet identity accent per case study, and full-color product screenshots. The palette is tiny (11 site-wide aliases over the primitives in `design-decisions.md` § 1.9, plus 3 scoped `quiet-study-*` aliases in § 1.10), but the usage rules are strict, because the work is supposed to stay the main color on the page. **Don't pick a color from vibe.** Read the axis file, then bind the matching `quiet-*` alias.
 
 ## Axes
 
@@ -34,7 +34,7 @@ A slot usually touches more than one axis. The skip link, for example, takes its
 | Item | Approved value | Note |
 |---|---|---|
 | `quiet-ink-secondary` (`--quiet-p-gray-600`) | **`#636366`** — 5.99:1 canvas / 5.50:1 canvas-alt | Approved 2026-11-22. The `#6e6e73` fallback (5.07 / 4.66) is retired. |
-| Visited links | **Same as unvisited (`#0066cc`)** — deliberate exception to the DS template's "visited required" rule | Approved 2026-11-22. A visited purple would add a second accent. |
+| Visited links | **Same as unvisited (`#0066cc`)** — deliberate exception to the DS template's "visited required" rule | Approved 2026-11-22. A visited purple would add a second action color. |
 
 ## Contrast reference (WCAG 2.x sRGB, recomputed 2026-11-20)
 
@@ -50,7 +50,7 @@ A slot usually touches more than one axis. The skip link, for example, takes its
 | focus ring on canvas / canvas-alt / Flux `#04131a` (Exhibit not built — Flux tabled) | 5.57 / 5.11 / 3.39 | ≥3:1 non-text |
 | *(Iteration 2)* focus ring on Hiring tint `#e8f3fa` / Benefits tint `#edf5e7` | 4.94 / 4.99 | ≥3:1 non-text. All study-accent pairings: [`study-accent.md`](./study-accent.md) |
 
-The brand guide lists canvas-alt ratios 0.05–0.16 lower (rounding). No pass/fail changes. The a11y agent's measurement is final.
+The brand guide's canvas-alt ratios match this table (recomputed 2026-11-28; its earlier values were about 1% low from a luminance error, not rounding). No pass/fail changes. The a11y agent's measurement is final.
 
 ## Source of truth
 

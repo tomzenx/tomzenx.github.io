@@ -7,7 +7,7 @@ Backgrounds and fills: the page canvas, alternate bands, image plates, the testi
 | Alias (CSS var → utility) | Primitive | Value | Role |
 |---|---|---|---|
 | `--color-quiet-canvas` → `bg-quiet-canvas` | `--quiet-p-white` | `#ffffff` | Page background. Default for every section. Homepage tile 2 (Benefits) band. Testimonial cards (on the canvas-alt testimonials band). Mobile-menu overlay (opaque). BeforeAfter divider fill and handle. |
-| `--color-quiet-canvas-alt` → `bg-quiet-canvas-alt` | `--quiet-p-gray-50` | `#f5f5f7` | Alternate band (homepage tile 1 Hiring, and the Testimonials band), Figure `plate` behind white screenshots, one full band per case-study page (the Highlight moment). |
+| `--color-quiet-canvas-alt` → `bg-quiet-canvas-alt` | `--quiet-p-gray-50` | `#f5f5f7` | Alternate band (homepage tile 1 Hiring, and the Testimonials band), Figure `plate` behind white screenshots. Inside a case study the Highlight band is `study-tint`, not canvas-alt (below). |
 | `--color-quiet-chrome` (via `@utility quiet-chrome` only) | `--quiet-p-white-80` | `rgb(255 255 255 / 0.8)` | Nav blur layer. **Only** on the `aria-hidden` child layer inside the fixed `<header>`. |
 | `--color-quiet-accent` → `bg-quiet-accent` | `--quiet-p-blue-600` | `#0066cc` | **Only use in v1: the skip link fill.** There is no Button. |
 | `--color-quiet-ink` → `bg-quiet-ink` | `--quiet-p-gray-950` | `#1d1d1f` | Fill only for the three mobile-menu bars (they're glyphs drawn as fills). Not a surface. |
@@ -51,7 +51,7 @@ Intro `canvas` → Hiring tile `canvas-alt` → Benefits tile `canvas` → Testi
 - **Don't use `quiet-accent` as a section, card, tag, or button fill.** v1 has no Button; the skip link is its only use. If P3 makes the footer CTA a pill, `Button` and `quiet-accent-hover` return through the § 10 gate — don't pre-build them.
 - **Don't tint, wash, or put opacity on the blue** (`bg-quiet-accent/10` etc.). Nothing is tinted. *(Iteration 2's study tint is a solid token on one band per case study, not opacity on an accent. The homepage stays untinted.)*
 - **Don't add dark sections or alternate chapters dark/light.** Light only. The legacy `dark`/`dark-hero` alternation is retired.
-- **Don't alternate case-study chapters mechanically** between `canvas` and `canvas-alt`. Case studies stay mostly `canvas`; `canvas-alt` appears as Figure plates and one full band per page (the Highlight moment, project-spec § 4.3).
+- **Don't alternate case-study chapters mechanically** between `canvas` and `canvas-alt`. Case studies stay mostly `canvas`; `canvas-alt` appears as Figure plates; the one full band per page (the Highlight moment, project-spec § 4.3) is `study-tint`.
 - **Don't put two same-surface bands next to each other** (two `canvas` or two `canvas-alt`). The boundary disappears. A hairline is decorative (1.51:1) and doesn't substitute for alternation.
 - **Don't use gradients, glows, grain, orbs, shadows, or color washes over images.** The legacy 78%/86% flat wash on tiles is retired.
 - **Don't invent a surface** (e.g. `bg-black/5` card, `bg-[rgba(255,255,255,0.04)]` legacy card). Use `canvas-alt`.

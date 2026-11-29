@@ -247,7 +247,7 @@ components:
 
 ## Overview
 
-**Quiet, confident, the work up front.** Tommy Truong is a product designer, currently at Cisco. The site is white space, black and gray type, one blue, and full-color product screenshots — the screenshots supply the color. Apple-level restraint: system type, no decoration, no tricks. One idea per section.
+**Quiet, confident, the work up front.** Tommy Truong is a product designer, currently at Cisco. The site is white space, black and gray type, one blue for action, one quiet identity accent per case study, and full-color product screenshots — the screenshots stay the main color. Apple-level restraint: system type, no decoration, no tricks. One idea per section.
 
 - **Mode:** light only (`color-scheme: light`). No dark mode, no dark sections.
 - **Code-first:** no Figma file. Tokens live in `src/app/globals.css` (Tailwind v4): primitives in `:root` as `--quiet-p-*`, aliases in `@theme inline` with the **`quiet-` prefix** in every namespace (`--color-quiet-ink` → `text-quiet-ink`, `--text-quiet-h1` → `text-quiet-h1`, `--radius-quiet-lg` → `rounded-quiet-lg`). Token names below drop the `quiet-` prefix; in code, always add it.
@@ -309,7 +309,7 @@ No secondary, success, warning, error, or info colors exist. Link vs body ink is
 | body-sm | `0.875rem` | Nav, captions, meta, attribution, breadcrumb |
 | caption | `0.75rem` | © line, skip link — **site minimum** |
 
-Style ≠ element: the heading level comes from the outline. One `<h1>` per page, no skipped levels, sentence case, `text-balance` instead of `<br />`. Eyebrows are a recipe (body, 600, ink-secondary), not a token. Prose measure ≤ 692px.
+Style ≠ element: the heading level comes from the outline. One `<h1>` per page, no skipped levels, sentence case, `text-balance` instead of `<br />`. Eyebrows are a recipe (body, 600, ink-secondary; chapter and homepage tile eyebrows take `study-accent` inside a study scope), not a token. Prose measure ≤ 692px.
 
 ## Layout
 

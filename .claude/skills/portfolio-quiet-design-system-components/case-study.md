@@ -2,7 +2,7 @@
 
 Long-form pages: the two listed case studies (Hiring, Benefits; **Flux tabled 2026-11-23** — its legacy page stays frozen, unlisted, `noindex`), plus /about and 404 (which reuse PageHero, Prose, Figure, PointList). **PageHero, MetaBlock, SectionHeading, Prose, Figure, PointList, DetailList, StatList, Insight, BeforeAfter, Exhibit (not built — Flux tabled), CaseStudyPager.** Outline and prose type rules live in [portfolio-quiet-design-system-type/editorial.md](../portfolio-quiet-design-system-type/editorial.md).
 
-Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates and one full band per page, on the Highlight moment (project-spec § 4.3). Don't alternate chapters.
+Case-study pages stay mostly on canvas. Canvas-alt appears as Figure plates; the one full band per page, on the Highlight moment (project-spec § 4.3), is `study-tint`. Don't alternate chapters.
 
 ## Page frame
 
