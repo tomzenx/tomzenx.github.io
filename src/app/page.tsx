@@ -1,18 +1,16 @@
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { Hero } from "@/components/sections/hero";
-import { Work } from "@/components/sections/work";
-import { Clients } from "@/components/sections/clients";
-import { Testimonials } from "@/components/sections/testimonials";
+import { Intro } from "@/components/home/intro";
+import { WorkIndex } from "@/components/home/work-index";
+import { Testimonials } from "@/components/home/testimonials";
 
 export default function Home() {
   return (
     <>
       <Nav />
-      <main id="main-content">
-        <Hero />
-        <Work />
-        <Clients />
+      <main id="main-content" className="flex-1">
+        <Intro />
+        <WorkIndex />
         <Testimonials />
       </main>
       <Footer />

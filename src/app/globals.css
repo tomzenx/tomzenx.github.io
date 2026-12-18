@@ -1,123 +1,222 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Legacy tokens: kept ONLY for the frozen routes (F3 close-out).
+   Consumers: /presentation-design (page.tsx),
+   the tabled Flux case study (page.tsx, _panels.tsx),
+   and components/case-study/{cards,next-case-study}.tsx.
+   Everything unreferenced there was deleted in F3. Never use these on
+   Quiet surfaces; delete with the last frozen consumer.
+   ───────────────────────────────────────────────────────────── */
 @theme inline {
-  /* Fonts */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
-  /* Brand colors */
   --color-gold: #c8a96e;
-  --color-gold-hover: #b8996e;
-  --color-gold-muted: #8b7355;
   --color-gold-label: #b5a48a;
-  --color-gold-light: #e5ddd0;
   --color-cream: #fdfbf7;
-  --color-cream-warm: #faf5ee;
   --color-dark: #1a1a1a;
   --color-dark-hero: #111111;
-  --color-dark-footer: #0d0d0d;
-  --color-dark-card: #1e1e1e;
   --color-dark-border: #2a2a2a;
-  --color-dark-subtle: #252525;
-  --color-dark-grid: #242424;
 
-  /* Text colors */
-  --color-text-primary: #1a1a1a;
   --color-text-body: #666666;
   --color-text-muted: #888888;
   --color-text-light: #aaaaaa;
-  --color-text-lighter: #999999;
   --color-text-faint: #555555;
-  --color-text-cream: #fdfbf7;
   --color-text-cream-muted: rgba(253, 251, 247, 0.55);
-  --color-text-gold-strong: #ddd8ce;
-  --color-text-warm: #e0d8cc;
-  --color-text-count: #c8c0b0;
-  --color-text-disc-num: #d4ccc2;
-  --color-text-footer: #333333;
-  --color-text-mark: #272727;
 
-  /* Font sizes (responsive clamps) */
-  --font-size-hero: clamp(52px, 7.5vw, 100px);
   --font-size-section: clamp(36px, 4.5vw, 60px);
-  --font-size-footer-hed: clamp(36px, 5vw, 72px);
   --font-size-about-hed: clamp(36px, 4vw, 56px);
-  --font-size-clients-hed: clamp(28px, 3.5vw, 44px);
-  --font-size-card-title: 28px;
   --font-size-cs-h2: clamp(28px, 3.5vw, 44px);
-  --font-size-cs-h3: clamp(22px, 2.5vw, 28px);
 
-  /* Letter spacing */
-  --tracking-hero: -3px;
   --tracking-section: -2px;
   --tracking-card: -0.5px;
-  --tracking-footer: -2.5px;
-  --tracking-clients: -1.5px;
-  --tracking-label: 4px;
-  --tracking-eyebrow: 3px;
-  --tracking-nav: 2px;
-  --tracking-cta: 2px;
+}
 
-  /* Animations */
-  --animate-grain: grain 8s steps(10) infinite;
-  --animate-float-1: float 20s linear infinite;
-  --animate-float-2: float 26s linear infinite reverse;
-  --animate-float-3: float 16s linear infinite;
-  --animate-ticker: ticker 65s linear infinite;
-  --animate-scroll-down: scrollDown 1.8s ease-in-out infinite;
-  --animate-fade-up: fadeUp 0.8s forwards;
-  --animate-fade-down: fadeDown 0.8s forwards;
-  --animate-slide-up: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes slideUp {
-    from { transform: translateY(110%); }
-    to { transform: translateY(0); }
-  }
-  @keyframes grain {
-    0%, 100% { transform: translate(0, 0); }
-    10% { transform: translate(-2%, -2%); }
-    20% { transform: translate(2%, -1%); }
-    30% { transform: translate(-1%, 2%); }
-    40% { transform: translate(1%, 1%); }
-    50% { transform: translate(-2%, 1%); }
-    60% { transform: translate(2%, 2%); }
-    70% { transform: translate(0, -2%); }
-    80% { transform: translate(-1%, -1%); }
-    90% { transform: translate(1%, -1%); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    33% { transform: translateY(-24px) rotate(4deg); }
-    66% { transform: translateY(12px) rotate(-3deg); }
-  }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  @keyframes scrollDown {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100%); }
+/* ─────────────────────────────────────────────────────────────
+   Quiet design system (DD § 1.9). Added beside the legacy tokens;
+   components on redesigned surfaces bind to `quiet-*` aliases only.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --quiet-p-white: #ffffff;
+  --quiet-p-gray-50: #f5f5f7;
+  --quiet-p-gray-300: #d2d2d7;
+  --quiet-p-gray-600: #636366; /* fallback if Tommy declines: #6e6e73 */
+  --quiet-p-gray-950: #1d1d1f;
+  --quiet-p-blue-600: #0066cc;
+  --quiet-p-blue-700: #0055b3;
+  --quiet-p-white-80: rgb(255 255 255 / 0.8);
+  --quiet-p-white-92: rgb(255 255 255 / 0.92);
+  --quiet-p-black-6: rgb(0 0 0 / 0.06);
+  --quiet-duration-fast: 150ms;
+  --quiet-duration-base: 320ms;
+  --quiet-duration-slow: 600ms;
+}
+
+@theme inline {
+  --font-quiet: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+
+  --color-quiet-canvas: var(--quiet-p-white);
+  --color-quiet-canvas-alt: var(--quiet-p-gray-50);
+  --color-quiet-chrome: var(--quiet-p-white-80);
+  --color-quiet-ink: var(--quiet-p-gray-950);
+  --color-quiet-ink-secondary: var(--quiet-p-gray-600);
+  --color-quiet-ink-inverse: var(--quiet-p-white);
+  --color-quiet-link: var(--quiet-p-blue-600);
+  --color-quiet-link-hover: var(--quiet-p-blue-700);
+  --color-quiet-accent: var(--quiet-p-blue-600);
+  --color-quiet-hairline: var(--quiet-p-gray-300);
+  --color-quiet-focus: var(--quiet-p-blue-600);
+
+  /* Type (DD § 2.2): size + line-height + tracking + weight per level */
+  --text-quiet-display: clamp(3rem, 8vw, 6rem);
+  --text-quiet-display--line-height: 1.05;
+  --text-quiet-display--letter-spacing: -0.025em;
+  --text-quiet-display--font-weight: 600;
+
+  --text-quiet-h1: clamp(2rem, 5vw, 3.5rem);
+  --text-quiet-h1--line-height: 1.07;
+  --text-quiet-h1--letter-spacing: -0.02em;
+  --text-quiet-h1--font-weight: 600;
+
+  --text-quiet-h2: clamp(1.75rem, 4vw, 3rem);
+  --text-quiet-h2--line-height: 1.08;
+  --text-quiet-h2--letter-spacing: -0.02em;
+  --text-quiet-h2--font-weight: 600;
+
+  --text-quiet-h3: clamp(1.5rem, 3vw, 2rem);
+  --text-quiet-h3--line-height: 1.125;
+  --text-quiet-h3--letter-spacing: -0.015em;
+  --text-quiet-h3--font-weight: 600;
+
+  --text-quiet-h4: 1.3125rem;
+  --text-quiet-h4--line-height: 1.19;
+  --text-quiet-h4--letter-spacing: -0.01em;
+  --text-quiet-h4--font-weight: 600;
+
+  --text-quiet-lede: clamp(1.3125rem, 2.4vw, 1.75rem);
+  --text-quiet-lede--line-height: 1.3;
+  --text-quiet-lede--letter-spacing: -0.01em;
+  --text-quiet-lede--font-weight: 400;
+
+  --text-quiet-body-lg: clamp(1.1875rem, 2vw, 1.5rem);
+  --text-quiet-body-lg--line-height: 1.35;
+  --text-quiet-body-lg--letter-spacing: 0;
+  --text-quiet-body-lg--font-weight: 400;
+
+  --text-quiet-body: 1.0625rem;
+  --text-quiet-body--line-height: 1.47;
+  --text-quiet-body--letter-spacing: -0.022em;
+  --text-quiet-body--font-weight: 400;
+
+  --text-quiet-body-sm: 0.875rem;
+  --text-quiet-body-sm--line-height: 1.43;
+  --text-quiet-body-sm--letter-spacing: -0.016em;
+  --text-quiet-body-sm--font-weight: 400;
+
+  --text-quiet-caption: 0.75rem;
+  --text-quiet-caption--line-height: 1.33;
+  --text-quiet-caption--letter-spacing: -0.01em;
+  --text-quiet-caption--font-weight: 400;
+
+  /* Iteration 2: NumberHook value only (DD § 2.2). Logged § 10 gate
+     exception, 1 call site, approved by Tommy 2026-11-24 (§ 13 Q13).
+     Tune tracking only, never size. */
+  --text-quiet-numeral: clamp(6rem, 15vw, 13.5rem);
+  --text-quiet-numeral--line-height: 1;
+  --text-quiet-numeral--letter-spacing: -0.04em;
+  --text-quiet-numeral--font-weight: 600;
+
+  --spacing-quiet-nav: 52px;
+  --spacing-quiet-gutter: clamp(20px, 2.5vw, 24px);
+  --spacing-quiet-section: clamp(64px, 9vw, 96px);
+  --spacing-quiet-page-top: calc(52px + clamp(72px, 10vw, 120px));
+
+  --container-quiet-wide: 1100px;
+  --container-quiet-content: 980px;
+  --container-quiet-headline: 820px;
+  --container-quiet-prose: 692px;
+
+  --radius-quiet-md: 12px;
+  --radius-quiet-lg: 18px;
+  --radius-quiet-full: 9999px;
+
+  --ease-quiet-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quiet-standard: cubic-bezier(0.4, 0, 0.6, 1);
+
+  --breakpoint-quiet-md: 45.9375rem;
+  --breakpoint-quiet-lg: 66.8125rem;
+  --breakpoint-quiet-xl: 90.0625rem;
+}
+
+/* Nav chrome: the blur lives on a child layer, never on <header>/<nav> (DD § 1.8). */
+@utility quiet-chrome {
+  background-color: var(--color-quiet-chrome);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border-bottom: 1px solid var(--quiet-p-black-6);
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--quiet-p-white-92);
   }
 }
 
-/* Hide cursor on desktop */
-@media (hover: hover) {
-  body {
-    cursor: none;
-  }
+/* ─────────────────────────────────────────────────────────────
+   Iteration 2: study accents (DD § 1.10). One action color (#0066cc,
+   never re-pointed) + one identity accent per case study. Components read
+   `quiet-study-*`; a `data-study` scope swaps the family. Outside a scope
+   the semantic tokens fall back to v1's neutral values.
+   A scope sets `--quiet-study-*`, NEVER `--color-quiet-study-*` (with
+   `@theme inline` the utility reads `var(--quiet-study-*)` directly).
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --quiet-accent-hiring-fg: #005b7f;   --quiet-accent-hiring-vivid: #0386b5;   --quiet-accent-hiring-tint: #e8f3fa;
+  --quiet-accent-benefits-fg: #38731d; --quiet-accent-benefits-vivid: #4c8b2b; --quiet-accent-benefits-tint: #edf5e7;
+  /* Neutral defaults: outside a scope, every component renders exactly as v1. */
+  --quiet-study-accent: var(--quiet-p-gray-600);   /* = ink-secondary (today's eyebrow color) */
+  --quiet-study-vivid:  var(--quiet-p-gray-950);   /* = ink (today's stat numeral color) */
+  --quiet-study-tint:   var(--quiet-p-gray-50);    /* = canvas-alt (today's Highlight band) */
+}
+[data-study="hiring"] {
+  --quiet-study-accent: var(--quiet-accent-hiring-fg);
+  --quiet-study-vivid:  var(--quiet-accent-hiring-vivid);
+  --quiet-study-tint:   var(--quiet-accent-hiring-tint);
+}
+[data-study="benefits"] {
+  --quiet-study-accent: var(--quiet-accent-benefits-fg);
+  --quiet-study-vivid:  var(--quiet-accent-benefits-vivid);
+  --quiet-study-tint:   var(--quiet-accent-benefits-tint);
+}
+@theme inline {
+  --color-quiet-study-accent: var(--quiet-study-accent);  /* text-/bg-quiet-study-accent */
+  --color-quiet-study-vivid:  var(--quiet-study-vivid);   /* text-/bg-quiet-study-vivid */
+  --color-quiet-study-tint:   var(--quiet-study-tint);    /* bg-quiet-study-tint */
 }
 
-/* Focus styles */
+/* Iteration 2: product-moment tokens (DD § 1.8.1). Plain custom properties
+   (not @theme) so plain-CSS keyframes and scroll ranges can read them.
+   motion.ts mirrors the names for tests/docs; no runtime JS reads them. */
+:root {
+  --quiet-ease-scrub: cubic-bezier(0.5, 1, 0.89, 1);
+  --quiet-range-inset: entry 10% cover 55%;
+  --quiet-inset-x: 7%;
+  --quiet-inset-y: 4%;
+  --quiet-hook-scrub: 50svh; /* ruled 2026-11-24 (was 80svh), DD § 1.8.1 rule 4 */
+  --quiet-pin-scrub: 50svh;  /* ruled 2026-11-24 (was 60svh), DD § 1.8.1 rule 4 */
+  --quiet-dot-from: 0.6;
+  --quiet-hook-complete: 75%;
+  --quiet-bleed-max: var(--container-quiet-wide); /* 1100px. 100vw only via a designer proposal (§ 13 A1) */
+}
+@theme inline {
+  --ease-quiet-scrub: var(--quiet-ease-scrub);
+}
+
+body {
+  font-synthesis: none;
+}
+
+/* Focus styles: Quiet blue ring, site-wide (replaces the legacy focus rule) */
 :focus-visible {
-  outline: 2px solid #c8a96e;
+  outline: 2px solid var(--color-quiet-focus);
   outline-offset: 3px;
 }
 
@@ -129,5 +228,271 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Iteration 2: moments (DD § 1.8.1, § 3.23–3.25). CSS scroll-driven, no JS.
+   - Base styles ARE the final frame (reduced motion and engines without
+     scroll timelines; JS on/off doesn't matter, it's CSS).
+   - Keyframes define only `from` (fill: both), except where `none` can't
+     interpolate (hook line B: see its note).
+   - Every scroll timeline, range, runway height, and sticky pin lives
+     inside the ONE gate at the end (grep-checkable, § 8 item 13). The
+     global reduced-motion sweep above doesn't stop a scroll timeline, so
+     the gate is the only off switch.
+   - Literals in keyframes mirror tokens on purpose (Tailwind v4 may not
+     emit unused @theme vars). Keep in sync (code review).
+   - transform / opacity / clip-path only. will-change only on PinnedFigure
+     media and odometer strips.
+   ───────────────────────────────────────────────────────────── */
+
+/* M1 InsetToBleed: final = full frame. The radius lives in the clip, via
+   --q-inset-r so the keyframe's `from` corner matches the static corner. */
+.quiet-inset-to-bleed {
+  --q-inset-r: 12px; /* radius-quiet-md */
+  clip-path: inset(0 round var(--q-inset-r));
+}
+@media (min-width: 735px) {
+  .quiet-inset-to-bleed {
+    --q-inset-r: 18px; /* radius-quiet-lg */
+  }
+  .quiet-inset-to-bleed[data-bleed="small"] {
+    max-width: var(--quiet-bleed-max);
+    margin-inline: auto;
+  }
+}
+/* PinnedFigure plate: the plated image keeps radius-quiet-md at every width. */
+.quiet-pin-frame[data-plate] .quiet-inset-to-bleed {
+  --q-inset-r: 12px; /* radius-quiet-md */
+}
+@media (max-width: 734.98px) {
+  /* Breakout (-mx-quiet-gutter) is a utility on the element; corners square. */
+  .quiet-inset-to-bleed[data-bleed="small"] {
+    clip-path: inset(0 round 0);
+  }
+}
+
+/* M2 NumberHook count. Static: real value shows, odometer hidden,
+   filled dots painted. */
+.quiet-hook-odometer {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+}
+.quiet-hook-digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: clip;
+}
+.quiet-hook-strip {
+  display: block;
+  white-space: pre;
+  /* End state: the last line of the strip (= value). */
+  transform: translateY(calc((1 - var(--q-steps)) * 1em));
+}
+.quiet-hook-strip::before {
+  content: var(--q-strip);
+}
+.quiet-hook-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 8px);
+  gap: 10px;
+  justify-content: center;
+}
+@media (min-width: 735px) {
+  .quiet-hook-grid {
+    grid-template-columns: repeat(12, 10px);
+    gap: 14px;
+  }
+}
+.quiet-dot {
+  position: relative;
+  aspect-ratio: 1;
+}
+.quiet-dot[data-on]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--quiet-study-accent);
+}
+
+/* M4 / M5 PinnedFigure. Static: the end frame. */
+.quiet-pin-pan {
+  transform: translateY(var(--q-pan));
+}
+.quiet-pin-zoom {
+  transform: scale(var(--q-zoom));
+  transform-origin: var(--q-origin);
+}
+
+@keyframes quiet-inset {
+  from { clip-path: inset(4% 7% round var(--q-inset-r)); } /* --quiet-inset-y / -x; radius = the static corner */
+}
+@keyframes quiet-inset-sm {
+  from { clip-path: inset(11.25px 20px round 12px); } /* gutter 20 × 9/16, radius-quiet-md (= v1 tile image) */
+}
+@keyframes quiet-hook-strip {
+  from { transform: translateY(0); }
+}
+@keyframes quiet-hook-dot {
+  from { opacity: 0; transform: scale(0.6); }         /* --quiet-dot-from: never from scale(0) */
+}
+@keyframes quiet-hook-rule {
+  from { transform: scaleX(0); }
+}
+/* Line B carries an explicit `to`: its static style has no clip, and
+   `none` can't interpolate with inset(). The vertical -0.25em keeps
+   ascenders/descenders of the 1.07 line-height unclipped. */
+@keyframes quiet-hook-line-b {
+  from { clip-path: inset(-0.25em 100% -0.25em 0); opacity: 0; }
+  to   { clip-path: inset(-0.25em 0 -0.25em 0); opacity: 1; }
+}
+@keyframes quiet-pin-pan {
+  from { transform: translateY(0); }
+}
+@keyframes quiet-pin-zoom {
+  from { transform: scale(1); }
+}
+
+/* THE GATE. Nothing scroll-driven exists outside this block. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* M1 */
+    .quiet-inset-to-bleed {
+      animation-name: quiet-inset;
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: var(--quiet-ease-scrub);
+      animation-timeline: view();
+      animation-range: var(--quiet-range-inset); /* entry 10% cover 55% */
+    }
+    @media (max-width: 734.98px) {
+      .quiet-inset-to-bleed[data-bleed="small"] {
+        animation-name: quiet-inset-sm;
+      }
+    }
+
+    /* M2 / M3: pinned only when the viewport is tall enough. In em (35em =
+       560px at the default 16px), so a larger user font size raises the
+       threshold instead of pinning a stage that can't hold its text (1.4.4).
+       Media-query em always resolves against the UA default, never :root. */
+    @media (min-height: 35em) {
+      .quiet-hook {
+        height: calc(100svh + var(--quiet-hook-scrub));
+        view-timeline: --quiet-hook block;
+      }
+      .quiet-hook-stage {
+        position: sticky;
+        top: 0;
+        /* min-height + `safe`: when the text outgrows the viewport (an
+           author-level 200% root size can't move the em gate, 1.4.4), the
+           stage grows inside its runway and starts under the nav padding
+           instead of spilling over the nav or into the next block. Inline
+           axis stays stretch: same widths as the static block. */
+        min-height: 100svh;
+        display: grid;
+        align-content: safe center;
+        padding-top: 52px; /* nav */
+        /* Centering supplies the air; the static block's bottom padding would
+           push the stage past the viewport on 560–620px-tall windows. */
+        padding-bottom: 0;
+      }
+      /* Grid items with auto margins shrink to fit; keep the static widths
+         (content / prose containers) so the rule spans the full container. */
+      .quiet-hook-stage > * {
+        width: 100%;
+      }
+      .quiet-hook-value {
+        opacity: 0; /* stays in the HTML and the accessibility tree */
+      }
+      .quiet-hook-odometer {
+        display: flex;
+      }
+      .quiet-hook-strip {
+        animation-name: quiet-hook-strip;
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: steps(var(--q-steps), jump-none);
+        animation-timeline: --quiet-hook;
+        animation-range: contain 0% contain var(--quiet-hook-complete);
+        will-change: transform;
+      }
+      /* Dot i finishes exactly when the counter turns to i + 1. */
+      .quiet-dot[data-scrub]::after {
+        animation-name: quiet-hook-dot;
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: var(--quiet-ease-scrub);
+        animation-timeline: --quiet-hook;
+        animation-range:
+          contain calc(var(--quiet-hook-complete) * var(--i) / var(--q-steps))
+          contain calc(var(--quiet-hook-complete) * (var(--i) + 1) / var(--q-steps));
+      }
+      .quiet-hook-rule {
+        animation-name: quiet-hook-rule;
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --quiet-hook;
+        animation-range: contain 0% contain 55%;
+      }
+      .quiet-hook-line-b {
+        animation-name: quiet-hook-line-b;
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: var(--quiet-ease-scrub);
+        animation-timeline: --quiet-hook;
+        animation-range: contain 50% contain var(--quiet-hook-complete);
+      }
+    }
+
+    /* M4 / M5: pin at ≥1069×700 only (em: 66.8125em = 1069px, the
+       quiet-lg breakpoint; 43.75em = 700px). Em on both axes so a larger
+       user font size scales the threshold with the text (1.4.4). Below it,
+       the frame keeps the InsetToBleed opening and shows the static end frame. */
+    @media (min-width: 66.8125em) and (min-height: 43.75em) {
+      .quiet-pin {
+        height: calc(100svh + var(--quiet-pin-scrub));
+        view-timeline: --quiet-pin block;
+      }
+      .quiet-pin-stage {
+        position: sticky;
+        top: 0;
+        min-height: 100svh; /* same overflow guard as the hook stage */
+        display: flex;
+        flex-direction: column;
+        justify-content: safe center;
+        padding-top: 52px; /* nav */
+      }
+      /* Fit rule: frame + plate + caption always fit the pinned viewport.
+         The caption sits inside .quiet-pin-frame, so it shares the left edge. */
+      .quiet-pin-frame {
+        width: 100%;
+        max-width: min(100%, calc((100svh - 52px - 9rem) * 16 / 9));
+        margin-inline: auto;
+      }
+      .quiet-pin .quiet-inset-to-bleed {
+        animation-name: none;
+      }
+      .quiet-pin-pan,
+      .quiet-pin-zoom {
+        animation-duration: auto;
+        animation-fill-mode: both;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); /* --ease-quiet-standard */
+        animation-timeline: --quiet-pin;
+        animation-range: contain 0% contain 80%;
+        will-change: transform;
+      }
+      .quiet-pin-pan {
+        animation-name: quiet-pin-pan;
+      }
+      .quiet-pin-zoom {
+        animation-name: quiet-pin-zoom;
+      }
+    }
   }
 }
