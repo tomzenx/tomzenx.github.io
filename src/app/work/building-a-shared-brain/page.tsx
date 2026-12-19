@@ -71,12 +71,12 @@ export default function SharedBrainPage() {
           <section aria-labelledby="the-team" className="px-quiet-gutter pt-quiet-section">
             <h2 id="the-team" className={heading}>One orchestrator, six specialists</h2>
             <Prose className="mt-12">
-              <p>Dexter is the main orchestrator agent, the one that coordinates the others. It is also the one agent that knows every skill in the repo, so anyone working through the system who does not yet know everything in it can call on Dexter to help facilitate their work. It takes a request, hands each part to the right specialist, passes their findings along, and keeps the loop running until the work passes. People still set direction and approve the plan.</p>
+              <p>Dexter is the main orchestrator agent, the one that coordinates the others. It is also the one agent that knows every skill in the repo, so anyone working through the system who does not yet know everything in it can call on Dexter to help facilitate their work. Dexter is also the planner. A person points at Dexter and talks through the task, and Dexter comes back with questions until the task is understood. Together they agree the criteria, then Dexter hands each part to the right specialist, passes their findings along, and keeps the loop running until the work passes. People still set direction and approve the plan.</p>
               <p>Each agent is a short written brief: one job, what it may read, whether it may change anything, the shape of its report, and who it hands off to. Every run uses the same briefs in the same order, so the work comes out a consistent shape.</p>
             </Prose>
             <TeamRosterDiagram />
             <Prose>
-              <p>The reviewers report; they do not fix. Blocking findings go back to the Engineer, and the loop repeats until the Reviewer scores the build 8 out of 10 or higher with nothing blocking. Routine follow-up gets a focused pass; new or major work gets every check in order.</p>
+              <p>The reviewers report; they do not fix. Dexter grades the build against the criteria agreed in planning, and blocking findings go back to the Engineer. The loop repeats until the build scores 8 out of 10 or higher with nothing blocking. Routine follow-up gets a focused pass; new or major work gets every check in order.</p>
             </Prose>
           </section>
 

@@ -165,10 +165,12 @@ export function TeamRosterDiagram() {
       <div className="mx-auto max-w-3xl text-center">
         <PersonSketch className="mx-auto h-14 w-12" />
         <Label>People: direction and approval</Label>
-        <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
-        <p className="mx-auto w-fit rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas px-6 py-3 text-quiet-body font-semibold">
-          Dexter, the orchestrator
-        </p>
+        <ArrowSketch kind="both-vertical" className="mx-auto my-2 h-8 w-6" />
+        <p className="sr-only">talk the task through with</p>
+        <div className="mx-auto w-fit max-w-full rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas px-6 py-3">
+          <p className="text-quiet-body font-semibold">Dexter, the orchestrator</p>
+          <p className="mt-1 text-quiet-body-sm text-quiet-ink">Plans with you, asks questions, grades the criteria</p>
+        </div>
         <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
         <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3 quiet-md:gap-10">
           {groups.map((group, index) => (
@@ -197,7 +199,7 @@ export function TeamRosterDiagram() {
         </div>
       </div>
       <figcaption id="roster-caption" className={caption}>
-        Dexter hands work to six specialists. Review sends blocking findings back to Build.
+        Dexter plans the task with you, hands work to six specialists, and grades the result. Review sends blocking findings back to Build.
       </figcaption>
     </Reveal>
   );

@@ -97,6 +97,9 @@ test("orchestrator, specialists, enforcement, and component docs are explained",
   await expect(article).toContainText("the one agent that knows every skill in the repo");
   await expect(article).toContainText("Without shared rules, each designer’s build could drift from the design system.");
   await expect(article).toContainText("The result: four designers work from the same prototype");
+  await expect(article).toContainText("Dexter is also the planner.");
+  await expect(article).toContainText("comes back with questions until the task is understood");
+  await expect(article).toContainText("Dexter grades the build against the criteria agreed in planning");
   await expect(article).toContainText("The reviewers report; they do not fix.");
   await expect(article).toContainText("8 out of 10 or higher with nothing blocking");
   await expect(article).toContainText("binds to a design-system token");
