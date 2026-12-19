@@ -6,9 +6,8 @@ import { projects } from "@/lib/data";
  * `projects` order, at equal weight. This section only composes: anatomy,
  * stretched link, and hover belong to the tile.
  *
- * - Surfaces alternate from canvas-alt. With an even tile count the last is
- *   canvas, which keeps testimonials (canvas-alt) distinct; an odd count needs
- *   a designer call.
+ * - Surfaces alternate, counted from the end so the last tile is always canvas
+ *   and testimonials (canvas-alt) stay distinct at any tile count.
  * - Tile 1 is the LCP: plain <article>, preloaded image.
  * - No tile uses Reveal: each image's InsetToBleed (M1) is the tile's one moment.
  * - The H2 stays sr-only: the outline is h1 (intro) → h2 → h3 per tile.
@@ -29,7 +28,7 @@ export function WorkIndex() {
           meta={p.meta}
           href={p.href}
           image={{ src: p.image, alt: p.alt }}
-          surface={i % 2 === 0 ? "canvas-alt" : "canvas"}
+          surface={(projects.length - 1 - i) % 2 === 0 ? "canvas" : "canvas-alt"}
           priority={i === 0}
         />
       ))}

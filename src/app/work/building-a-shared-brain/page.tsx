@@ -2,30 +2,28 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/ui/page-hero";
+import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { Prose } from "@/components/ui/prose";
 import {
-  AgentWorkflowDiagram,
+  ComponentDocDiagram,
+  EnforcementDiagram,
   IncidentDiagram,
   ReferenceDiagram,
   TeamDiagram,
+  TeamRosterDiagram,
 } from "./diagrams";
 import socialImage from "./assets/shared-brain-social.png";
 
 const TITLE = "Building a shared brain";
 const DECK =
-  "Four other designers use one shared prototype daily. A Figma handoff failure changed how I bring design context into AI-assisted work.";
+  "Four other designers build in one collaborative prototype, always up to date. A team of AI agents keeps the work consistent, and a Figma handoff failure changed how it brings in design context.";
 const URL = "/work/building-a-shared-brain";
-const IMAGE_ALT = "A hand-drawn illustration of a shared knowledge hub and its related repositories.";
+const IMAGE_ALT = "A diagram of people directing an orchestrator agent that coordinates the agents who prepare, build, and review the work.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Tommy Truong`,
   description: DECK,
   alternates: { canonical: URL },
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
-  },
   openGraph: {
     type: "article",
     siteName: "Tommy Truong",
@@ -48,7 +46,7 @@ export default function SharedBrainPage() {
   return (
     <>
       <Nav />
-      <main id="main-content" tabIndex={-1} className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1" data-study="brain">
         <article className="bg-quiet-canvas pb-quiet-section font-quiet text-quiet-ink">
           <PageHero
             title="A shared design practice starts with trustworthy references."
@@ -57,11 +55,43 @@ export default function SharedBrainPage() {
             <TeamDiagram />
           </PageHero>
           <section aria-labelledby="project-context" className="px-quiet-gutter pt-quiet-section">
-            <h2 id="project-context" className={heading}>One prototype, shared daily</h2>
+            <h2 id="project-context" className={heading}>One collaborative prototype, always up to date</h2>
             <Prose className="mt-12">
-              <p>Four other designers use one shared prototype daily. I was its sole lead for architecture, development, documentation, and onboarding.</p>
+              <p>Without shared rules, each designer’s build could drift from the design system.</p>
+              <p>Four other designers build in one collaborative prototype that is always up to date, and its design-system rules are checked on every build. I was its sole lead for architecture, development, documentation, and onboarding.</p>
               <p>Initial system established in one month, then improved over six months.</p>
             </Prose>
+          </section>
+
+          <section aria-labelledby="the-team" className="px-quiet-gutter pt-quiet-section">
+            <h2 id="the-team" className={heading}>One orchestrator, six specialists</h2>
+            <Prose className="mt-12">
+              <p>Dexter coordinates the other six agents. It knows every skill in the repo, so anyone new to the system can call on it without needing to know the whole thing first.</p>
+              <p>Dexter is also the planner. A person talks through the task, Dexter asks questions until it is understood, and together they agree the criteria. Dexter then hands each part to the right specialist, collects their findings, and keeps things moving. People set direction and approve.</p>
+              <p>Each agent is a short written brief: one job, what it may read, whether it may change anything, the shape of its report, and who it hands off to. Every run uses the same briefs in the same order, so the work comes out a consistent shape.</p>
+            </Prose>
+            <TeamRosterDiagram />
+            <Prose>
+              <p>The reviewers report; they do not fix. Dexter grades the build against those criteria, and blocking findings go back to the Engineer. The loop runs until the score reaches 8 out of 10 or higher with nothing blocking. Routine follow-up gets a focused pass; new or major work gets every check in order.</p>
+            </Prose>
+          </section>
+
+          <section aria-labelledby="enforced" className="px-quiet-gutter pt-quiet-section">
+            <h2 id="enforced" className={heading}>The design system, enforced</h2>
+            <Prose className="mt-12">
+              <p>The Brand Guardian checks that every color, text style, radius, and space in the build binds to a design-system token, meaning a named design-system value instead of a hand-set one. For each violation it names the token that should be used. It never invents one; a missing token goes back to the design system instead.</p>
+              <p>The Component Scout works reuse-first. Before anything is built by hand, it checks whether a published component already exists, and flags any shared piece that was rebuilt instead of reused.</p>
+            </Prose>
+            <EnforcementDiagram />
+          </section>
+
+          <section aria-labelledby="component-docs" className="px-quiet-gutter pt-quiet-section">
+            <h2 id="component-docs" className={heading}>Every component gets a markdown file</h2>
+            <Prose className="mt-12">
+              <p>Agents cannot use a component they cannot read about. So every component has its own markdown file: what it is for, its props and variants, its named layers, every variant state with a link to the design, and what to do and what to avoid.</p>
+              <p>Where a slot holds a published component, the file names it. The Engineer instantiates that component instead of rebuilding it, and the Scout has less to catch.</p>
+            </Prose>
+            <ComponentDocDiagram />
           </section>
 
           <section aria-labelledby="the-failure" className="px-quiet-gutter pt-quiet-section">
@@ -83,14 +113,11 @@ export default function SharedBrainPage() {
           <section aria-labelledby="human-direction" className="px-quiet-gutter pt-quiet-section">
             <h2 id="human-direction" className={heading}>Agents help; people own the decisions</h2>
             <Prose className="mt-12">
-              <p>People set direction, approve plans, and resolve conflicts. Agents coordinate the work; they do not approve it.</p>
-            </Prose>
-            <AgentWorkflowDiagram />
-            <Prose>
-              <p>Full Preflight is a separate, broad review for new or major work, or on request. Routine follow-up is a focused Design Reviewer audit; Design Taste is optional. Accessibility is a scoped visual pass, not blanket certification. Add motion and responsive checks when relevant.</p>
+              <p>People set direction, approve plans, and resolve conflicts. Agents coordinate the work; they do not approve it. Accessibility is a scoped check, not blanket certification.</p>
             </Prose>
           </section>
         </article>
+        <CaseStudyPager currentSlug="building-a-shared-brain" />
       </main>
       <Footer />
     </>

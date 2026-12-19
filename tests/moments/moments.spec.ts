@@ -99,12 +99,12 @@ test.describe('M1 InsetToBleed on /', () => {
   test('tiles: one link, scoped, no reveal, image unchanged', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
     const tiles = page.locator('#work article');
-    await expect(tiles).toHaveCount(2);
-    for (const i of [0, 1]) {
+    await expect(tiles).toHaveCount(3);
+    for (const i of [0, 1, 2]) {
       const tile = tiles.nth(i);
       await expect(tile.locator('a')).toHaveCount(1);
       expect(await tile.getAttribute('data-reveal')).toBeNull();
-      await expect(tile).toHaveAttribute('data-study', /^(hiring|benefits)$/);
+      await expect(tile).toHaveAttribute('data-study', /^(hiring|benefits|brain)$/);
       await expect(tile.locator('[data-moment="inset-to-bleed"]')).toHaveCount(1);
     }
     await expect(tiles.nth(0).locator('img')).toHaveAttribute('fetchpriority', 'high');
