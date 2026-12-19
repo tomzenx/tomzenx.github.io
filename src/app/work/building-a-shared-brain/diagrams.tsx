@@ -37,14 +37,17 @@ export function TeamDiagram() {
           <HeadsSketch className="mx-auto w-48 max-w-full quiet-md:w-56" />
           <Label>Four other designers</Label>
         </div>
-        <ArrowSketch kind="both-horizontal" className="mx-auto hidden h-12 w-28 quiet-md:block" />
+        <div className="mx-auto hidden text-center quiet-md:block">
+          <ArrowSketch kind="both-horizontal" className="mx-auto h-12 w-28" />
+          <p className="text-quiet-body-sm text-quiet-ink">build together</p>
+        </div>
         <ArrowSketch kind="both-vertical" className="mx-auto h-10 w-7 quiet-md:hidden" />
         <div>
           <ul role="list" className="mx-auto flex w-56 max-w-full flex-col gap-1.5 text-start">
-            {layers.map((layer, index) => (
+            {layers.map((layer) => (
               <li
                 key={layer}
-                className={`rounded-quiet-md bg-quiet-canvas px-3 py-1.5 text-quiet-body-sm text-quiet-ink ${index % 2 ? "ms-4" : "me-4"}`}
+                className="rounded-quiet-md bg-quiet-canvas px-3 py-1.5 text-quiet-body-sm text-quiet-ink"
               >
                 {layer}
               </li>
@@ -70,6 +73,7 @@ export function IncidentDiagram() {
             <ArrowSketch kind="across" className="absolute -end-10 top-1/2 hidden w-12 -translate-y-1/2 quiet-md:block" />
           </div>
           <Label>Oversized Figma frame</Label>
+          <p className="sr-only">leads to</p>
           <ArrowSketch kind="down" className="mx-auto mt-3 h-8 w-6 quiet-md:hidden" />
         </li>
         <li className="relative min-w-0 text-center">
@@ -78,6 +82,7 @@ export function IncidentDiagram() {
             <ArrowSketch kind="across" className="absolute -end-10 top-1/2 hidden w-12 -translate-y-1/2 quiet-md:block" />
           </div>
           <Label>Sparse metadata</Label>
+          <p className="sr-only">leads to</p>
           <ArrowSketch kind="down" className="mx-auto mt-3 h-8 w-6 quiet-md:hidden" />
         </li>
         <li className="min-w-0 text-center">
@@ -97,7 +102,7 @@ export function IncidentDiagram() {
         </li>
       </ol>
       <figcaption id="incident-caption" className={caption}>
-        Failure sequence.
+        Failure sequence. An oversized frame produced sparse metadata, which produced an invented interface.
       </figcaption>
     </Reveal>
   );
@@ -116,6 +121,7 @@ export function ReferenceDiagram() {
       <ol role="list" className="grid grid-cols-2 gap-x-6 gap-y-8 quiet-lg:grid-cols-4 quiet-lg:gap-x-10">
         {steps.map(({ title, Drawing }, index) => (
           <li key={title} className="min-w-0 text-center">
+            <p aria-hidden="true" className="mb-1 text-quiet-body-sm font-semibold text-quiet-ink">{index + 1}</p>
             <div className="relative">
               <Drawing />
               {index < steps.length - 1 && (
@@ -126,6 +132,7 @@ export function ReferenceDiagram() {
               )}
             </div>
             <Label small>{title}</Label>
+            {index < steps.length - 1 && <p className="sr-only">then</p>}
           </li>
         ))}
       </ol>
@@ -133,7 +140,7 @@ export function ReferenceDiagram() {
         A green build confirms code builds, not that the design matches.
       </p>
       <figcaption id="reference-caption" className={caption}>
-        Reference check.
+        Reference check. Inspect, retrieve, build, then compare.
       </figcaption>
     </Reveal>
   );
@@ -143,9 +150,14 @@ const chip = "rounded-quiet-md bg-quiet-canvas px-3 py-2 text-quiet-body-sm text
 
 export function TeamRosterDiagram() {
   const groups = [
-    { name: "Prepare", note: "in parallel", roles: ["Component Scout", "Image Manager", "Brand Guardian"] },
-    { name: "Build", note: "from the assembled spec", roles: ["Engineer"] },
-    { name: "Review", note: "report only", roles: ["Designer", "Brand Guardian", "Component Scout", "Reviewer"] },
+    { id: "prepare", name: "Prepare", note: "in parallel", roles: [["Component Scout"], ["Image Manager"], ["Brand Guardian"]] },
+    { id: "build", name: "Build", note: "from the assembled spec", roles: [["Engineer"]] },
+    {
+      id: "review",
+      name: "Review",
+      note: "report only",
+      roles: [["Designer"], ["Brand Guardian", true], ["Component Scout", true], ["Reviewer"]],
+    },
   ] as const;
 
   return (
@@ -158,27 +170,34 @@ export function TeamRosterDiagram() {
           Dexter, the orchestrator
         </p>
         <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
-        <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3">
-          {groups.map((group) => (
-            <li key={group.name} className="min-w-0">
-              <p className="text-quiet-body">
+        <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3 quiet-md:gap-10">
+          {groups.map((group, index) => (
+            <li key={group.name} className="relative min-w-0">
+              {index < groups.length - 1 && (
+                <ArrowSketch kind="across" className="absolute -end-8 top-3 hidden h-5 w-6 quiet-md:block" />
+              )}
+              <p id={`roster-${group.id}`} className="text-quiet-body">
                 <strong className="font-semibold">{group.name}</strong>
               </p>
               <p className="mb-2 text-quiet-body-sm text-quiet-ink">{group.note}</p>
-              <ul role="list" className="flex flex-col gap-1.5">
-                {group.roles.map((role) => (
-                  <li key={role} className={chip}>{role}</li>
+              <ul role="list" aria-labelledby={`roster-${group.id}`} className="flex flex-col gap-1.5">
+                {group.roles.map(([role, again]) => (
+                  <li key={role} className={chip}>
+                    {role}
+                    {again && <span className="sr-only"> (checks again)</span>}
+                  </li>
                 ))}
               </ul>
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-quiet-body-sm text-quiet-ink">
-          Blocking findings return to Build until the work passes.
-        </p>
+        <div className="mt-6 flex items-center justify-center gap-3 text-quiet-body-sm text-quiet-ink">
+          <ArrowSketch kind="across" className="h-5 w-10 rotate-180" />
+          <p>Blocking findings return to Build until the work passes.</p>
+        </div>
       </div>
       <figcaption id="roster-caption" className={caption}>
-        One orchestrator, six specialists.
+        Dexter hands work to six specialists. Review sends blocking findings back to Build.
       </figcaption>
     </Reveal>
   );
@@ -194,19 +213,19 @@ export function EnforcementDiagram() {
 
   return (
     <Reveal as="figure" aria-labelledby="enforce-caption" className={plate}>
-      <ul role="list" className="mx-auto flex max-w-3xl flex-col gap-3">
+      <ul role="list" className="mx-auto flex max-w-3xl flex-col gap-4 quiet-md:gap-3">
         {rows.map((row) => (
-          <li key={row.found} className="grid items-center gap-2 text-center quiet-md:grid-cols-[1fr_auto_1fr_auto] quiet-md:gap-4 quiet-md:text-start">
+          <li key={row.found} className="grid items-center gap-2 rounded-quiet-lg bg-quiet-canvas p-3 text-center quiet-md:grid-cols-[1fr_auto_1fr_auto] quiet-md:gap-4 quiet-md:bg-transparent quiet-md:p-0 quiet-md:text-start">
             <p className={`${wire} text-quiet-body`}>{row.found}</p>
             <ArrowSketch kind="across" className="mx-auto hidden h-6 w-10 quiet-md:block" />
             <ArrowSketch kind="down" className="mx-auto h-6 w-5 quiet-md:hidden" />
-            <p className="rounded-quiet-md bg-quiet-canvas px-3 py-1.5 text-quiet-body text-quiet-ink">{row.fix}</p>
-            <p className="text-quiet-body-sm text-quiet-ink">{row.by}</p>
+            <p className="rounded-quiet-md bg-quiet-canvas px-3 py-1.5 text-quiet-body text-quiet-ink"><span className="sr-only">Replaced by </span>{row.fix}</p>
+            <p className="text-quiet-body-sm font-semibold text-quiet-ink"><span className="sr-only">Checked by </span>{row.by}</p>
           </li>
         ))}
       </ul>
       <figcaption id="enforce-caption" className={caption}>
-        What the agents flag, and what they require instead.
+        Each flagged value, what the agents require instead, and which agent checks it.
       </figcaption>
     </Reveal>
   );
@@ -235,6 +254,10 @@ export function ComponentDocDiagram() {
           ))}
         </ul>
       </div>
+      <ArrowSketch kind="down" className="mx-auto mt-3 h-8 w-6" />
+      <p className="mt-2 text-center text-quiet-body">
+        <strong className="font-semibold">The Engineer reads it, then uses the published component.</strong>
+      </p>
       <figcaption id="doc-caption" className={caption}>
         One markdown file per component.
       </figcaption>

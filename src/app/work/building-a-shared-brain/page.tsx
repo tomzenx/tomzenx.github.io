@@ -61,16 +61,18 @@ export default function SharedBrainPage() {
           <section aria-labelledby="project-context" className="px-quiet-gutter pt-quiet-section">
             <h2 id="project-context" className={heading}>One collaborative prototype, always up to date</h2>
             <Prose className="mt-12">
+              <p>Without shared rules, each designer’s build could drift from the design system.</p>
               <p>Four other designers build in one collaborative prototype that is always up to date. I was its sole lead for architecture, development, documentation, and onboarding.</p>
               <p>Initial system established in one month, then improved over six months.</p>
+              <p>The result: four designers work from the same prototype, and its design-system rules are checked on every build.</p>
             </Prose>
           </section>
 
           <section aria-labelledby="the-team" className="px-quiet-gutter pt-quiet-section">
             <h2 id="the-team" className={heading}>One orchestrator, six specialists</h2>
             <Prose className="mt-12">
-              <p>Dexter is the main orchestrator. It takes a request, hands each part to the right specialist, passes their findings along, and keeps the loop running until the work passes. People still set direction and approve the plan.</p>
-              <p>Each agent is a short written brief: one job, what it may read, whether it may change anything, the shape of its report, and who it hands off to. Every run uses the same briefs in the same order, so the work comes out the same shape each time.</p>
+              <p>Dexter is the main orchestrator agent, the one that coordinates the others. It is also the one agent that knows every skill in the repo, so anyone working through the system who does not yet know everything in it can call on Dexter to help facilitate their work. It takes a request, hands each part to the right specialist, passes their findings along, and keeps the loop running until the work passes. People still set direction and approve the plan.</p>
+              <p>Each agent is a short written brief: one job, what it may read, whether it may change anything, the shape of its report, and who it hands off to. Every run uses the same briefs in the same order, so the work comes out a consistent shape.</p>
             </Prose>
             <TeamRosterDiagram />
             <Prose>
@@ -81,7 +83,7 @@ export default function SharedBrainPage() {
           <section aria-labelledby="enforced" className="px-quiet-gutter pt-quiet-section">
             <h2 id="enforced" className={heading}>The design system, enforced</h2>
             <Prose className="mt-12">
-              <p>The Brand Guardian checks that every color, text style, radius, and space in the build binds to a design-system token, never a hand-set value. For each violation it names the token that should be used. It never invents one; a missing token goes back to the design system instead.</p>
+              <p>The Brand Guardian checks that every color, text style, radius, and space in the build binds to a design-system token, meaning a named design-system value instead of a hand-set one. For each violation it names the token that should be used. It never invents one; a missing token goes back to the design system instead.</p>
               <p>The Component Scout works reuse-first. Before anything is built by hand, it checks whether a published component already exists, and flags any shared piece that was rebuilt instead of reused.</p>
             </Prose>
             <EnforcementDiagram />
