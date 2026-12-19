@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/ui/page-hero";
+import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { Prose } from "@/components/ui/prose";
 import {
   ComponentDocDiagram,
@@ -17,17 +18,12 @@ const TITLE = "Building a shared brain";
 const DECK =
   "Four other designers build in one collaborative prototype, always up to date. A team of AI agents keeps the work consistent, and a Figma handoff failure changed how it brings in design context.";
 const URL = "/work/building-a-shared-brain";
-const IMAGE_ALT = "A hand-drawn illustration of a shared knowledge hub and its related repositories.";
+const IMAGE_ALT = "A diagram of people directing an orchestrator agent that coordinates the agents who prepare, build, and review the work.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Tommy Truong`,
   description: DECK,
   alternates: { canonical: URL },
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
-  },
   openGraph: {
     type: "article",
     siteName: "Tommy Truong",
@@ -50,7 +46,7 @@ export default function SharedBrainPage() {
   return (
     <>
       <Nav />
-      <main id="main-content" tabIndex={-1} className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1" data-study="brain">
         <article className="bg-quiet-canvas pb-quiet-section font-quiet text-quiet-ink">
           <PageHero
             title="A shared design practice starts with trustworthy references."
@@ -121,6 +117,7 @@ export default function SharedBrainPage() {
             </Prose>
           </section>
         </article>
+        <CaseStudyPager currentSlug="building-a-shared-brain" />
       </main>
       <Footer />
     </>

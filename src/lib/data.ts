@@ -24,7 +24,7 @@ export type Project = {
    * Adding a study: three primitives + one `[data-study]` block in
    * globals.css + this union. Zero component edits.
    */
-  study: "hiring" | "benefits";
+  study: "hiring" | "benefits" | "brain";
   /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
   num: string;
   /** @deprecated KEEP permanently: the frozen `next-case-study.tsx` reads it (tabled case study). */
@@ -60,6 +60,20 @@ export const projects: Project[] = [
     study: "benefits",
     num: "02",
     category: "Enterprise UX · Cisco",
+  },
+  {
+    slug: "building-a-shared-brain",
+    title: "Building a shared brain",
+    eyebrow: "AI-assisted design",
+    summary:
+      "A team of AI agents keeps one collaborative prototype consistent for four other designers, and a Figma handoff failure changed how it brings in design context.",
+    meta: "Sole lead · architecture, development, documentation, onboarding",
+    image: "/assets/cs-shared-brain/agent-team.webp",
+    alt: "Diagram: people direct Dexter, the orchestrator, which coordinates agents that prepare, build, and review the work.",
+    href: "/work/building-a-shared-brain",
+    study: "brain",
+    num: "03",
+    category: "AI-assisted design",
   },
 ];
 

@@ -171,6 +171,7 @@
 :root {
   --quiet-accent-hiring-fg: #005b7f;   --quiet-accent-hiring-vivid: #0386b5;   --quiet-accent-hiring-tint: #e8f3fa;
   --quiet-accent-benefits-fg: #38731d; --quiet-accent-benefits-vivid: #4c8b2b; --quiet-accent-benefits-tint: #edf5e7;
+  --quiet-accent-brain-fg: #5b4bb0;    --quiet-accent-brain-vivid: #7566d6;    --quiet-accent-brain-tint: #f0eefa;
   /* Neutral defaults: outside a scope, every component renders exactly as v1. */
   --quiet-study-accent: var(--quiet-p-gray-600);   /* = ink-secondary (today's eyebrow color) */
   --quiet-study-vivid:  var(--quiet-p-gray-950);   /* = ink (today's stat numeral color) */
@@ -185,6 +186,11 @@
   --quiet-study-accent: var(--quiet-accent-benefits-fg);
   --quiet-study-vivid:  var(--quiet-accent-benefits-vivid);
   --quiet-study-tint:   var(--quiet-accent-benefits-tint);
+}
+[data-study="brain"] {
+  --quiet-study-accent: var(--quiet-accent-brain-fg);
+  --quiet-study-vivid:  var(--quiet-accent-brain-vivid);
+  --quiet-study-tint:   var(--quiet-accent-brain-tint);
 }
 @theme inline {
   --color-quiet-study-accent: var(--quiet-study-accent);  /* text-/bg-quiet-study-accent */

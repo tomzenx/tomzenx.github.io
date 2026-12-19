@@ -4,13 +4,12 @@ import AxeBuilder from "@axe-core/playwright";
 const route = "/work/building-a-shared-brain";
 const widths = [320, 390, 734, 735, 1068, 1069, 1440];
 
-test("draft keeps its noindex metadata and original social image", async ({ page }) => {
+test("page is indexable with its social image and canonical URL", async ({ page }) => {
   await page.goto(route);
   await expect(page).toHaveTitle("Building a shared brain — Tommy Truong");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${route}$`));
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
-  await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute("content", "noindex, nofollow");
-  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", new RegExp(`${route}$`));
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${route}/?$`));
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", new RegExp(`${route}/?$`));
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute("content", "article");
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
 
@@ -20,11 +19,11 @@ test("draft keeps its noindex metadata and original social image", async ({ page
   expect((await page.request.get(imagePath)).ok()).toBe(true);
   await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
     "content",
-    "A hand-drawn illustration of a shared knowledge hub and its related repositories.",
+    "A diagram of people directing an orchestrator agent that coordinates the agents who prepare, build, and review the work.",
   );
   await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
     "content",
-    "A hand-drawn illustration of a shared knowledge hub and its related repositories.",
+    "A diagram of people directing an orchestrator agent that coordinates the agents who prepare, build, and review the work.",
   );
 });
 
