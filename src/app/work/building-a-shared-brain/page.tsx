@@ -62,21 +62,21 @@ export default function SharedBrainPage() {
             <h2 id="project-context" className={heading}>One collaborative prototype, always up to date</h2>
             <Prose className="mt-12">
               <p>Without shared rules, each designer’s build could drift from the design system.</p>
-              <p>Four other designers build in one collaborative prototype that is always up to date. I was its sole lead for architecture, development, documentation, and onboarding.</p>
+              <p>Four other designers build in one collaborative prototype that is always up to date, and its design-system rules are checked on every build. I was its sole lead for architecture, development, documentation, and onboarding.</p>
               <p>Initial system established in one month, then improved over six months.</p>
-              <p>The result: four designers work from the same prototype, and its design-system rules are checked on every build.</p>
             </Prose>
           </section>
 
           <section aria-labelledby="the-team" className="px-quiet-gutter pt-quiet-section">
             <h2 id="the-team" className={heading}>One orchestrator, six specialists</h2>
             <Prose className="mt-12">
-              <p>Dexter is the main orchestrator agent, the one that coordinates the others. It is also the one agent that knows every skill in the repo, so anyone working through the system who does not yet know everything in it can call on Dexter to help facilitate their work. Dexter is also the planner. A person points at Dexter and talks through the task, and Dexter comes back with questions until the task is understood. Together they agree the criteria, then Dexter hands each part to the right specialist, passes their findings along, and keeps the loop running until the work passes. People still set direction and approve the plan.</p>
+              <p>Dexter coordinates the other six agents. It knows every skill in the repo, so anyone new to the system can call on it without needing to know the whole thing first.</p>
+              <p>Dexter is also the planner. A person talks through the task, Dexter asks questions until it is understood, and together they agree the criteria. Dexter then hands each part to the right specialist, collects their findings, and keeps things moving. People set direction and approve.</p>
               <p>Each agent is a short written brief: one job, what it may read, whether it may change anything, the shape of its report, and who it hands off to. Every run uses the same briefs in the same order, so the work comes out a consistent shape.</p>
             </Prose>
             <TeamRosterDiagram />
             <Prose>
-              <p>The reviewers report; they do not fix. Dexter grades the build against the criteria agreed in planning, and blocking findings go back to the Engineer. The loop repeats until the build scores 8 out of 10 or higher with nothing blocking. Routine follow-up gets a focused pass; new or major work gets every check in order.</p>
+              <p>The reviewers report; they do not fix. Dexter grades the build against those criteria, and blocking findings go back to the Engineer. The loop runs until the score reaches 8 out of 10 or higher with nothing blocking. Routine follow-up gets a focused pass; new or major work gets every check in order.</p>
             </Prose>
           </section>
 
@@ -92,7 +92,7 @@ export default function SharedBrainPage() {
           <section aria-labelledby="component-docs" className="px-quiet-gutter pt-quiet-section">
             <h2 id="component-docs" className={heading}>Every component gets a markdown file</h2>
             <Prose className="mt-12">
-              <p>Agents cannot use a component they cannot read about. So every component has its own markdown file: what it is for, its props and variants, its named layers, every variant state with a link to the design, and what to do and not do.</p>
+              <p>Agents cannot use a component they cannot read about. So every component has its own markdown file: what it is for, its props and variants, its named layers, every variant state with a link to the design, and what to do and what to avoid.</p>
               <p>Where a slot holds a published component, the file names it. The Engineer instantiates that component instead of rebuilding it, and the Scout has less to catch.</p>
             </Prose>
             <ComponentDocDiagram />

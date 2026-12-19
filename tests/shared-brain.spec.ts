@@ -32,7 +32,7 @@ test("opening and outcome state only approved facts", async ({ page }) => {
   await page.goto(route);
   const article = page.locator("article");
   await expect(article.locator("h1")).toHaveText("A shared design practice starts with trustworthy references.");
-  await expect(article).toContainText("Four other designers build in one collaborative prototype that is always up to date.");
+  await expect(article).toContainText("Four other designers build in one collaborative prototype that is always up to date, and its design-system rules are checked on every build.");
   await expect(article).toContainText(
     "I was its sole lead for architecture, development, documentation, and onboarding.",
   );
@@ -93,13 +93,13 @@ test("orchestrator, specialists, enforcement, and component docs are explained",
   const article = page.locator("article");
   await expect(article).toContainText("People set direction, approve plans, and resolve conflicts.");
   await expect(article).toContainText("they do not approve it.");
-  await expect(article).toContainText("Dexter is the main orchestrator agent, the one that coordinates the others.");
-  await expect(article).toContainText("the one agent that knows every skill in the repo");
+  await expect(article).toContainText("Dexter coordinates the other six agents.");
+  await expect(article).toContainText("It knows every skill in the repo");
   await expect(article).toContainText("Without shared rules, each designer’s build could drift from the design system.");
-  await expect(article).toContainText("The result: four designers work from the same prototype");
+  await expect(article).toContainText("its design-system rules are checked on every build");
   await expect(article).toContainText("Dexter is also the planner.");
-  await expect(article).toContainText("comes back with questions until the task is understood");
-  await expect(article).toContainText("Dexter grades the build against the criteria agreed in planning");
+  await expect(article).toContainText("Dexter asks questions until it is understood");
+  await expect(article).toContainText("Dexter grades the build against those criteria");
   await expect(article).toContainText("The reviewers report; they do not fix.");
   await expect(article).toContainText("8 out of 10 or higher with nothing blocking");
   await expect(article).toContainText("binds to a design-system token");
