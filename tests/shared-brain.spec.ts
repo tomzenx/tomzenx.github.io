@@ -75,8 +75,10 @@ test("incident and response describe the metadata failure and reference-based de
     "Build from references",
     "Compare structure",
   ]) {
-    await expect(article.getByRole("heading", { name: label, exact: true })).toBeVisible();
+    await expect(article.getByText(label, { exact: true }).first()).toBeVisible();
+    expect(await article.getByRole("heading", { name: label, exact: true }).count()).toBe(0);
   }
+  await expect(article.locator("figure h3")).toHaveCount(0);
   await expect(article.locator("figure[aria-labelledby='incident-caption']")).toContainText(
     "Failure sequence.",
   );
@@ -197,4 +199,71 @@ test("skip link moves keyboard focus into the draft article", async ({ page, bro
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
+});
+
+test("step lists keep list semantics and the review loop is available as text", async ({ page }) => {
+  await page.goto(route);
+  const lists = page.locator("article figure ol");
+  await expect(lists).toHaveCount(3);
+  for (const list of await lists.all()) {
+    await expect(list).toHaveAttribute("role", "list");
+  }
+  await expect(page.locator("article figure ul")).toHaveAttribute("role", "list");
+  await expect(page.locator("figure[aria-labelledby='workflow-caption']")).toContainText(
+    "Return to Build after review.",
+  );
+});
+
+test("review loop stays visible and legible on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(route);
+  const diagram = page.locator("figure[aria-labelledby='workflow-caption']");
+  await expect(diagram.getByText("Return to Build after review.")).toBeVisible();
+  const loop = diagram.getByTestId("workflow-loop");
+  await expect(loop).toBeVisible();
+  const box = await loop.boundingBox();
+  expect(box!.width).toBeGreaterThan(250);
+  expect(box!.height).toBeGreaterThan(30);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test("diagram text meets contrast minimums", async ({ page }) => {
+  await page.goto(route);
+  const failures = await page.evaluate(() => {
+    const parse = (value: string): [number, number, number, number] | null => {
+      const m = value.match(/^rgba?\(([^)]+)\)$/) ?? value.match(/^color\(srgb ([^)]+)\)$/);
+      if (!m) return null;
+      const parts = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+      const scale = value.startsWith("color(") ? 255 : 1;
+      return [parts[0] * scale, parts[1] * scale, parts[2] * scale, parts[3] ?? 1];
+    };
+    const lum = ([r, g, b]: number[]) => {
+      const f = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const background = (el: Element): number[] => {
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        const c = parse(getComputedStyle(node).backgroundColor);
+        if (c && c[3] > 0.99) return c;
+      }
+      return [255, 255, 255, 1];
+    };
+    const out: string[] = [];
+    document.querySelectorAll("article figure").forEach((figure) => {
+      const walker = document.createTreeWalker(figure, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const el = n.parentElement!;
+        if (!n.textContent!.trim()) continue;
+        const style = getComputedStyle(el);
+        const fg = parse(style.color)!;
+        const bg = background(el);
+        const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+        const ratio = (a + 0.05) / (b + 0.05);
+        const min = parseFloat(style.fontSize) <= 14.5 ? 7 : 4.5;
+        if (ratio < min) out.push(`${n.textContent!.trim()} ${ratio.toFixed(2)} < ${min}`);
+      }
+    });
+    return out;
+  });
+  expect(failures).toEqual([]);
 });
