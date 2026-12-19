@@ -32,7 +32,7 @@ test("opening and outcome state only approved facts", async ({ page }) => {
   await page.goto(route);
   const article = page.locator("article");
   await expect(article.locator("h1")).toHaveText("A shared design practice starts with trustworthy references.");
-  await expect(article).toContainText("Four other designers use one shared prototype daily.");
+  await expect(article).toContainText("Four other designers build in one collaborative prototype that is always up to date.");
   await expect(article).toContainText(
     "I was its sole lead for architecture, development, documentation, and onboarding.",
   );
@@ -43,9 +43,9 @@ test("opening and outcome state only approved facts", async ({ page }) => {
 
   // This checks the draft copy only; the shared layout's Person JSON-LD remains outside this route.
   const visibleCopy = await article.innerText();
-  expect(visibleCopy).not.toMatch(/\b(Cisco|Dexter|Einstein|Atmosphere)\b/i);
+  expect(visibleCopy).not.toMatch(/\b(Cisco|Einstein|Atmosphere|Harbor|UEE)\b/i);
   expect(await article.locator("img").count()).toBe(0);
-  await expect(article.locator("figure[aria-labelledby='team-caption']")).toContainText("One shared prototype, used daily.");
+  await expect(article.locator("figure[aria-labelledby='team-caption']")).toContainText("One collaborative prototype, always up to date.");
 });
 
 test("incident and response describe the metadata failure and reference-based decision", async ({ page }) => {
@@ -85,24 +85,28 @@ test("incident and response describe the metadata failure and reference-based de
   await expect(article.locator("figure[aria-labelledby='reference-caption']")).toContainText(
     "Reference check.",
   );
-  expect(await article.locator("figure").count()).toBe(4);
+  expect(await article.locator("figure").count()).toBe(6);
 });
 
-test("human direction, full preflight, scoped follow-up, and accessibility stay distinct", async ({ page }) => {
+test("orchestrator, specialists, enforcement, and component docs are explained", async ({ page }) => {
   await page.goto(route);
   const article = page.locator("article");
   await expect(article).toContainText("People set direction, approve plans, and resolve conflicts.");
   await expect(article).toContainText("they do not approve it.");
-  await expect(article).toContainText("Full Preflight is a separate, broad review");
-  await expect(article).toContainText("Routine follow-up is a focused Design Reviewer audit");
-  await expect(article).toContainText("Design Taste is optional.");
-  await expect(article).toContainText("Accessibility is a scoped visual pass, not blanket certification.");
-  await expect(article).toContainText("Add motion and responsive checks when relevant.");
+  await expect(article).toContainText("Dexter is the main orchestrator.");
+  await expect(article).toContainText("The reviewers report; they do not fix.");
+  await expect(article).toContainText("8 out of 10 or higher with nothing blocking");
+  await expect(article).toContainText("binds to a design-system token");
+  await expect(article).toContainText("works reuse-first");
+  await expect(article).toContainText("every component has its own markdown file");
 
-  const diagram = article.locator("figure[aria-labelledby='workflow-caption']");
-  await expect(diagram.getByText("Human direction and approval", { exact: true })).toBeVisible();
-  await expect(diagram.locator("ol > li")).toHaveText(["Prepare", "Build", "Review", "Improve"]);
-  await expect(diagram).toContainText("Return to Build after review.");
+  const roster = article.locator("figure[aria-labelledby='roster-caption']");
+  await expect(roster.getByText("Dexter, the orchestrator", { exact: true })).toBeVisible();
+  await expect(roster.locator("ol > li > p > strong")).toHaveText(["Prepare", "Build", "Review"]);
+  for (const role of ["Component Scout", "Image Manager", "Brand Guardian", "Engineer", "Designer", "Reviewer"]) {
+    await expect(roster.getByText(role, { exact: true }).first()).toBeVisible();
+  }
+  await expect(roster).toContainText("Blocking findings return to Build until the work passes.");
 });
 
 test("team context appears in the first desktop viewport", async ({ page }) => {
@@ -124,11 +128,11 @@ test("all approved story content is present and readable without JavaScript", as
     await page.goto(route);
     const article = page.locator("article");
     await expect(article.locator("h1")).toHaveCount(1);
-    await expect(article.locator("h2")).toHaveCount(4);
-    await expect(article.locator("figure")).toHaveCount(4);
-    await expect(article.locator("figure figcaption")).toHaveCount(4);
+    await expect(article.locator("h2")).toHaveCount(7);
+    await expect(article.locator("figure")).toHaveCount(6);
+    await expect(article.locator("figure figcaption")).toHaveCount(6);
     await expect(article.getByText("A green build confirms code builds, not that the design matches.", { exact: true })).toBeVisible();
-    await expect(article.locator("p").filter({ hasText: "Accessibility is a scoped visual pass, not blanket certification." })).toBeVisible();
+    await expect(article.locator("p").filter({ hasText: "Accessibility is a scoped check, not blanket certification." })).toBeVisible();
 
     const revealStyles = await article.locator("[data-reveal]").evaluateAll((elements) =>
       elements.map((element) => ({
@@ -136,12 +140,12 @@ test("all approved story content is present and readable without JavaScript", as
         transform: getComputedStyle(element).transform,
       })),
     );
-    expect(revealStyles).toHaveLength(3);
+    expect(revealStyles).toHaveLength(5);
     expect(revealStyles.every(({ opacity, transform }) => opacity === "1" && transform === "none")).toBe(true);
 
     for (const label of [
       "Four other designers",
-      "One shared prototype",
+      "One collaborative prototype",
       "Oversized Figma frame",
       "Sparse metadata",
       "Invented interface",
@@ -149,11 +153,13 @@ test("all approved story content is present and readable without JavaScript", as
       "Retrieve full context",
       "Build from references",
       "Compare structure",
-      "Human direction and approval",
+      "Dexter, the orchestrator",
       "Prepare",
       "Build",
       "Review",
-      "Improve",
+      "Image Manager",
+      "Engineer",
+      "Reviewer",
     ]) {
       await expect(article.getByText(label, { exact: true }).first()).toBeVisible();
     }
@@ -172,7 +178,7 @@ test("reduced motion leaves all diagrams visible without scrolling", async ({ pa
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(route);
   const reveals = page.locator("article [data-reveal]");
-  await expect(reveals).toHaveCount(3);
+  await expect(reveals).toHaveCount(5);
   for (const reveal of await reveals.all()) {
     await expect(reveal).toHaveCSS("opacity", "1");
     await expect.poll(() => reveal.evaluate((element) => {
@@ -201,29 +207,23 @@ test("skip link moves keyboard focus into the draft article", async ({ page, bro
   await expect(page.locator("#main-content")).toBeFocused();
 });
 
-test("step lists keep list semantics and the review loop is available as text", async ({ page }) => {
+test("step lists keep list semantics", async ({ page }) => {
   await page.goto(route);
   const lists = page.locator("article figure ol");
   await expect(lists).toHaveCount(3);
   for (const list of await lists.all()) {
     await expect(list).toHaveAttribute("role", "list");
   }
-  await expect(page.locator("article figure ul")).toHaveAttribute("role", "list");
-  await expect(page.locator("figure[aria-labelledby='workflow-caption']")).toContainText(
-    "Return to Build after review.",
-  );
+  for (const list of await page.locator("article figure ul").all()) {
+    await expect(list).toHaveAttribute("role", "list");
+  }
 });
 
-test("review loop stays visible and legible on mobile", async ({ page }) => {
+test("roster stays legible on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(route);
-  const diagram = page.locator("figure[aria-labelledby='workflow-caption']");
-  await expect(diagram.getByText("Return to Build after review.")).toBeVisible();
-  const loop = diagram.getByTestId("workflow-loop");
-  await expect(loop).toBeVisible();
-  const box = await loop.boundingBox();
-  expect(box!.width).toBeGreaterThan(250);
-  expect(box!.height).toBeGreaterThan(30);
+  const diagram = page.locator("figure[aria-labelledby='roster-caption']");
+  await expect(diagram.getByText("Blocking findings return to Build until the work passes.")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

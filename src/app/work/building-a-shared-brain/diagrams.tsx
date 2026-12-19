@@ -3,17 +3,11 @@ import {
   ArrowSketch,
   BatchesSketch,
   BuildFromReferenceSketch,
-  CodePageSketch,
   CompareSketch,
-  GateSketch,
   HeadsSketch,
   MetadataTreeSketch,
-  NotebookWriteSketch,
   OversizedFrameSketch,
   PersonSketch,
-  PlanSketch,
-  ReviewSketch,
-  WorkflowLoopSketch,
 } from "./sketches";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -56,11 +50,11 @@ export function TeamDiagram() {
               </li>
             ))}
           </ul>
-          <Label>One shared prototype</Label>
+          <Label>One collaborative prototype</Label>
         </div>
       </div>
       <figcaption id="team-caption" className={caption}>
-        One shared prototype, used daily.
+        One collaborative prototype, always up to date.
       </figcaption>
     </figure>
   );
@@ -145,41 +139,104 @@ export function ReferenceDiagram() {
   );
 }
 
-export function AgentWorkflowDiagram() {
-  const stages = [
-    { stage: "Prepare", Drawing: PlanSketch },
-    { stage: "Build", Drawing: CodePageSketch },
-    { stage: "Review", Drawing: ReviewSketch },
-    { stage: "Improve", Drawing: NotebookWriteSketch },
+const chip = "rounded-quiet-md bg-quiet-canvas px-3 py-2 text-quiet-body-sm text-quiet-ink";
+
+export function TeamRosterDiagram() {
+  const groups = [
+    { name: "Prepare", note: "in parallel", roles: ["Component Scout", "Image Manager", "Brand Guardian"] },
+    { name: "Build", note: "from the assembled spec", roles: ["Engineer"] },
+    { name: "Review", note: "report only", roles: ["Designer", "Brand Guardian", "Component Scout", "Reviewer"] },
   ] as const;
 
   return (
-    <Reveal as="figure" aria-labelledby="workflow-caption" className={plate}>
-      <div className="mx-auto max-w-2xl text-center">
+    <Reveal as="figure" aria-labelledby="roster-caption" className={plate}>
+      <div className="mx-auto max-w-3xl text-center">
         <PersonSketch className="mx-auto h-14 w-12" />
-        <Label>Human direction and approval</Label>
+        <Label>People: direction and approval</Label>
         <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
-        <ol role="list" className="grid grid-cols-4">
-          {stages.map(({ stage, Drawing }, index) => (
-            <li key={stage} className="min-w-0 px-0.5">
-              <div className="relative">
-                <Drawing className="mx-auto w-[80%]" />
-                {index < 3 && (
-                  <ArrowSketch kind="across" className="absolute -end-[19%] top-1/2 w-[38%] -translate-y-1/2" />
-                )}
-                {index === 2 && (
-                  <GateSketch className="absolute -end-[10%] top-1/2 w-[20%] -translate-y-1/2" />
-                )}
-              </div>
-              <Label small>{stage}</Label>
+        <p className="mx-auto w-fit rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas px-6 py-3 text-quiet-body font-semibold">
+          Dexter, the orchestrator
+        </p>
+        <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
+        <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3">
+          {groups.map((group) => (
+            <li key={group.name} className="min-w-0">
+              <p className="text-quiet-body">
+                <strong className="font-semibold">{group.name}</strong>
+              </p>
+              <p className="mb-2 text-quiet-body-sm text-quiet-ink">{group.note}</p>
+              <ul role="list" className="flex flex-col gap-1.5">
+                {group.roles.map((role) => (
+                  <li key={role} className={chip}>{role}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
-        <WorkflowLoopSketch className="mx-auto mt-1 w-full" />
-        <p className="mt-3 text-quiet-body-sm text-quiet-ink">Return to Build after review.</p>
+        <p className="mt-6 text-quiet-body-sm text-quiet-ink">
+          Blocking findings return to Build until the work passes.
+        </p>
       </div>
-      <figcaption id="workflow-caption" className={caption}>
-        People approve; agents coordinate.
+      <figcaption id="roster-caption" className={caption}>
+        One orchestrator, six specialists.
+      </figcaption>
+    </Reveal>
+  );
+}
+
+export function EnforcementDiagram() {
+  const rows = [
+    { found: "A hand-set color", fix: "A semantic color token", by: "Brand Guardian" },
+    { found: "A literal font size", fix: "A text style", by: "Brand Guardian" },
+    { found: "Arbitrary spacing", fix: "A step on the 4px grid", by: "Brand Guardian" },
+    { found: "A component built by hand", fix: "The published component", by: "Component Scout" },
+  ] as const;
+
+  return (
+    <Reveal as="figure" aria-labelledby="enforce-caption" className={plate}>
+      <ul role="list" className="mx-auto flex max-w-3xl flex-col gap-3">
+        {rows.map((row) => (
+          <li key={row.found} className="grid items-center gap-2 text-center quiet-md:grid-cols-[1fr_auto_1fr_auto] quiet-md:gap-4 quiet-md:text-start">
+            <p className={`${wire} text-quiet-body`}>{row.found}</p>
+            <ArrowSketch kind="across" className="mx-auto hidden h-6 w-10 quiet-md:block" />
+            <ArrowSketch kind="down" className="mx-auto h-6 w-5 quiet-md:hidden" />
+            <p className="rounded-quiet-md bg-quiet-canvas px-3 py-1.5 text-quiet-body text-quiet-ink">{row.fix}</p>
+            <p className="text-quiet-body-sm text-quiet-ink">{row.by}</p>
+          </li>
+        ))}
+      </ul>
+      <figcaption id="enforce-caption" className={caption}>
+        What the agents flag, and what they require instead.
+      </figcaption>
+    </Reveal>
+  );
+}
+
+export function ComponentDocDiagram() {
+  const sections = [
+    "Overview",
+    "Props and variants",
+    "Named layers: slots, exports, text",
+    "Variant states, each linked to the design",
+    "Usage guidance: do and don’t",
+  ] as const;
+
+  return (
+    <Reveal as="figure" aria-labelledby="doc-caption" className={plate}>
+      <div className="mx-auto max-w-md rounded-quiet-md border-2 border-dashed border-quiet-ink bg-quiet-canvas p-4 text-start">
+        <p className="text-quiet-body">
+          <strong className="font-semibold">component-name.md</strong>
+        </p>
+        <ul role="list" className="mt-3 flex flex-col gap-2">
+          {sections.map((section) => (
+            <li key={section} className="border-t border-quiet-ink pt-2 text-quiet-body-sm text-quiet-ink">
+              {section}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption id="doc-caption" className={caption}>
+        One markdown file per component.
       </figcaption>
     </Reveal>
   );
