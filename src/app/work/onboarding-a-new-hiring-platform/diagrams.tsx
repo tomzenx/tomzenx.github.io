@@ -23,7 +23,7 @@ export function ScatteredToOneDiagram() {
               </li>
             ))}
           </ul>
-          <Label>Information scattered across tools</Label>
+          <Label>Scattered sources</Label>
         </div>
         <div>
           <ArrowSketch kind="across" className="mx-auto hidden h-10 w-20 quiet-md:block" />
@@ -52,7 +52,7 @@ export function ScatteredToOneDiagram() {
         </div>
       </div>
       <figcaption id="scattered-caption" className={caption}>
-        Information scattered across sources, gathered into one role-based destination.
+        Scattered information, gathered into one role-based destination.
       </figcaption>
     </Reveal>
   );
@@ -124,7 +124,7 @@ function Card({ missing }: { missing?: boolean }) {
       <span className={`block ${bar} w-2/3`} />
       <span className={`mt-1.5 block ${bar} w-full opacity-40`} />
       {missing ? (
-        <span className="mt-1.5 block h-3 rounded-quiet-md border-2 border-dashed border-quiet-link" />
+        <span className="mt-1.5 block h-3 rounded-quiet-md border-2 border-dashed border-quiet-ink" />
       ) : (
         <span className={`mt-1.5 block ${bar} w-1/2 opacity-40`} />
       )}
@@ -159,8 +159,8 @@ export function IncompleteStatesDiagram() {
         ))}
       </ul>
       <figcaption id="states-caption" className={caption}>
-        One template, designed to look intentional with two items, ten, or a missing field. Each
-        component came with content guidelines and character counts.
+        One template, designed to look intentional with two items, ten, or a missing field. Dashed
+        marks the missing field. Each component came with content guidelines and character counts.
       </figcaption>
     </Reveal>
   );
