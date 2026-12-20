@@ -12,6 +12,7 @@ import { DetailList, type DetailItem } from "@/components/case-study/detail-list
 import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { NumberHook } from "@/components/case-study/number-hook";
 import { PinnedFigure } from "@/components/case-study/pinned-figure";
+import { IncompleteStatesDiagram, ParallelTracksDiagram, ScatteredToOneDiagram } from "./diagrams";
 
 const SLUG = "onboarding-a-new-hiring-platform";
 const TITLE = "Onboarding a new hiring platform";
@@ -284,6 +285,7 @@ export default function HiringPlatformCaseStudy() {
                 </li>
               </ul>
             </Prose>
+            <ScatteredToOneDiagram />
           </section>
 
           <Insight>A confused recruiter means a delayed hire.</Insight>
@@ -307,6 +309,7 @@ export default function HiringPlatformCaseStudy() {
               intro="None of these were surprises — they were the environment. Good design meant accounting for them from day one rather than working around them later."
             />
             <PointList items={constraints} className="mt-12" />
+            <ParallelTracksDiagram />
           </section>
 
           <section id="solution" aria-labelledby="solution-heading" className={chapter}>
@@ -346,6 +349,7 @@ export default function HiringPlatformCaseStudy() {
               intro="Every project hits moments where the right move isn’t obvious. These were ours — and why we made the calls we did."
             />
             <DetailList items={decisions} className="mt-12" />
+            <IncompleteStatesDiagram />
           </section>
 
           {/* M3 (DD § 3.24): own block between Key decisions and Highlight. No heading, not a <section>. */}

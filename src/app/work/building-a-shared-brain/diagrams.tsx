@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import {
   ArrowSketch,
   BatchesSketch,
@@ -10,22 +9,7 @@ import {
   PersonSketch,
 } from "./sketches";
 import { Reveal } from "@/components/ui/reveal";
-
-// Small diagram text uses ink (not ink-secondary): 7:1+ on the canvas-alt plate.
-const caption = "mx-auto mt-4 max-w-quiet-prose text-center text-quiet-body-sm text-quiet-ink";
-const plate = "mx-auto my-12 max-w-quiet-wide rounded-quiet-lg bg-quiet-canvas-alt p-4 quiet-md:p-12";
-
-/** Step label inside a diagram: always <p><strong>, never a heading. */
-function Label({ children, small }: { children: ReactNode; small?: boolean }) {
-  return (
-    <p className={`mt-3 ${small ? "text-quiet-body-sm quiet-md:text-quiet-body" : "text-quiet-body"}`}>
-      <strong className="font-semibold">{children}</strong>
-    </p>
-  );
-}
-
-/** Wireframe block: dashed ink outline, existing words only. */
-const wire = "rounded-quiet-md border-2 border-dashed border-quiet-ink px-2 py-1.5 text-quiet-body-sm text-quiet-ink";
+import { Label, caption, plate, wire } from "@/components/case-study/sketch-kit";
 
 export function TeamDiagram() {
   const layers = ["onboarding", "documentation", "development", "architecture"] as const;

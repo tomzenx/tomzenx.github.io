@@ -1,56 +1,7 @@
-import type { ReactNode } from "react";
+import { Sketch, Line, box, ln } from "@/components/case-study/sketch-kit";
 
-// Original editorial linework, local to this article. Labels live in HTML.
-// Ink is the default stroke; the Quiet link blue marks the one thing that is
-// correct or missing in a drawing. Every drawing is decorative (aria-hidden).
-
-function Sketch({
-  viewBox,
-  className,
-  testId,
-  children,
-}: {
-  viewBox: string;
-  className?: string;
-  testId?: string;
-  children: ReactNode;
-}) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox={viewBox}
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-      data-testid={testId}
-    >
-      {children}
-    </svg>
-  );
-}
-
-function Line({ d, blue, dash, fill }: { d: string; blue?: boolean; dash?: boolean; fill?: boolean }) {
-  return (
-    <path
-      d={d}
-      className={fill ? "fill-quiet-canvas-alt" : undefined}
-      style={blue ? { stroke: "var(--color-quiet-link)" } : undefined}
-      strokeDasharray={dash ? "6 5" : undefined}
-      vectorEffect="non-scaling-stroke"
-    />
-  );
-}
-
-// Slightly wobbled rectangle and line, so the linework stays hand-drawn.
-const box = (x: number, y: number, w: number, h: number) =>
-  `M${x} ${y + 1} Q${x + w / 2} ${y - 2} ${x + w} ${y} L${x + w + 1} ${y + h / 2} L${x + w} ${y + h} Q${x + w / 2} ${y + h + 2} ${x} ${y + h - 1} L${x - 1} ${y + h / 2} Z`;
-const ln = (x1: number, y1: number, x2: number, y2: number) =>
-  `M${x1} ${y1} Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - 1.5} ${x2} ${y2}`;
+// Original editorial linework, local to this article.
+export { ArrowSketch, PersonSketch } from "@/components/case-study/sketch-kit";
 
 /** The four other designers: four distinct head-and-shoulders silhouettes. */
 export function HeadsSketch({ className }: { className?: string }) {
@@ -60,15 +11,6 @@ export function HeadsSketch({ className }: { className?: string }) {
       <Line d="M77 83 Q77 65 96 61 L97 54 Q86 47 87 34 C83 19 101 12 112 20 Q126 27 119 43 Q118 51 109 55 L110 62 Q129 65 130 85" />
       <Line d="M144 86 Q145 67 162 64 L164 55 Q154 49 154 36 Q151 19 168 20 C187 18 189 42 178 53 L176 63 Q195 66 197 84" />
       <Line d="M208 85 Q209 68 226 64 L228 56 C215 49 214 27 227 24 Q246 15 251 33 Q254 48 240 56 L239 65 Q254 68 257 86" />
-    </Sketch>
-  );
-}
-
-/** One person, for the human approval role in the workflow. */
-export function PersonSketch({ className }: { className?: string }) {
-  return (
-    <Sketch viewBox="6 14 66 80" className={className}>
-      <Line d="M12 85 Q15 66 34 63 L35 55 C22 47 24 25 36 22 C53 16 61 29 55 44 Q53 51 46 55 L47 63 Q62 65 67 83" />
     </Sketch>
   );
 }
@@ -218,32 +160,6 @@ export function GateSketch({ className }: { className?: string }) {
     <Sketch viewBox="0 0 40 60" className={className}>
       <Line d="M7 58 L7 6 M33 58 L33 6" />
       <Line d="M11 32 L19 42 L30 22" blue />
-    </Sketch>
-  );
-}
-
-export function ArrowSketch({
-  kind = "down",
-  className,
-}: {
-  kind?: "down" | "across" | "both-horizontal" | "both-vertical";
-  className?: string;
-}) {
-  const geometry = {
-    down: { box: "0 0 40 60", d: "M19 4 Q12 24 22 51 M12 42 L22 53 L29 40" },
-    across: { box: "0 0 120 50", d: "M5 31 Q54 8 111 25 M99 15 L113 25 L99 33" },
-    "both-horizontal": {
-      box: "0 0 120 50",
-      d: "M12 17 Q59 5 108 17 M96 9 L109 17 L96 25 M108 34 Q59 46 12 34 M24 26 L11 34 L24 42",
-    },
-    "both-vertical": {
-      box: "0 0 40 60",
-      d: "M12 48 Q4 30 12 12 M4 25 L12 11 L20 25 M28 12 Q36 30 28 48 M20 35 L28 49 L36 35",
-    },
-  }[kind];
-  return (
-    <Sketch viewBox={geometry.box} className={className}>
-      <Line d={geometry.d} />
     </Sketch>
   );
 }
