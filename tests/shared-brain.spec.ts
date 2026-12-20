@@ -52,7 +52,7 @@ test("incident and response describe the metadata failure and reference-based de
   const article = page.locator("article");
   for (const fact of [
     "Figma’s frame exceeded its context limit",
-    "Sparse metadata omitted design, copy, and assets",
+    "Sparse metadata, the bare layer outline, omitted design, copy, and assets",
     "Treating it as reference",
     "invented a hero, statistic card, and content cards",
     "an implementation error, not a styling mismatch",

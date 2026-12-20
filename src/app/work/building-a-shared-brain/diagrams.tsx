@@ -37,11 +37,11 @@ export function TeamDiagram() {
           <HeadsSketch className="mx-auto w-48 max-w-full quiet-md:w-56" />
           <Label>Four other designers</Label>
         </div>
-        <div className="mx-auto hidden text-center quiet-md:block">
-          <ArrowSketch kind="both-horizontal" className="mx-auto h-12 w-28" />
+        <div className="mx-auto text-center">
+          <ArrowSketch kind="both-horizontal" className="mx-auto hidden h-12 w-28 quiet-md:block" />
+          <ArrowSketch kind="both-vertical" className="mx-auto h-10 w-7 quiet-md:hidden" />
           <p className="text-quiet-body-sm text-quiet-ink">build together</p>
         </div>
-        <ArrowSketch kind="both-vertical" className="mx-auto h-10 w-7 quiet-md:hidden" />
         <div>
           <ul role="list" className="mx-auto flex w-56 max-w-full flex-col gap-1.5 text-start">
             {layers.map((layer) => (
@@ -69,8 +69,8 @@ export function IncidentDiagram() {
       <ol role="list" className="grid items-end gap-8 quiet-md:grid-cols-[1fr_1fr_1.5fr] quiet-md:gap-10">
         <li className="relative min-w-0 text-center">
           <div className="relative">
-            <OversizedFrameSketch className="mx-auto w-28 max-w-full quiet-md:w-40" />
-            <ArrowSketch kind="across" className="absolute -end-10 top-1/2 hidden w-12 -translate-y-1/2 quiet-md:block" />
+            <OversizedFrameSketch className="mx-auto w-36 max-w-full" />
+            <ArrowSketch kind="across" className="absolute -end-9 top-1/2 hidden w-10 -translate-y-1/2 quiet-md:block" />
           </div>
           <Label>Oversized Figma frame</Label>
           <p className="sr-only">leads to</p>
@@ -78,8 +78,8 @@ export function IncidentDiagram() {
         </li>
         <li className="relative min-w-0 text-center">
           <div className="relative">
-            <MetadataTreeSketch className="mx-auto w-28 max-w-full quiet-md:w-40" />
-            <ArrowSketch kind="across" className="absolute -end-10 top-1/2 hidden w-12 -translate-y-1/2 quiet-md:block" />
+            <MetadataTreeSketch className="mx-auto w-36 max-w-full" />
+            <ArrowSketch kind="across" className="absolute -end-9 top-1/2 hidden w-10 -translate-y-1/2 quiet-md:block" />
           </div>
           <Label>Sparse metadata</Label>
           <p className="sr-only">leads to</p>
@@ -172,11 +172,11 @@ export function TeamRosterDiagram() {
           <p className="mt-1 text-quiet-body-sm text-quiet-ink">Plans with you, asks questions, grades the criteria</p>
         </div>
         <ArrowSketch kind="down" className="mx-auto my-2 h-8 w-6" />
-        <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3 quiet-md:gap-10">
+        <ol role="list" className="grid gap-4 text-start quiet-md:grid-cols-3 quiet-md:gap-0">
           {groups.map((group, index) => (
-            <li key={group.name} className="relative min-w-0">
+            <li key={group.name} className="relative min-w-0 quiet-md:px-6">
               {index < groups.length - 1 && (
-                <ArrowSketch kind="across" className="absolute -end-8 top-3 hidden h-5 w-6 quiet-md:block" />
+                <ArrowSketch kind="across" className="absolute -end-3 top-3 hidden h-5 w-6 quiet-md:block" />
               )}
               <p id={`roster-${group.id}`} className="text-quiet-body">
                 <strong className="font-semibold">{group.name}</strong>
@@ -193,8 +193,13 @@ export function TeamRosterDiagram() {
             </li>
           ))}
         </ol>
-        <div className="mt-6 flex items-center justify-center gap-3 text-quiet-body-sm text-quiet-ink">
-          <ArrowSketch kind="across" className="h-5 w-10 rotate-180" />
+        <div aria-hidden="true" className="mt-3 hidden quiet-md:grid quiet-md:grid-cols-3">
+          <div className="relative col-span-2 col-start-2 mx-[25%] h-8 rounded-b-quiet-md border-x-2 border-b-2 border-quiet-ink">
+            <ArrowSketch kind="down" className="absolute -start-[7px] -top-5 h-6 w-4 -translate-x-px rotate-180" />
+          </div>
+        </div>
+        <div className="mt-6 flex items-center justify-center gap-3 text-quiet-body-sm text-quiet-ink quiet-md:mt-2">
+          <ArrowSketch kind="across" className="h-5 w-10 rotate-180 quiet-md:hidden" />
           <p>Blocking findings return to Build until the work passes.</p>
         </div>
       </div>
@@ -244,24 +249,38 @@ export function ComponentDocDiagram() {
 
   return (
     <Reveal as="figure" aria-labelledby="doc-caption" className={plate}>
-      <div className="mx-auto max-w-md rounded-quiet-md border-2 border-dashed border-quiet-ink bg-quiet-canvas p-4 text-start">
-        <p className="text-quiet-body">
-          <strong className="font-semibold">component-name.md</strong>
-        </p>
-        <ul role="list" className="mt-3 flex flex-col gap-2">
-          {sections.map((section) => (
-            <li key={section} className="border-t border-quiet-ink pt-2 text-quiet-body-sm text-quiet-ink">
-              {section}
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto grid max-w-3xl items-center gap-4 quiet-md:grid-cols-[1.4fr_auto_1fr] quiet-md:gap-8">
+        <div className="rounded-quiet-md border-2 border-dashed border-quiet-ink bg-quiet-canvas p-4 text-start">
+          <p className="text-quiet-body">
+            <strong className="font-semibold">component-name.md</strong>
+          </p>
+          <ul role="list" className="mt-3 flex flex-col gap-2">
+            {sections.map((section) => (
+              <li key={section} className="border-t border-quiet-ink pt-2 text-quiet-body-sm text-quiet-ink">
+                {section}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="text-center">
+          <ArrowSketch kind="across" className="mx-auto hidden h-10 w-20 quiet-md:block" />
+          <ArrowSketch kind="down" className="mx-auto h-8 w-6 quiet-md:hidden" />
+          <p className="text-quiet-body-sm text-quiet-ink">Engineer reads it</p>
+        </div>
+        <div className="rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas p-4 text-start">
+          <p className="text-quiet-body">
+            <strong className="font-semibold">Published component</strong>
+          </p>
+          <div className="mt-3 flex flex-col gap-2" aria-hidden="true">
+            <p className={wire}>slot</p>
+            <p className={wire}>text</p>
+            <p className={wire}>export</p>
+          </div>
+          <p className="mt-2 text-quiet-body-sm text-quiet-ink">Named layers match the file.</p>
+        </div>
       </div>
-      <ArrowSketch kind="down" className="mx-auto mt-3 h-8 w-6" />
-      <p className="mt-2 text-center text-quiet-body">
-        <strong className="font-semibold">The Engineer reads it, then uses the published component.</strong>
-      </p>
       <figcaption id="doc-caption" className={caption}>
-        One markdown file per component.
+        One markdown file per component. The Engineer reads it, then uses the published component.
       </figcaption>
     </Reveal>
   );

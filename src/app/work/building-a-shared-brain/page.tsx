@@ -97,7 +97,7 @@ export default function SharedBrainPage() {
           <section aria-labelledby="the-failure" className="px-quiet-gutter pt-quiet-section">
             <h2 id="the-failure" className={heading}>When metadata replaced design</h2>
             <Prose className="mt-12">
-              <p>Figma’s frame exceeded its context limit. Sparse metadata omitted design, copy, and assets. Treating it as reference, the build invented a hero, statistic card, and content cards, an implementation error, not a styling mismatch.</p>
+              <p>Figma’s frame exceeded its context limit, the most the agent can read at once. Sparse metadata, the bare layer outline, omitted design, copy, and assets. Treating it as reference, the build invented a hero, statistic card, and content cards, an implementation error, not a styling mismatch.</p>
             </Prose>
             <IncidentDiagram />
           </section>
