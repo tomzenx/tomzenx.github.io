@@ -1,57 +1,41 @@
 import { Reveal } from "@/components/ui/reveal";
-import {
-  ArrowSketch,
-  Label,
-  caption,
-  plate,
-  wire,
-} from "@/components/case-study/sketch-kit";
+import { ArrowSketch, Label, caption, plate } from "@/components/case-study/sketch-kit";
 
 // Process figures for the hiring study. Words come from the page copy; the
-// only new text is labels and captions. Drawings are decorative.
+// only new text is labels and captions. Drawings are decorative. Dashed means
+// "incomplete or missing" and nothing else.
 
 export function ScatteredToOneDiagram() {
-  const sources = [
-    "SharePoint sites",
-    "Email threads",
-    "Tribal knowledge",
-  ] as const;
+  const sources = ["SharePoint sites", "Email threads", "Undocumented tribal knowledge"] as const;
   const roles = ["Recruiters", "Hiring managers", "Interviewers"] as const;
 
   return (
     <Reveal as="figure" aria-labelledby="scattered-caption" className={plate}>
       <div className="mx-auto grid max-w-3xl items-center gap-4 text-center quiet-md:grid-cols-[1fr_auto_1fr] quiet-md:gap-8">
         <div>
-          <ul
-            role="list"
-            className="mx-auto flex max-w-64 flex-col gap-2 text-start"
-          >
+          <ul role="list" className="mx-auto flex max-w-64 flex-col gap-2 text-start">
             {sources.map((source) => (
               <li
                 key={source}
-                className={`${wire} bg-quiet-canvas text-quiet-body`}
+                className="rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas px-2 py-1.5 text-quiet-body"
               >
                 {source}
               </li>
             ))}
           </ul>
-          <Label>Scattered</Label>
+          <Label>Information scattered across tools</Label>
         </div>
         <div>
-          <ArrowSketch
-            kind="across"
-            className="mx-auto hidden h-10 w-20 quiet-md:block"
-          />
-          <ArrowSketch
-            kind="down"
-            className="mx-auto h-8 w-6 quiet-md:hidden"
-          />
-          <p className="sr-only">gathered into</p>
+          <ArrowSketch kind="across" className="mx-auto hidden h-10 w-20 quiet-md:block" />
+          <ArrowSketch kind="down" className="mx-auto h-8 w-6 quiet-md:hidden" />
+          <p className="mx-auto mt-1 max-w-32 text-quiet-body-sm text-quiet-ink">
+            <span className="sr-only">gathered into one hub: </span>Designed for roles, not systems
+          </p>
         </div>
         <div>
           <div className="mx-auto max-w-64 rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas p-3 text-start">
             <p className="text-quiet-body">
-              <strong className="font-semibold">Role-based destination</strong>
+              <strong className="font-semibold">Role-based hub</strong>
             </p>
             <ul role="list" className="mt-2 flex flex-col gap-1.5">
               {roles.map((role) => (
@@ -64,12 +48,11 @@ export function ScatteredToOneDiagram() {
               ))}
             </ul>
           </div>
-          <Label>One source of truth</Label>
+          <Label>One destination</Label>
         </div>
       </div>
       <figcaption id="scattered-caption" className={caption}>
-        Information scattered across sources, gathered into one role-based
-        destination.
+        Information scattered across sources, gathered into one role-based destination.
       </figcaption>
     </Reveal>
   );
@@ -77,59 +60,56 @@ export function ScatteredToOneDiagram() {
 
 export function ParallelTracksDiagram() {
   const tracks = [
-    { name: "Design", note: "ran from kickoff to launch", tail: false },
-    { name: "Content", note: "was still arriving at launch", tail: true },
-    { name: "Development", note: "ran from kickoff to launch", tail: false },
+    { name: "Design", note: "ran alongside the other two", dashed: false },
+    { name: "Content", note: "was still being written", dashed: true },
+    {
+      name: "Development",
+      note: "ran alongside the other two, on a platform that changed mid-project",
+      dashed: false,
+    },
   ] as const;
 
   return (
     <Reveal as="figure" aria-labelledby="tracks-caption" className={plate}>
       <div className="mx-auto max-w-3xl">
-        <div className="relative">
-          <div
-            aria-hidden="true"
-            className="relative mb-2 flex justify-between text-quiet-body-sm font-semibold text-quiet-ink"
-          >
-            <span>Kickoff</span>
-            <span className="absolute start-1/2 -translate-x-1/2 text-center">
-              Platform migration
-            </span>
-            <span>Launch</span>
-          </div>
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 start-1/2 top-7 border-s-2 border-dashed border-quiet-ink"
-          />
-          <ul role="list" className="flex flex-col gap-3">
-            {tracks.map((track) => (
-              <li key={track.name} className="min-w-0">
+        <div
+          aria-hidden="true"
+          className="mb-2 flex justify-between gap-4 text-quiet-body-sm font-semibold text-quiet-ink"
+        >
+          <span>Kickoff</span>
+          <span>Planned launch</span>
+        </div>
+        <ul role="list" className="flex flex-col gap-3">
+          {tracks.map((track) => (
+            <li key={track.name} className="min-w-0">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <p className="text-quiet-body">
                   <strong className="font-semibold">{track.name}</strong>
                   <span className="sr-only"> {track.note}</span>
                 </p>
-                <div aria-hidden="true" className="mt-1 flex h-8">
-                  <span
-                    className={`h-full rounded-s-quiet-md border-2 border-quiet-ink bg-quiet-canvas ${track.tail ? "w-[70%]" : "w-full rounded-e-quiet-md"}`}
-                  />
-                  {track.tail && (
-                    <span className="h-full flex-1 rounded-e-quiet-md border-2 border-s-0 border-dashed border-quiet-ink" />
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-          <p className="sr-only">
-            The platform changed from Adobe Experience Manager to ServiceNow
-            mid-project.
-          </p>
-        </div>
+                {track.name === "Development" && (
+                  <p
+                    aria-hidden="true"
+                    className="rounded-quiet-md bg-quiet-canvas px-2 py-0.5 text-quiet-body-sm text-quiet-ink"
+                  >
+                    Platform migration, mid&#8209;project
+                  </p>
+                )}
+              </div>
+              <span
+                aria-hidden="true"
+                className={`mt-1 block h-8 rounded-quiet-md border-2 border-quiet-ink ${track.dashed ? "border-dashed" : "bg-quiet-canvas"}`}
+              />
+            </li>
+          ))}
+        </ul>
         <p className="mt-4 text-end text-quiet-body-sm text-quiet-ink">
-          Dashed: content still arriving at launch
+          Dashed: still being written during design
         </p>
       </div>
       <figcaption id="tracks-caption" className={caption}>
-        Design, content, and development moved simultaneously, with the platform
-        changing mid-project.
+        Design, content, and development moved simultaneously while the platform changed
+        mid&#8209;project.
       </figcaption>
     </Reveal>
   );
@@ -161,16 +141,13 @@ export function IncompleteStatesDiagram() {
 
   return (
     <Reveal as="figure" aria-labelledby="states-caption" className={plate}>
-      <ul
-        role="list"
-        className="mx-auto grid max-w-3xl gap-8 text-center quiet-md:grid-cols-3 quiet-md:gap-6"
-      >
+      <ul role="list" className="mx-auto grid max-w-3xl gap-8 text-center quiet-md:grid-cols-3 quiet-md:gap-6">
         {states.map((state) => (
           <li key={state.id} className="flex min-w-0 flex-col">
             <div className="flex flex-1 items-center">
               <div
                 aria-hidden="true"
-                className={`mx-auto grid w-full max-w-56 gap-1.5 rounded-quiet-md border-2 border-dashed border-quiet-ink p-2 ${state.count === 10 ? "grid-cols-5" : state.count === 2 ? "grid-cols-2" : "grid-cols-1"}`}
+                className={`mx-auto grid w-full max-w-56 gap-1.5 rounded-quiet-md border border-quiet-ink p-2 ${state.count === 10 ? "grid-cols-5" : state.count === 2 ? "grid-cols-2" : "grid-cols-1"}`}
               >
                 {Array.from({ length: state.count }, (_, i) => (
                   <Card key={i} missing={state.missing} />
@@ -181,12 +158,9 @@ export function IncompleteStatesDiagram() {
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-center text-quiet-body font-semibold">
-        Content guidelines and character counts for every component.
-      </p>
       <figcaption id="states-caption" className={caption}>
-        One template, designed to look intentional with two items, ten, or a
-        missing field.
+        One template, designed to look intentional with two items, ten, or a missing field. Each
+        component came with content guidelines and character counts.
       </figcaption>
     </Reveal>
   );
