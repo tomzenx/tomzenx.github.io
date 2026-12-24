@@ -5,26 +5,28 @@ import { PageHero } from "@/components/ui/page-hero";
 import type { MetaItem } from "@/components/ui/meta-block";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Prose } from "@/components/ui/prose";
-import { BeforeAfter } from "@/components/ui/before-after";
 import { Insight } from "@/components/case-study/insight";
 import { PointList, type PointItem } from "@/components/case-study/point-list";
 import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
 import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { NumberHook } from "@/components/case-study/number-hook";
-import { PinnedFigure } from "@/components/case-study/pinned-figure";
-import { IncompleteStatesDiagram, ParallelTracksDiagram, ScatteredToOneDiagram } from "./diagrams";
+import {
+  HubDetailDiagram,
+  HubHeroDiagram,
+  IncompleteStatesDiagram,
+  MirroredBackupDiagram,
+  ParallelTracksDiagram,
+  ScatteredToOneDiagram,
+} from "./diagrams";
 
 const SLUG = "onboarding-a-new-hiring-platform";
 const TITLE = "Onboarding a new hiring platform";
 const LEDE = "When a global hiring platform changed overnight, clarity became the product.";
 const OG_DESCRIPTION =
   "Led the onboarding experience for Cisco’s global ATS migration. When the main site wasn’t ready on launch day, a SharePoint backup was live by morning.";
-// A1 swap (project-spec § 13): when ui-preview-3840.webp lands, change HERO_IMAGE only.
-// OG/Twitter stay on the 1920 file (width/height below).
-const HERO_IMAGE = "/assets/cs-hiring-overview/ui-preview.webp";
-const OG_IMAGE = "/assets/cs-hiring-overview/ui-preview.webp";
+const OG_IMAGE = "/assets/cs-hiring-overview/hub-sketch.webp";
 const HERO_ALT =
-  "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.";
+  "A wireframe of the onboarding hub: a content area above one card each for recruiters, hiring managers, and interviewers.";
 
 export const metadata: Metadata = {
   title: `${TITLE} — Tommy Truong`,
@@ -222,11 +224,6 @@ const reflection: PointItem[] = [
   },
 ];
 
-// M4 (DD § 3.25): the pan reuses the BeforeAfter "after" capture. No new asset.
-const PAN_SRC = "/assets/cs-hiring-overview/servicenow-screen-capture.webp";
-const PAN_ALT =
-  "Cisco’s Hiring Support Hub on ServiceNow: an intro video at the top, then guidance cards for every role.";
-
 const chapter = "px-quiet-gutter pt-quiet-section";
 
 export default function HiringPlatformCaseStudy() {
@@ -244,13 +241,10 @@ export default function HiringPlatformCaseStudy() {
             title={TITLE}
             lede={LEDE}
             meta={meta}
-            image={{
-              src: HERO_IMAGE,
-              alt: HERO_ALT,
-              caption:
-                "The onboarding hub gave each role, from hiring leaders to interviewers, its own entry point.",
-            }}
           />
+          <div className="px-quiet-gutter">
+            <HubHeroDiagram />
+          </div>
 
           <section id="overview" aria-labelledby="overview-heading" className={chapter}>
             <SectionHeading id="overview-heading" title="Overview" />
@@ -320,16 +314,7 @@ export default function HiringPlatformCaseStudy() {
               intro="A role-based onboarding hub with curated training, workflows, and resources — designed so each user only ever saw what they needed. No noise. No guesswork."
             />
             <PointList items={solution} className="mt-12" />
-            {/* M4: the hub, hero → role cards. Last child of §solution; pins only at ≥1069×700 (component). */}
-            <PinnedFigure
-              src={PAN_SRC}
-              width={2398}
-              height={1926}
-              effect={{ type: "pan" }}
-              plate
-              alt={PAN_ALT}
-              className="mb-0"
-            />
+            <HubDetailDiagram />
           </section>
 
           <section id="platform" aria-labelledby="platform-heading" className={chapter}>
@@ -386,15 +371,7 @@ export default function HiringPlatformCaseStudy() {
                 structure, same content, fully functional.
               </p>
             </Prose>
-            {/* BeforeAfter is its own Reveal figure: no outer Reveal (DD § 3.19). No caption (CH-9). */}
-            <BeforeAfter
-              beforeSrc="/assets/cs-hiring-overview/sharepoint-screen-capture.webp"
-              afterSrc={PAN_SRC}
-              beforeLabel="SharePoint backup"
-              afterLabel="ServiceNow"
-              alt="Platform comparison"
-              className="mb-0"
-            />
+            <MirroredBackupDiagram />
           </section>
 
           <section id="impact" aria-labelledby="impact-heading" className={chapter}>

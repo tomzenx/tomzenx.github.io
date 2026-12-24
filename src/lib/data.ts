@@ -40,8 +40,8 @@ export const projects: Project[] = [
     summary:
       "Onboarding for a global hiring-platform migration, with an overnight backup when the main site wasn’t ready.",
     meta: "Lead Product Designer · 2025",
-    image: "/assets/cs-hiring-overview/ui-preview.webp",
-    alt: "Cisco hiring onboarding hub: a video intro and guidance cards for hiring leaders, interviewers, and other roles.",
+    image: "/assets/cs-hiring-overview/hub-sketch.webp",
+    alt: "A wireframe of the onboarding hub: a content area above one card each for recruiters, hiring managers, and interviewers.",
     href: "/work/onboarding-a-new-hiring-platform",
     study: "hiring",
     num: "01",

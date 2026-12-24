@@ -1,5 +1,11 @@
+import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
-import { ArrowSketch, Label, caption, plate } from "@/components/case-study/sketch-kit";
+import {
+  ArrowSketch,
+  Label,
+  caption,
+  plate,
+} from "@/components/case-study/sketch-kit";
 
 // Process figures for the hiring study. Words come from the page copy; the
 // only new text is labels and captions. Drawings are decorative. Dashed means
@@ -141,7 +147,10 @@ export function IncompleteStatesDiagram() {
 
   return (
     <Reveal as="figure" aria-labelledby="states-caption" className={plate}>
-      <ul role="list" className="mx-auto grid max-w-3xl gap-8 text-center quiet-md:grid-cols-3 quiet-md:gap-6">
+      <ul
+        role="list"
+        className="mx-auto grid max-w-3xl gap-8 text-center quiet-md:grid-cols-3 quiet-md:gap-6"
+      >
         {states.map((state) => (
           <li key={state.id} className="flex min-w-0 flex-col">
             <div className="flex flex-1 items-center">
@@ -161,6 +170,154 @@ export function IncompleteStatesDiagram() {
       <figcaption id="states-caption" className={caption}>
         One template, designed to look intentional with two items, ten, or a missing field. Dashed
         marks the missing field. Each component came with content guidelines and character counts.
+      </figcaption>
+    </Reveal>
+  );
+}
+
+// ── Mockup illustrations (replace the live screenshots) ─────────────────────
+// Wireframes of the hub, drawn as blocks and placeholder lines. The only words
+// are the role names and section names from the page copy.
+
+const roleCards = ["Recruiters", "Hiring managers", "Interviewers"] as const;
+
+function Bars({ widths }: { widths: string[] }) {
+  return (
+    <span className="mt-2 block space-y-1.5">
+      {widths.map((w, i) => (
+        <span key={i} className={`block h-1.5 rounded-full bg-quiet-ink/20 ${w}`} />
+      ))}
+    </span>
+  );
+}
+
+function Window({ children, label }: { children: ReactNode; label?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="overflow-hidden rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas text-start"
+    >
+      <div className="flex items-center gap-1.5 border-b-2 border-quiet-ink px-3 py-2">
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="size-2 rounded-full border-[1.5px] border-quiet-ink" />
+        ))}
+        {label && <span className="ms-3 text-quiet-body-sm text-quiet-ink">{label}</span>}
+      </div>
+      <div className="p-3 quiet-md:p-5">{children}</div>
+    </div>
+  );
+}
+
+function VideoBlock() {
+  return <div className="aspect-[16/6] rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas-alt" />;
+}
+
+function RoleCards({ opened }: { opened?: boolean }) {
+  return (
+    <ul role="list" className="grid gap-2 quiet-md:grid-cols-3 quiet-md:gap-3">
+      {roleCards.map((role, i) => (
+        <li
+          key={role}
+          className={`rounded-quiet-md border-2 border-quiet-ink p-3 ${opened && i === 0 ? "bg-quiet-canvas-alt" : "bg-quiet-canvas"}`}
+        >
+          <p className="text-quiet-body-sm">
+            <strong className="font-semibold">{role}</strong>
+          </p>
+          <Bars widths={["w-full", "w-2/3"]} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const heroPlate =
+  "mx-auto mt-16 max-w-quiet-wide rounded-quiet-lg bg-quiet-canvas-alt p-4 quiet-md:p-12";
+
+export function HubHeroDiagram() {
+  return (
+    <figure aria-labelledby="hub-hero-caption" className={heroPlate}>
+      <div className="mx-auto max-w-3xl">
+        <Window>
+          <Bars widths={["w-1/3", "w-1/2"]} />
+          <div className="mt-4">
+            <VideoBlock />
+          </div>
+          <div className="mt-4">
+            <RoleCards />
+          </div>
+        </Window>
+      </div>
+      <figcaption id="hub-hero-caption" className={caption}>
+        The onboarding hub gave each role, from recruiters to interviewers, its own entry point.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function HubDetailDiagram() {
+  const parts = ["Training", "Workflows", "Resources"] as const;
+  return (
+    <Reveal as="figure" aria-labelledby="hub-detail-caption" className={plate}>
+      <div className="mx-auto max-w-3xl">
+        <Window>
+          <VideoBlock />
+          <div className="mt-4">
+            <RoleCards opened />
+          </div>
+          <div className="mt-3 rounded-quiet-md border-2 border-quiet-ink p-3 quiet-md:p-4">
+            <p className="text-quiet-body-sm">
+              <strong className="font-semibold">Recruiters</strong>
+            </p>
+            <ul role="list" className="mt-3 grid gap-2 quiet-md:grid-cols-3 quiet-md:gap-3">
+              {parts.map((part) => (
+                <li key={part} className="rounded-quiet-md bg-quiet-canvas-alt p-3">
+                  <p className="text-quiet-body-sm">
+                    <strong className="font-semibold">{part}</strong>
+                  </p>
+                  <Bars widths={["w-full", "w-3/4", "w-1/2"]} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Window>
+      </div>
+      <figcaption id="hub-detail-caption" className={caption}>
+        Each role opens to its own training, workflows, and resources.
+      </figcaption>
+    </Reveal>
+  );
+}
+
+export function MirroredBackupDiagram() {
+  const page = (
+    <>
+      <Bars widths={["w-1/3", "w-1/2"]} />
+      <div className="mt-3">
+        <RoleCards />
+      </div>
+    </>
+  );
+  return (
+    <Reveal as="figure" aria-labelledby="mirror-caption" className={plate}>
+      <div className="mx-auto grid max-w-4xl items-center gap-4 text-center quiet-md:grid-cols-[1fr_auto_1fr] quiet-md:gap-6">
+        <div>
+          <Window>{page}</Window>
+          <Label>ServiceNow</Label>
+        </div>
+        <div>
+          <ArrowSketch kind="across" className="mx-auto hidden h-10 w-20 quiet-md:block" />
+          <ArrowSketch kind="down" className="mx-auto h-8 w-6 quiet-md:hidden" />
+          <p className="mt-1 text-quiet-body-sm text-quiet-ink">
+            <span className="sr-only">mirrored on </span>Mirrored
+          </p>
+        </div>
+        <div>
+          <Window>{page}</Window>
+          <Label>SharePoint backup</Label>
+        </div>
+      </div>
+      <figcaption id="mirror-caption" className={caption}>
+        The SharePoint backup mirrored the ServiceNow site: same structure, same content.
       </figcaption>
     </Reveal>
   );
