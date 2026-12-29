@@ -156,7 +156,7 @@ export function IncompleteStatesDiagram() {
             <div className="flex flex-1 items-center">
               <div
                 aria-hidden="true"
-                className={`mx-auto grid w-full max-w-56 gap-1.5 rounded-quiet-md border border-quiet-ink p-2 ${state.count === 10 ? "grid-cols-5" : state.count === 2 ? "grid-cols-2" : "grid-cols-1"}`}
+                className={`mx-auto grid w-full max-w-56 gap-1.5 rounded-quiet-md border border-quiet-ink p-2 ${state.count === 10 ? "grid-cols-2 quiet-md:grid-cols-5" : state.count === 2 ? "grid-cols-2" : "grid-cols-1"}`}
               >
                 {Array.from({ length: state.count }, (_, i) => (
                   <Card key={i} missing={state.missing} />
@@ -209,7 +209,11 @@ function Window({ children, label }: { children: ReactNode; label?: string }) {
 }
 
 function VideoBlock() {
-  return <div className="aspect-[16/6] rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas-alt" />;
+  return (
+    <div className="flex aspect-[16/6] items-center justify-center rounded-quiet-md border-2 border-quiet-ink bg-quiet-canvas-alt text-quiet-body-sm text-quiet-ink">
+      Overview
+    </div>
+  );
 }
 
 function RoleCards({ opened }: { opened?: boolean }) {
@@ -291,7 +295,7 @@ export function HubDetailDiagram() {
 export function MirroredBackupDiagram() {
   const page = (
     <>
-      <Bars widths={["w-1/3", "w-1/2"]} />
+      <VideoBlock />
       <div className="mt-3">
         <RoleCards />
       </div>
