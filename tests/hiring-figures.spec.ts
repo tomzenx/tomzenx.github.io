@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const route = "/work/onboarding-a-new-hiring-platform/";
-const ids = ["scattered", "tracks", "states"] as const;
+const ids = ["tangle", "hub-detail", "states"] as const;
 
 test("process figures render with captions and list semantics", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -12,8 +12,7 @@ test("process figures render with captions and list semantics", async ({ page })
     await expect(figure).toBeVisible();
     await expect(figure.locator("figcaption")).not.toBeEmpty();
   }
-  await expect(page.locator("figure[aria-labelledby='scattered-caption']")).toContainText("SharePoint sites");
-  await expect(page.locator("figure[aria-labelledby='tracks-caption']")).toContainText("Platform migration");
+  await expect(page.locator("figure[aria-labelledby='tangle-caption']")).toContainText("Email threads");
   await expect(page.locator("figure[aria-labelledby='states-caption']")).toContainText("A missing field");
 });
 

@@ -2,28 +2,19 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/ui/page-hero";
-import type { MetaItem } from "@/components/ui/meta-block";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Prose } from "@/components/ui/prose";
-import { Insight } from "@/components/case-study/insight";
-import { PointList, type PointItem } from "@/components/case-study/point-list";
-import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
 import { CaseStudyPager } from "@/components/case-study/case-study-pager";
-import { NumberHook } from "@/components/case-study/number-hook";
 import {
-  HubDetailDiagram,
-  HubHeroDiagram,
   IncompleteStatesDiagram,
-  MirroredBackupDiagram,
-  ParallelTracksDiagram,
-  ScatteredToOneDiagram,
+  TangledSourcesDiagram,
 } from "./diagrams";
+import { HubRolesDiagram } from "./role-views";
 
 const SLUG = "onboarding-a-new-hiring-platform";
 const TITLE = "Onboarding a new hiring platform";
-const LEDE = "When a global hiring platform changed overnight, clarity became the product.";
+const LEDE = "While the hiring platform moved, hiring information had no single home.";
 const OG_DESCRIPTION =
-  "Led the onboarding experience for Cisco’s global ATS migration. When the main site wasn’t ready on launch day, a SharePoint backup was live by morning.";
+  "Led the onboarding experience for Cisco’s global recruiting platform migration. When the main site wasn’t ready on launch day, a SharePoint backup was ready overnight.";
 const OG_IMAGE = "/assets/cs-hiring-overview/hub-sketch.webp";
 const HERO_ALT =
   "A wireframe of the onboarding hub: a content area above one card each for recruiters, hiring managers, and interviewers.";
@@ -48,190 +39,15 @@ export const metadata: Metadata = {
   },
 };
 
-// Hero Year/Role/Process + Overview Users/Scope/Platforms, merged (project-spec § 3.3 rule 3).
-const meta: MetaItem[] = [
-  { label: "Year", value: "2025" },
-  { label: "Role", value: "Lead Product Designer" },
-  { label: "Process", value: "End-to-end" },
-  { label: "Users", value: "Recruiters, Hiring Managers, Interviewers" },
-  { label: "Scope", value: "Training + Process + Platform onboarding" },
-  {
-    label: "Platforms",
-    value:
-      "Avature → Phenom (recruiting), Adobe Experience Manager → ServiceNow (onboarding site)",
-  },
-];
-
-const goals: PointItem[] = [
-  {
-    title: "Centralize resources",
-    body: "One destination for everything — training, workflows, frequently asked questions, and role-specific guidance.",
-  },
-  {
-    title: "Reduce confusion & support tickets",
-    body: "Design that answered questions before they were asked, reducing load on human resources support channels.",
-  },
-  {
-    title: "Ensure seamless transition",
-    body: "Employees were equipped and confident on day one.",
-  },
-];
-
-const constraints: PointItem[] = [
-  {
-    title: "Short runway",
-    body: "Launch was weeks away when the project kicked off. Design, content, and development had to move simultaneously with no room for iteration cycles.",
-  },
-  {
-    title: "Delayed content",
-    body: "Training materials and process documentation were still being written while the platform was being designed — requiring templates that could hold incomplete states gracefully.",
-  },
-  {
-    title: "Platform migration",
-    body: "Moving from Adobe Experience Manager to ServiceNow mid-project meant building for a platform the development team had never touched — limiting what was technically possible and forcing simpler UI decisions.",
-  },
-];
-
-const solution: PointItem[] = [
-  {
-    title: "Designed for roles, not systems",
-    body: "Each user type got a tailored entry point — removing irrelevant information and letting them focus on what mattered to their workflow.",
-  },
-  {
-    title: "Reducing cognitive overload",
-    body: "Dense paragraphs buried in SharePoint became scannable sections, numbered steps, and clear hierarchy. Less was more.",
-  },
-  {
-    title: "Designing for speed & scale",
-    body: "Reusable templates allowed faster implementation and handled incomplete content gracefully — critical when copy was still arriving right up to launch.",
-  },
-];
-
-const platform: DetailItem[] = [
-  {
-    parts: [
-      { label: "Challenge", body: "Platform limitations on custom UI" },
-      { label: "Response", body: "Simplified the UI to what the platform could reliably support" },
-    ],
-  },
-  {
-    parts: [
-      { label: "Challenge", body: "First-time development team on ServiceNow" },
-      { label: "Response", body: "Reduced complexity to protect development timelines" },
-    ],
-  },
-  {
-    parts: [
-      { label: "Challenge", body: "Limited component flexibility" },
-      { label: "Response", body: "Prioritized reliability over visual polish" },
-    ],
-  },
-];
-
-const decisions: DetailItem[] = [
-  {
-    title: "Lean into constraints, don’t fight them",
-    parts: [
-      {
-        label: "Situation",
-        body: "ServiceNow’s limited component library made it tempting to push for workarounds and custom builds to match the original design vision.",
-      },
-      {
-        label: "Decision",
-        body: "We chose to design within what the platform could reliably do — simplifying the interface rather than compounding the technical risk that was already there.",
-      },
-      {
-        label: "Outcome",
-        body: "We didn’t ship on time and there were technical delays, but keeping the design simple meant we mitigated as many issues as we could. A simpler design that partially works beats a richer design that doesn’t work at all.",
-      },
-    ],
-  },
-  {
-    title: "Open lines of communication",
-    parts: [
-      {
-        label: "Situation",
-        body: "Two platforms migrating in parallel — the hiring platform and the corporate web platform. Blockers in one stalled the other, and weekly status meetings were too slow to keep up.",
-      },
-      {
-        label: "Decision",
-        body: "We opened a direct line to stakeholders and surfaced every blocker the moment it appeared — no batching, no waiting for the next standup.",
-      },
-      {
-        label: "Outcome",
-        body: "Issues moved to remedy in hours, not weeks. Neither migration waited on the other.",
-      },
-    ],
-  },
-  {
-    title: "Design for incomplete states from the start",
-    parts: [
-      {
-        label: "Situation",
-        body: "Content was still being written during design. Early templates assumed full content — which meant they broke visually the moment real copy arrived.",
-      },
-      {
-        label: "Decision",
-        body: "We redesigned every template to look intentional with two items or ten, and to handle missing fields. We also provided content guidelines and character counts for each component, so copy arrived already shaped to fit.",
-      },
-      {
-        label: "Outcome",
-        body: "This removed a whole category of end-stage fixes and gave the development team stable, predictable components to build against.",
-      },
-    ],
-  },
-];
-
-const impact: DetailItem[] = [
-  {
-    title: "Single destination",
-    parts: [
-      { label: "Before", body: "Information scattered across five tools" },
-      { label: "After", body: "Single role-based destination for every user type" },
-    ],
-  },
-  {
-    title: "Fewer support requests",
-    parts: [
-      { label: "Before", body: "Human resources support channels flooded during transition" },
-      {
-        label: "After",
-        body: "Reduced dependency on support — answers built into the experience",
-      },
-    ],
-  },
-  {
-    title: "Confident on day one",
-    parts: [
-      { label: "Before", body: "High anxiety heading into go-live" },
-      { label: "After", body: "Employees confident and equipped on day one" },
-    ],
-  },
-];
-
-const reflection: PointItem[] = [
-  {
-    title: "Design within constraints",
-    body: "Limitations sharpen thinking. The best solutions in this project came from working with what was possible, not fighting for what was ideal.",
-  },
-  {
-    title: "Simplicity scales better than complexity",
-    body: "Every time we reduced friction for one user, it reduced it for all of them.",
-  },
-  {
-    title: "Stakeholder alignment is part of the product",
-    body: "The deliverable wasn’t just the site. It was the shared clarity we built along the way.",
-  },
-];
-
-const chapter = "px-quiet-gutter pt-quiet-section";
+const heading = "mx-auto max-w-quiet-prose text-quiet-h2 text-balance";
+const section = "px-quiet-gutter pt-quiet-section";
 
 export default function HiringPlatformCaseStudy() {
   return (
     <>
       <Nav />
-      <main id="main-content" className="flex-1" data-study="hiring">
-        <article>
+      <main id="main-content" tabIndex={-1} className="flex-1" data-study="hiring">
+        <article className="bg-quiet-canvas pb-quiet-section font-quiet text-quiet-ink">
           <PageHero
             breadcrumb={[
               { label: "Home", href: "/" },
@@ -240,161 +56,158 @@ export default function HiringPlatformCaseStudy() {
             eyebrow="Cisco"
             title={TITLE}
             lede={LEDE}
-            meta={meta}
           />
-          <div className="px-quiet-gutter">
-            <HubHeroDiagram />
-          </div>
-
-          <section id="overview" aria-labelledby="overview-heading" className={chapter}>
-            <SectionHeading id="overview-heading" title="Overview" />
+          <section id="problem" aria-labelledby="problem-heading" className={section}>
+            <h2 id="problem-heading" className={heading}>
+              Hiring information had no single home
+            </h2>
             <Prose className="mt-12">
               <p>
-                Cisco was moving its global recruiting platform from Avature to Phenom, and every
-                recruiter, hiring manager, and interviewer was affected. I owned the onboarding
-                experience: centralized training and role-based content. It lived on a site that
-                was moving too, from Adobe Experience Manager to ServiceNow, mid-project.
+                There was no centralized place for information about hiring. People got it in bits
+                and pieces: SharePoint sites for leaders and recruiters, separate SharePoint sites
+                for hiring managers, email threads, document repositories, and sites around the
+                internet.
+              </p>
+              <p>
+                Two moves made it worse. The recruiting platform was moving from Avature to Phenom,
+                and the onboarding site from Adobe Experience Manager to ServiceNow. With no one
+                place to update, a change had to be made in many places at once.
               </p>
             </Prose>
+            <TangledSourcesDiagram />
           </section>
 
-          <section id="problem" aria-labelledby="problem-heading" className={chapter}>
-            <SectionHeading
-              id="problem-heading"
-              eyebrow="The problem"
-              title="Five tools. One confused recruiter."
-            />
+          <section id="role" aria-labelledby="role-heading" className={section}>
+            <h2 id="role-heading" className={heading}>
+              Owning onboarding for everyone in the hiring process
+            </h2>
             <Prose className="mt-12">
               <p>
-                The information employees needed to navigate the transition was scattered across
-                multiple SharePoint sites, email threads, and undocumented tribal knowledge. There
-                was no single source of truth — and the stakes were high.
+                Every recruiter, hiring manager, and interviewer was affected by the move to Phenom.
               </p>
-              <ul role="list">
-                <li>Information everywhere</li>
-                <li>No single source of truth</li>
-                <li>High confusion during transition</li>
+              <p>
+                I owned the onboarding experience for all of them. My work was the onboarding
+                information, not the Avature to Phenom migration itself.
+              </p>
+              <p>
+                I designed one onboarding hub with training, workflows, and resources for each
+                role, all at one address.
+              </p>
+            </Prose>
+            <HubRolesDiagram />
+          </section>
+
+          <section id="tradeoffs" aria-labelledby="tradeoffs-heading" className={section}>
+            <h2 id="tradeoffs-heading" className={heading}>
+              What ServiceNow gave us, and what it cost
+            </h2>
+            <Prose className="mt-12">
+              <p>
+                <strong>What it gave us.</strong> Personalization. ServiceNow let us tailor
+                components, pages, and navigation from HR management system (HRMS) data, so each
+                person saw only what they needed. We had not had access to this capability before.
+              </p>
+              <p>
+                <strong>What it cost us.</strong>
+              </p>
+              <ul>
                 <li>
-                  <strong>Risk to hiring pipeline</strong>
+                  A new platform. Setting up personalization took more testing and more time than
+                  expected.
+                </li>
+                <li>
+                  IT permissions. We needed IT to grant access, and IT was slow to hand it over, so
+                  we could not get in right away.
+                </li>
+                <li>
+                  A team still in training. The developers took onboarding lessons and courses, then
+                  went straight into learning once we were in.
+                </li>
+                <li>
+                  Quirks. ServiceNow is not standard HTML and CSS. Everything is built from
+                  components, which it calls knowledge blocks and articles, and custom styling had
+                  to be learned by doing.
                 </li>
               </ul>
+              <p>
+                Limited components and a team new to the platform made it tempting to push for
+                custom builds. We chose to design within what ServiceNow could reliably do,
+                simplifying the interface instead of adding to the technical risk.
+              </p>
             </Prose>
-            <ScatteredToOneDiagram />
           </section>
 
-          <Insight>A confused recruiter means a delayed hire.</Insight>
-
-          {/* Full pt after the Insight's py: the extra air is the intended pause (spec). */}
-          <section id="goals" aria-labelledby="goals-heading" className={chapter}>
-            <SectionHeading
-              id="goals-heading"
-              eyebrow="Goals"
-              title="What success looked like."
-              intro="The project had no shortage of opinions about what to build. We scoped it to three measurable outcomes so every design decision had something to answer to."
-            />
-            <PointList items={goals} className="mt-12" />
-          </section>
-
-          <section id="constraints" aria-labelledby="constraints-heading" className={chapter}>
-            <SectionHeading
-              id="constraints-heading"
-              eyebrow="Constraints"
-              title="Short runway. Late content. A new platform."
-              intro="None of these were surprises — they were the environment. Good design meant accounting for them from day one rather than working around them later."
-            />
-            <PointList items={constraints} className="mt-12" />
-            <ParallelTracksDiagram />
-          </section>
-
-          <section id="solution" aria-labelledby="solution-heading" className={chapter}>
-            <SectionHeading
-              id="solution-heading"
-              eyebrow="Solution"
-              title="Role-based clarity at every entry point."
-              intro="A role-based onboarding hub with curated training, workflows, and resources — designed so each user only ever saw what they needed. No noise. No guesswork."
-            />
-            <PointList items={solution} className="mt-12" />
-            <HubDetailDiagram />
-          </section>
-
-          <section id="platform" aria-labelledby="platform-heading" className={chapter}>
-            <SectionHeading
-              id="platform-heading"
-              eyebrow="Platform"
-              title="Designing within ServiceNow"
-            />
-            <DetailList items={platform} partsLayout="columns" className="mt-12" />
-          </section>
-
-          <section id="key-decisions" aria-labelledby="key-decisions-heading" className={chapter}>
-            <SectionHeading
-              id="key-decisions-heading"
-              eyebrow="Key decisions"
-              title="How we navigated ambiguity."
-              intro="Every project hits moments where the right move isn’t obvious. These were ours — and why we made the calls we did."
-            />
-            <DetailList items={decisions} className="mt-12" />
+          <section id="states" aria-labelledby="states-heading" className={section}>
+            <h2 id="states-heading" className={heading}>
+              Designing for content that was not finished yet
+            </h2>
+            <Prose className="mt-12">
+              <p>
+                Content was still being written during design. Early templates assumed full
+                content, so they broke the moment real copy arrived.
+              </p>
+              <p>
+                We redesigned every template to work with two items or ten, and to
+                handle missing fields. We also gave each component content guidelines and
+                character counts, so copy arrived already shaped to fit.
+              </p>
+            </Prose>
             <IncompleteStatesDiagram />
           </section>
 
-          {/* M3 (DD § 3.24): own block between Key decisions and Highlight. No heading, not a <section>. */}
-          <NumberHook
-            variant="timeline"
-            start={{
-              eyebrow: "Launch day",
-              line: "We didn’t ship on time.",
-            }}
-            middle={{
-              label: "Overnight",
-            }}
-            end={{
-              eyebrow: "By morning",
-              line: "A SharePoint backup was live.",
-            }}
-          />
-
-          {/* T2: Highlight before Impact. The page's one tint band (DD § 1.10); the hook's py supplies the gap above. */}
-          <section
-            id="highlight"
-            aria-labelledby="highlight-heading"
-            className="bg-quiet-study-tint px-quiet-gutter py-quiet-section"
-          >
-            <SectionHeading
-              id="highlight-heading"
-              eyebrow="Highlight moment"
-              title="When things didn’t go as planned."
-            />
+          <section id="launch" aria-labelledby="launch-heading" className={section}>
+            <h2 id="launch-heading" className={heading}>
+              Near launch, new problems we were not ready for
+            </h2>
             <Prose className="mt-12">
               <p>
-                The main site wasn’t ready on launch day. Rather than delay or push forward with a
-                broken experience, I built a fully mirrored backup on SharePoint overnight — same
-                structure, same content, fully functional.
+                Everything went through change requests (CRs), and new problems kept coming up that
+                we had not planned for. IT blockers and freezes got in the way. CRs were pushed out
+                when we did not expect it.
+              </p>
+              <p>
+                We adjusted our schedules and publishing times to fit the new CR timelines. We
+                adjusted our request turnaround times to match.
+              </p>
+              <p>
+                We did not ship on time. Keeping the design simple helped us contain the
+                issues.
               </p>
             </Prose>
-            <MirroredBackupDiagram />
           </section>
 
-          <section id="impact" aria-labelledby="impact-heading" className={chapter}>
-            <SectionHeading
-              id="impact-heading"
-              eyebrow="Impact"
-              title="What it moved."
-              intro="The shift wasn’t just visual — it changed how people found information, got help, and experienced the transition."
-            />
-            <DetailList items={impact} layout="grid" className="mt-12" />
+          <section id="backup" aria-labelledby="backup-heading" className={section}>
+            <h2 id="backup-heading" className={heading}>
+              A backup was ready because the design was current
+            </h2>
+            <Prose className="mt-12">
+              <p>
+                The main site was not ready on launch day. Rather than delay or push forward with a
+                broken experience, I stood up a mirrored backup on SharePoint overnight, with the
+                same structure and the same content, fully functional.
+              </p>
+              <p>
+                That was possible because the team had kept the Figma files current. Because the
+                content was current, moving it from Figma into SharePoint did not hold us up.
+              </p>
+              <p>
+                It is a practice we built on purpose: keep Figma updated to match what is live,
+                for situations like this.
+              </p>
+            </Prose>
           </section>
 
-          <section
-            id="reflection"
-            aria-labelledby="reflection-heading"
-            className={`${chapter} pb-quiet-section`}
-          >
-            <SectionHeading
-              id="reflection-heading"
-              eyebrow="Reflection"
-              title="What this taught me."
-            />
-            <PointList items={reflection} layout="stack" className="mt-12" />
+          <section id="closing" aria-labelledby="closing-heading" className={section}>
+            <h2 id="closing-heading" className={heading}>
+              What held up
+            </h2>
+            <Prose className="mt-12">
+              <p>
+                The platforms changed, but people still needed one place to look. What held up under
+                the delays was the design: simple enough to build on a platform we were still
+                learning, and kept current enough that a backup could stand in for it.
+              </p>
+            </Prose>
           </section>
         </article>
 
