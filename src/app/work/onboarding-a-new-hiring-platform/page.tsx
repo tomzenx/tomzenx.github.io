@@ -3,7 +3,6 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/ui/page-hero";
 import { Prose } from "@/components/ui/prose";
-import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import {
   IncompleteStatesDiagram,
   TangledSourcesDiagram,
@@ -211,7 +210,6 @@ export default function HiringPlatformCaseStudy() {
           </section>
         </article>
 
-        <CaseStudyPager currentSlug={SLUG} />
       </main>
       <Footer />
     </>
