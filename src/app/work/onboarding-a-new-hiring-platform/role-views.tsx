@@ -84,9 +84,8 @@ export function RoleView({ role, fixed }: { role: Role; fixed?: boolean }) {
         <p className="text-quiet-body">
           <motion.strong
             key={role}
-            initial={reduced ? false : { opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
-            transition={{ duration: MOTION.base }}
             className="font-semibold"
           >
             {role}
@@ -97,7 +96,11 @@ export function RoleView({ role, fixed }: { role: Role; fixed?: boolean }) {
             <motion.span
               key={i}
               initial={false}
-              animate={{ width: i < view.nav ? 32 : 0, marginLeft: i < view.nav ? 8 : 0, opacity: i < view.nav ? 1 : 0 }}
+              animate={{
+                width: i < view.nav ? 32 : 0,
+                marginLeft: i < view.nav ? 8 : 0,
+                opacity: i < view.nav ? 1 : 0,
+              }}
               transition={move}
               className="h-1.5 rounded-full bg-quiet-ink/30"
             />
@@ -121,7 +124,11 @@ export function RoleView({ role, fixed }: { role: Role; fixed?: boolean }) {
             style={{ borderRadius: 12 }}
             className={`border-2 border-quiet-ink bg-quiet-canvas p-3 ${span ? "col-span-2" : ""}`}
           >
-            <motion.p layout="position" transition={{ layout: move }} className="text-quiet-body-sm">
+            <motion.p
+              layout="position"
+              transition={{ layout: move }}
+              className="text-quiet-body-sm"
+            >
               <strong className="font-semibold">{part}</strong>
             </motion.p>
             <span className="mt-1 block">
@@ -129,7 +136,12 @@ export function RoleView({ role, fixed }: { role: Role; fixed?: boolean }) {
                 <motion.span
                   key={i}
                   initial={false}
-                  animate={{ width: `${w}%`, height: w ? 6 : 0, marginTop: w ? 6 : 0, opacity: w ? 1 : 0 }}
+                  animate={{
+                    width: `${w}%`,
+                    height: w ? 6 : 0,
+                    marginTop: w ? 6 : 0,
+                    opacity: w ? 1 : 0,
+                  }}
                   transition={move}
                   className="block rounded-full bg-quiet-ink/20"
                 />
@@ -162,7 +174,11 @@ export function HubRolesDiagram() {
   return (
     <figure ref={ref} aria-labelledby="hub-detail-caption" className={plate}>
       <div className="mx-auto max-w-2xl">
-        <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Choose a role view">
+        <div
+          className="flex flex-wrap items-center justify-center gap-2"
+          role="group"
+          aria-label="Choose a role view"
+        >
           {roles.map((r, i) => (
             <button
               key={r}
@@ -177,15 +193,15 @@ export function HubRolesDiagram() {
               {r}
             </button>
           ))}
-          {!reduced && (
+          {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="min-h-11 rounded-quiet-full px-3 text-quiet-body-sm text-quiet-ink underline underline-offset-4"
+              className="min-h-11 rounded-quiet-full px-3 text-quiet-body-sm text-quiet-ink underline underline-offset-4 motion-reduce:hidden"
             >
               {playing ? "Pause" : "Play"}
             </button>
-          )}
+          }
         </div>
         <div className="mt-6">
           <Window>
@@ -194,7 +210,8 @@ export function HubRolesDiagram() {
         </div>
       </div>
       <figcaption id="hub-detail-caption" className={caption}>
-        One address, three views: the hub cycles through Recruiters, Hiring managers, and Interviewers, each with its own layout.
+        One address, three views: the hub cycles through Recruiters, Hiring managers, and
+        Interviewers, each with its own layout.
       </figcaption>
     </figure>
   );

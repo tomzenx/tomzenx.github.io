@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { PageHero } from "@/components/ui/page-hero";
-import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { Prose } from "@/components/ui/prose";
 import {
   ComponentDocDiagram,
@@ -117,7 +116,6 @@ export default function SharedBrainPage() {
             </Prose>
           </section>
         </article>
-        <CaseStudyPager currentSlug="building-a-shared-brain" />
       </main>
       <Footer />
     </>

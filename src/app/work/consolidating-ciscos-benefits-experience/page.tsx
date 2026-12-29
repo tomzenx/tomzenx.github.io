@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Prose } from "@/components/ui/prose";
 import { PointList, type PointItem } from "@/components/case-study/point-list";
 import { DetailList, type DetailItem } from "@/components/case-study/detail-list";
-import { CaseStudyPager } from "@/components/case-study/case-study-pager";
 import { NumberHook } from "@/components/case-study/number-hook";
 import { PinnedFigure } from "@/components/case-study/pinned-figure";
 
@@ -420,7 +419,6 @@ export default function CiscoBenefitsCaseStudy() {
           </section>
         </article>
 
-        <CaseStudyPager currentSlug={SLUG} />
       </main>
       <Footer />
     </>
