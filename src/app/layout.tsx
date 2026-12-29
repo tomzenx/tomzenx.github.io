@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/assets/cs-hiring-overview/ui-preview.webp",
+        url: "/assets/cs-hiring-overview/hub-sketch.webp",
         width: 1920,
         height: 1080,
-        alt: "Tommy Truong — selected work",
+        alt: "Tommy Truong — selected work. A wireframe of an onboarding hub with cards for recruiters, hiring managers, and interviewers.",
       },
     ],
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/assets/cs-hiring-overview/ui-preview.webp"],
+    images: ["/assets/cs-hiring-overview/hub-sketch.webp"],
   },
   robots: {
     index: true,
