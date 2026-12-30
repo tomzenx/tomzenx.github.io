@@ -7,20 +7,20 @@ import { projects } from "@/lib/data";
  * Selected work: one full-width row of case-study cards (three across from
  * quiet-lg, stacked below). Each card is a soft color block in its study's
  * palette color (`data-study` scope) holding only the study image; the text
- * sits below it on the section canvas. The whole card is one link (stretched
+ * sits below it on the section canvas (white, no band). The whole card is one link (stretched
  * from the CTA).
  *
- * The H2 stays sr-only: the outline is h1 (intro) → h2 → h3 per card.
+ * The H2 is a visible, centered section title: the outline is h1 (intro) → h2 → h3 per card.
  */
 export function WorkIndex() {
   return (
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="scroll-mt-quiet-nav bg-quiet-canvas-alt px-quiet-gutter py-quiet-section"
+      className="scroll-mt-quiet-nav bg-quiet-canvas px-quiet-gutter py-quiet-section"
     >
-      <h2 id="work-heading" className="sr-only">
-        Selected work
+      <h2 id="work-heading" className="mb-12 text-center text-quiet-h2 text-quiet-ink">
+        Case Studies
       </h2>
       <ul role="list" className="grid gap-x-5 gap-y-12 quiet-lg:grid-cols-3">
         {projects.map((p, i) => (
