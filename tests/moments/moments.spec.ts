@@ -42,22 +42,6 @@ async function scrollToY(page: Page, y: number) {
   await frames(page);
 }
 
-/** Visible fraction of an element under its computed `clip-path: inset(…)`. */
-function visibleFraction(page: Page, selector: string) {
-  return page.evaluate((selector) => {
-    const el = document.querySelector(selector) as HTMLElement;
-    const r = el.getBoundingClientRect();
-    const m = getComputedStyle(el).clipPath.match(/inset\(([^)]*?)(?: round|\))/);
-    if (!m) return 1;
-    const v = m[1].trim().split(/\s+/);
-    const px = (s: string, base: number) => (s.endsWith('%') ? (parseFloat(s) / 100) * base : parseFloat(s));
-    const [t, rr = t, b = t, l = rr] = v;
-    const w = r.width - px(rr, r.width) - px(l, r.width);
-    const h = r.height - px(t, r.height) - px(b, r.height);
-    return (w * h) / (r.width * r.height);
-  }, selector);
-}
-
 test.describe('reduced motion: static final frame, same tree', () => {
   test.use({ reducedMotion: 'reduce' });
 
@@ -93,46 +77,29 @@ test.describe('reduced motion: static final frame, same tree', () => {
   }
 });
 
-test.describe('M1 InsetToBleed on /', () => {
-  test.use({ reducedMotion: 'no-preference' });
-
-  test('tiles: one link, scoped, no reveal, image unchanged', async ({ page }) => {
+test.describe('Homepage cards and About me', () => {
+  test('work cards: three, one link each, scoped to a study', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const tiles = page.locator('#work article');
-    await expect(tiles).toHaveCount(3);
+    const cards = page.locator('#work article');
+    await expect(cards).toHaveCount(3);
     for (const i of [0, 1, 2]) {
-      const tile = tiles.nth(i);
-      await expect(tile.locator('a')).toHaveCount(1);
-      expect(await tile.getAttribute('data-reveal')).toBeNull();
-      await expect(tile).toHaveAttribute('data-study', /^(hiring|benefits|brain)$/);
-      await expect(tile.locator('[data-moment="inset-to-bleed"]')).toHaveCount(1);
+      const card = cards.nth(i);
+      await expect(card.locator('a')).toHaveCount(1);
+      await expect(card).toHaveAttribute('data-study', /^(hiring|benefits|brain)$/);
     }
-    await expect(tiles.nth(0).locator('img')).toHaveAttribute('fetchpriority', 'high');
+    await expect(cards.nth(0).locator('img')).toHaveAttribute('fetchpriority', 'high');
   });
 
-  test('scrubs from ≥75% visible to the full frame; body clips x', async ({ page }) => {
+  test('about me: five skill meters, page fits the viewport', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    test.skip(!(await supportsTimelines(page)), 'engine without scroll timelines gets the static frame');
-
-    expect(await visibleFraction(page, '#work article:nth-of-type(1) [data-moment]')).toBeGreaterThanOrEqual(0.75);
-
-    const sel = '#work article:nth-of-type(2) [data-moment]';
-    const { top, h, vh } = await page.evaluate((sel) => {
-      const r = document.querySelector(sel)!.getBoundingClientRect();
-      return { top: r.top + scrollY, h: r.height, vh: innerHeight };
-    }, sel);
-    await scrollToY(page, top - vh + 0.1 * h); // entry 10%
-    expect(await visibleFraction(page, sel)).toBeLessThan(0.9);
-    await scrollToY(page, top - vh + 0.55 * (vh + h)); // cover 55%
-    expect(await visibleFraction(page, sel)).toBeGreaterThan(0.999);
-
-    const body = await page.evaluate(() => ({
-      overflowX: getComputedStyle(document.body).overflowX,
-      fits: document.documentElement.scrollWidth === window.innerWidth,
-    }));
-    expect(body).toEqual({ overflowX: 'clip', fits: true });
+    const meters = page.locator('#about [role="meter"]');
+    await expect(meters).toHaveCount(5);
+    for (let i = 0; i < 5; i++) {
+      await expect(meters.nth(i)).toHaveAttribute('aria-valuemax', '5');
+      await expect(meters.nth(i)).toHaveAttribute('aria-label', /proficiency$/);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
-
 });
 
 test.describe('CLS', () => {

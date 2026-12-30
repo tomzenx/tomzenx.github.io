@@ -18,7 +18,7 @@ import { contact } from "@/lib/data";
 
 const items: MenuItem[] = [
   { label: "Work", href: "/#work" },
-  { label: "About", href: "/about" },
+  { label: "About", href: "/#about" },
   { label: "Resume", href: contact.resume }, // TextLink: PDF → new tab + sr-only note
   // Ink on the bar (blue is 3.47:1 on worst-case chrome); blue in the opaque overlay.
   { label: "Contact", href: `mailto:${contact.email}`, overlayVariant: "standalone" },

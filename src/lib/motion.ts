@@ -11,7 +11,10 @@ export const MOTION = {
   easeOut: [0.16, 1, 0.3, 1] as const,
   easeStandard: [0.4, 0, 0.6, 1] as const,
   easeScrub: [0.5, 1, 0.89, 1] as const,            // mirrors --ease-quiet-scrub
-  revealY: 16, stagger: 0.08, maxStagger: 0.16,
+  // Scroll reveal (slowed and softened 2026-12-29): longer, gentler rise, ease-out
+  // without the expo snap at the start.
+  reveal: { duration: 1.0, y: 24, ease: [0.22, 0.61, 0.36, 1] as const },
+  revealY: 24, stagger: 0.12, maxStagger: 0.36,
   // Reveal fires once any part of the block is 15% above the viewport's
   // bottom edge. A margin, not a fraction (was `amount: 0.15`, 2026-11-24
   // a11y 1.4.10): a fraction can never be met by a block taller than

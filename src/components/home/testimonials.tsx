@@ -6,7 +6,10 @@ import { quoteText, testimonials } from "@/lib/data";
 const voices = testimonials.filter((t) => t.featured);
 
 /** Stagger between cards, in seconds (0 / 80 / 160ms). */
-const STAGGER = 0.08;
+const STAGGER = 0.14;
+
+/** 2px card borders cycle through the palette. */
+const borders = ["border-quiet-g-blue", "border-quiet-g-red", "border-quiet-g-yellow"] as const;
 
 /**
  * Testimonials band (DD § 3.9; surface per project-spec § 4.3: canvas-alt
@@ -26,7 +29,7 @@ export function Testimonials() {
         id="testimonials-heading"
         className="text-center text-quiet-h3 text-balance text-quiet-ink"
       >
-        In their words
+        Don’t take my word for it
       </h2>
       <ul
         role="list"
@@ -37,7 +40,7 @@ export function Testimonials() {
             <Reveal
               as="figure"
               delay={i * STAGGER}
-              className="flex h-full flex-col rounded-quiet-lg bg-quiet-canvas p-8"
+              className={`flex h-full flex-col rounded-quiet-lg border-2 bg-quiet-canvas p-8 ${borders[i % borders.length]}`}
             >
               <blockquote className="flex-1 text-quiet-body text-quiet-ink">
                 <p>&ldquo;{quoteText(t)}&rdquo;</p>

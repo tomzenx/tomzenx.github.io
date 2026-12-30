@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 
 const routes = [
   '/',
-  '/about',
   '/work/onboarding-a-new-hiring-platform',
   '/work/consolidating-ciscos-benefits-experience',
   '/work/rebuilding-flux-marketing-site', // tabled, unlisted; must keep rendering
