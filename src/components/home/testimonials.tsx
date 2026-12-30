@@ -1,15 +1,13 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
+import { cardBorders } from "@/components/home/card-borders";
 import { quoteText, testimonials } from "@/lib/data";
 
-/** Featured voices in data order (P2: Jessica Lin, Tim Delisle, Kate Naron). */
+/** Featured voices in data order (six: Jessica Lin, Tim Delisle, Kate Naron, Julia Geller, Connor Swofford, Mark Settle). */
 const voices = testimonials.filter((t) => t.featured);
 
 /** Stagger between cards, in seconds (0 / 80 / 160ms). */
 const STAGGER = 0.14;
-
-/** 2px card borders cycle through the palette. */
-const borders = ["border-quiet-g-blue", "border-quiet-g-red", "border-quiet-g-yellow"] as const;
 
 /**
  * Testimonials band (DD § 3.9; surface per project-spec § 4.3: canvas-alt
@@ -40,7 +38,7 @@ export function Testimonials() {
             <Reveal
               as="figure"
               delay={i * STAGGER}
-              className={`flex h-full flex-col rounded-quiet-lg border-2 bg-quiet-canvas p-8 ${borders[i % borders.length]}`}
+              className={`flex h-full flex-col rounded-quiet-lg border-2 bg-quiet-canvas p-8 ${cardBorders[i % cardBorders.length]}`}
             >
               <blockquote className="flex-1 text-quiet-body text-quiet-ink">
                 <p>&ldquo;{quoteText(t)}&rdquo;</p>

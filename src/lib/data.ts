@@ -157,7 +157,7 @@ export const testimonials: Testimonial[] = [
       },
     ],
     name: "Tim Delisle",
-    role: "CEO, 514 · Prev VP Data Engineering, Nike",
+    role: "Co-Founder and CEO, Datalogue",
     avatar: "/assets/referrels/tim-delisle.webp",
     featured: true,
   },
@@ -187,8 +187,9 @@ export const testimonials: Testimonial[] = [
       { text: " in very tight timeframes." },
     ],
     name: "Julia Geller",
-    role: "Director of Product Marketing, GLG",
+    role: "Senior Product Marketing Manager, Datalogue",
     avatar: "/assets/referrels/julia-gellar.webp",
+    featured: true,
   },
   {
     fragments: [
@@ -201,8 +202,9 @@ export const testimonials: Testimonial[] = [
       { text: " on UX best practices." },
     ],
     name: "Connor Swofford",
-    role: "GTM & Product Leader",
+    role: "Head of GTM & Business Operations, Knoetic",
     avatar: "/assets/referrels/connor-swofford.webp",
+    featured: true,
   },
   {
     fragments: [
@@ -217,6 +219,6 @@ export const testimonials: Testimonial[] = [
     name: "Mark Settle",
     role: "CIO & Author",
     avatar: "/assets/referrels/mark-settle.webp",
-    featured: false,
+    featured: true,
   },
 ];
