@@ -18,7 +18,7 @@ export function Footer() {
     <footer id="contact" className="scroll-mt-quiet-nav bg-quiet-canvas px-2.5 pb-2.5">
       <FooterFade className="rounded-b-[48px] bg-gradient-to-b from-quiet-canvas to-quiet-canvas-alt px-quiet-gutter py-quiet-section text-center">
         <p className="text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quiet-ink-secondary">
-          Got a project in mind?
+          Open to senior product design roles
         </p>
         <h2 className="mt-4 text-quiet-display font-bold text-balance text-quiet-ink">
           Let&rsquo;s talk.

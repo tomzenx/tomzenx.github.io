@@ -16,14 +16,14 @@ export function Intro() {
         className="pointer-events-none absolute inset-0 bg-radial-[ellipse_50%_40%_at_72%_62%] from-quiet-link/10 to-transparent"
       />
       <div className="relative mx-auto max-w-quiet-wide py-10 quiet-md:py-16">
-        <p className="mb-8 text-quiet-body-sm font-medium tracking-wide text-quiet-ink-secondary">
-          Lead Product Designer · Cisco
-        </p>
         <h1 className="text-[clamp(3.25rem,10.5vw,9rem)] font-bold leading-[0.98] tracking-[-0.04em] text-balance text-quiet-ink">
           Hey, I’m Tommy.
         </h1>
         <p className="mx-auto mt-10 max-w-[26ch] text-[clamp(1.5rem,3.2vw,2.5rem)] font-semibold leading-[1.15] tracking-[-0.015em] text-balance text-quiet-ink-secondary quiet-md:max-w-none">
-          I build agentic experiences for the people on the other end.
+          Dallas-based product designer with 20+ years of experience.
+        </p>
+        <p className="mt-6 text-quiet-body-lg text-quiet-ink">
+          Currently designing AI-powered employee experiences at Cisco.
         </p>
         <ScrollCue />
       </div>

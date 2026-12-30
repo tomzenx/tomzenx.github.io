@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import { TextLink } from "@/components/ui/text-link";
+import { cardBorders } from "@/components/home/card-borders";
 import { projects } from "@/lib/data";
 
 /**
  * Selected work: one full-width row of case-study cards (three across from
- * quiet-lg, stacked below). Each card is a soft color block in its study's
- * palette color (`data-study` scope) holding only the study image; the text
+ * quiet-lg, stacked below). Each card is a white frame with a 2px palette border (as the
+ * testimonial cards) with the study image filling it edge to edge; the text
  * sits below it on the section canvas (white, no band). The whole card is one link (stretched
  * from the CTA).
  *
@@ -17,7 +18,7 @@ export function WorkIndex() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="scroll-mt-quiet-nav bg-quiet-canvas px-quiet-gutter py-quiet-section"
+      className="mx-auto max-w-[1600px] scroll-mt-quiet-nav bg-quiet-canvas px-quiet-gutter py-quiet-section"
     >
       <h2 id="work-heading" className="mb-12 text-center text-quiet-h2 text-quiet-ink">
         Case Studies
@@ -27,8 +28,10 @@ export function WorkIndex() {
           <li key={p.slug}>
             <Reveal as="div" delay={i * 0.14} className="h-full">
               <article data-study={p.study} className="relative flex h-full flex-col">
-                <div className="rounded-quiet-lg bg-quiet-study-field p-6 quiet-md:p-8">
-                  <div className="relative aspect-video w-full overflow-hidden rounded-quiet-md bg-quiet-canvas">
+                <div
+                  className={`overflow-hidden rounded-quiet-lg border-2 bg-quiet-canvas ${cardBorders[i % cardBorders.length]}`}
+                >
+                  <div className="relative aspect-video w-full">
                     <Image
                       src={p.image}
                       alt={p.alt}
@@ -39,10 +42,7 @@ export function WorkIndex() {
                     />
                   </div>
                 </div>
-                <p className="mt-6 text-quiet-body font-semibold text-quiet-ink-secondary">
-                  {p.eyebrow}
-                </p>
-                <h3 className="mt-2 text-quiet-h3 text-balance text-quiet-ink">{p.title}</h3>
+                <h3 className="mt-6 text-quiet-h3 text-balance text-quiet-ink">{p.title}</h3>
                 <p className="mt-3 text-quiet-body text-pretty text-quiet-ink">{p.summary}</p>
                 <p className="mt-2 text-quiet-body-sm text-quiet-ink-secondary">{p.meta}</p>
                 <p className="mt-5 text-quiet-body-lg">
