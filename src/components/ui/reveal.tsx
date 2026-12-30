@@ -99,9 +99,9 @@ export function Reveal({
         reduce
           ? { duration: 0 }
           : {
-              duration: MOTION.slow,
+              duration: MOTION.reveal.duration,
               delay: Math.min(Math.max(delay, 0), MOTION.maxStagger),
-              ease: MOTION.easeOut,
+              ease: MOTION.reveal.ease,
             }
       }
     >

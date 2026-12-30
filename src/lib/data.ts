@@ -31,7 +31,7 @@ export type Project = {
   category: string;
 };
 
-/** Listed case studies, in display order (tiles, pager, sitemap). The tabled case study is unlisted (direct URL only, noindex). */
+/** Listed case studies, in display order (homepage cards, sitemap). The tabled case study is unlisted (direct URL only, noindex). */
 export const projects: Project[] = [
   {
     slug: "onboarding-a-new-hiring-platform",

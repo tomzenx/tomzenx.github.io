@@ -44,6 +44,11 @@
   --quiet-p-gray-600: #636366; /* fallback if Tommy declines: #6e6e73 */
   --quiet-p-gray-950: #1d1d1f;
   --quiet-p-blue-600: #0066cc;
+  /* Google palette (accents for skill bars and testimonial borders) */
+  --quiet-p-g-blue: #4285f4;
+  --quiet-p-g-red: #ea4335;
+  --quiet-p-g-yellow: #fbbc04;
+  --quiet-p-g-green: #34a853;
   --quiet-p-blue-700: #0055b3;
   --quiet-p-white-80: rgb(255 255 255 / 0.8);
   --quiet-p-white-92: rgb(255 255 255 / 0.92);
@@ -67,6 +72,10 @@
   --color-quiet-accent: var(--quiet-p-blue-600);
   --color-quiet-hairline: var(--quiet-p-gray-300);
   --color-quiet-focus: var(--quiet-p-blue-600);
+  --color-quiet-g-blue: var(--quiet-p-g-blue);
+  --color-quiet-g-red: var(--quiet-p-g-red);
+  --color-quiet-g-yellow: var(--quiet-p-g-yellow);
+  --color-quiet-g-green: var(--quiet-p-g-green);
 
   /* Type (DD § 2.2): size + line-height + tracking + weight per level */
   --text-quiet-display: clamp(3rem, 8vw, 6rem);
@@ -169,33 +178,38 @@
    `@theme inline` the utility reads `var(--quiet-study-*)` directly).
    ───────────────────────────────────────────────────────────── */
 :root {
-  --quiet-accent-hiring-fg: #005b7f;   --quiet-accent-hiring-vivid: #0386b5;   --quiet-accent-hiring-tint: #e8f3fa;
-  --quiet-accent-benefits-fg: #38731d; --quiet-accent-benefits-vivid: #4c8b2b; --quiet-accent-benefits-tint: #edf5e7;
-  --quiet-accent-brain-fg: #5b4bb0;    --quiet-accent-brain-vivid: #7566d6;    --quiet-accent-brain-tint: #f0eefa;
+  --quiet-accent-hiring-fg: #005b7f;   --quiet-accent-hiring-vivid: #0386b5;   --quiet-accent-hiring-tint: #e8f3fa; --quiet-accent-hiring-field: #8ab4f8;
+  --quiet-accent-benefits-fg: #38731d; --quiet-accent-benefits-vivid: #4c8b2b; --quiet-accent-benefits-tint: #edf5e7; --quiet-accent-benefits-field: #f6a59d;
+  --quiet-accent-brain-fg: #5b4bb0;    --quiet-accent-brain-vivid: #7566d6;    --quiet-accent-brain-tint: #f0eefa; --quiet-accent-brain-field: #fdd663;
   /* Neutral defaults: outside a scope, every component renders exactly as v1. */
   --quiet-study-accent: var(--quiet-p-gray-600);   /* = ink-secondary (today's eyebrow color) */
   --quiet-study-vivid:  var(--quiet-p-gray-950);   /* = ink (today's stat numeral color) */
   --quiet-study-tint:   var(--quiet-p-gray-50);    /* = canvas-alt (today's Highlight band) */
+  --quiet-study-field:  var(--quiet-p-gray-950);   /* saturated card field (homepage cards): Google palette soft Google blue / red / yellow, backs the card image only */
 }
 [data-study="hiring"] {
   --quiet-study-accent: var(--quiet-accent-hiring-fg);
   --quiet-study-vivid:  var(--quiet-accent-hiring-vivid);
   --quiet-study-tint:   var(--quiet-accent-hiring-tint);
+  --quiet-study-field:  var(--quiet-accent-hiring-field);
 }
 [data-study="benefits"] {
   --quiet-study-accent: var(--quiet-accent-benefits-fg);
   --quiet-study-vivid:  var(--quiet-accent-benefits-vivid);
   --quiet-study-tint:   var(--quiet-accent-benefits-tint);
+  --quiet-study-field:  var(--quiet-accent-benefits-field);
 }
 [data-study="brain"] {
   --quiet-study-accent: var(--quiet-accent-brain-fg);
   --quiet-study-vivid:  var(--quiet-accent-brain-vivid);
   --quiet-study-tint:   var(--quiet-accent-brain-tint);
+  --quiet-study-field:  var(--quiet-accent-brain-field);
 }
 @theme inline {
   --color-quiet-study-accent: var(--quiet-study-accent);  /* text-/bg-quiet-study-accent */
   --color-quiet-study-vivid:  var(--quiet-study-vivid);   /* text-/bg-quiet-study-vivid */
   --color-quiet-study-tint:   var(--quiet-study-tint);    /* bg-quiet-study-tint */
+  --color-quiet-study-field:  var(--quiet-study-field);   /* bg-/text-quiet-study-field */
 }
 
 /* Iteration 2: product-moment tokens (DD § 1.8.1). Plain custom properties
