@@ -45,7 +45,7 @@ export function AboutMe() {
         <Reveal>
           <h2
             id="about-heading"
-            className="text-[clamp(2.75rem,7vw,4.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-quiet-ink"
+            className="text-quiet-h2 text-quiet-ink"
           >
             About me
           </h2>
@@ -60,7 +60,7 @@ export function AboutMe() {
           ))}
         </div>
         <Reveal>
-          <h3 className="mt-20 text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-quiet-ink-secondary">
+          <h3 className="mt-16 text-quiet-h3 text-quiet-ink">
             Things I do well
           </h3>
         </Reveal>
