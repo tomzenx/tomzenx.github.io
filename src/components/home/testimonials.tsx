@@ -25,7 +25,7 @@ export function Testimonials() {
     >
       <h2
         id="testimonials-heading"
-        className="text-center text-quiet-h3 text-balance text-quiet-ink"
+        className="text-center text-quiet-h2 text-balance text-quiet-ink"
       >
         Don’t take my word for it
       </h2>

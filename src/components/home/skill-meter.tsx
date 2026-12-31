@@ -39,6 +39,7 @@ export function SkillMeter({
       aria-valuemin={0}
       aria-valuemax={SEGMENTS}
       aria-valuenow={level}
+      aria-valuetext={`${level} of ${SEGMENTS}`}
       className="flex w-36 shrink-0 gap-1 quiet-md:w-48"
       initial="hidden"
       animate={reduce ? "visible" : undefined}
